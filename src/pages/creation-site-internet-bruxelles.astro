@@ -7,8 +7,8 @@ import Offres from '../components/Offres.astro';
 import { Image } from 'astro:assets';
 import shotStreet from '../assets/projets/streetsapp.jpg';
 import shotStreetMobile from '../assets/projets/streetsapp-mobile.jpg';
-import shotOmi from '../assets/projets/omi-restaurant.jpg';
-import shotOmiMobile from '../assets/projets/omi-restaurant-mobile.jpg';
+import shotPlombier from '../assets/projets/plombier-urgent-bruxelles.jpg';
+import shotPlombierMobile from '../assets/projets/plombier-urgent-bruxelles-mobile.jpg';
 import { BRAND, FORMULES, HORAIRES, MAINTENANCE, NB, SV, TEL, TEL_INTL, WHATSAPP, e } from '../lib/site';
 
 const vitrine = SV.find(s => s.id === 'site-vitrine')!.prix_unique;
@@ -54,7 +54,7 @@ const FAQ: [string, string][] = [
       <div class="fx-hero-visual" aria-hidden="true">
         <span class="glow"></span>
         <div class="browser"><span class="bar"><i></i><i></i><i></i><b>streetsapp.be</b></span><Image src={shotStreet} alt="" widths={[480, 720, 960]} sizes="(max-width: 960px) 90vw, 560px" loading="eager" fetchpriority="high" /></div>
-        <div class="phone"><Image src={shotOmiMobile} alt="" widths={[200, 390]} sizes="190px" loading="eager" /></div>
+        <div class="phone"><Image src={shotPlombierMobile} alt="" widths={[200, 390]} sizes="190px" loading="eager" /></div>
         <span class="seal"><small>En ligne en</small><b>{jours}</b><small>ouvrables</small></span>
         <span class="tag-real"><i></i>Vrais sites réalisés par nos soins</span>
       </div>
@@ -65,7 +65,7 @@ const FAQ: [string, string][] = [
     <div class="wrap">
       <div class="fx-head rv">
         <h2 class="d-xl" id="work-title">Des sites déjà en ligne, <span class="hl hl-pink">à Bruxelles et en Belgique</span>.</h2>
-        <div class="fx-head-side"><p class="lead">Ouvrez-les : une boutique de sportswear et un restaurant à Saint-Josse.</p></div>
+        <div class="fx-head-side"><p class="lead">Ouvrez-les : une boutique de sportswear et un plombier dépanneur à Bruxelles.</p></div>
       </div>
       <div class="works">
         <a class="work rv" href="https://streetsapp.be/" target="_blank" rel="noopener">
@@ -75,12 +75,12 @@ const FAQ: [string, string][] = [
           </div>
           <h3>Street Sapp</h3><p>Boutique en ligne · Sportswear et sneakers · Belgique</p>
         </a>
-        <a class="work rv" href="https://omi-restaurant.com/" target="_blank" rel="noopener">
+        <a class="work rv" href="https://plombier-urgent-bruxelles.be/" target="_blank" rel="noopener">
           <div class="work-card" style="--bg:var(--tomato)">
-            <div class="browser"><span class="bar"><i></i><i></i><i></i><b>omi-restaurant.com</b></span><Image src={shotOmi} alt="Page d'accueil du site du restaurant OMI" widths={[480, 800]} sizes="(max-width: 760px) 80vw, 520px" /></div>
-            <div class="phone"><Image src={shotOmiMobile} alt="" widths={[200, 390]} sizes="150px" /></div>
+            <div class="browser"><span class="bar"><i></i><i></i><i></i><b>plombier-urgent-bruxelles.be</b></span><Image src={shotPlombier} alt="Page d'accueil du site Plombier Urgent" widths={[480, 800]} sizes="(max-width: 760px) 80vw, 520px" /></div>
+            <div class="phone"><Image src={shotPlombierMobile} alt="" widths={[200, 390]} sizes="150px" /></div>
           </div>
-          <h3>OMI Restaurant</h3><p>Site vitrine, logo, menu et flyer · Saint-Josse, Bruxelles</p>
+          <h3>Plombier Urgent</h3><p>Site et Google Ads · Dépannage 24 h/24 · Bruxelles</p>
         </a>
       </div>
     </div>

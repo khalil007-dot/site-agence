@@ -185,7 +185,7 @@ content:
         required: true
       - name: entreprise
         label: Entreprise
-        description: "Ex. : OMI Restaurant, Bruxelles"
+        description: "Ex. : Street Sapp, Bruxelles"
         type: string
       - name: texte
         label: Avis

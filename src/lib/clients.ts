@@ -12,7 +12,7 @@ export const LOGOS = [
   ['Barber Club by Ahmed', logoBarber, 'Site avec réservation', 'https://barberclubbyahmed.com/'],
   ['Beauty Has No Age', logoBhna, 'Site vitrine', 'https://bhna.be/'],
   ['Street Sapp', logoStreetSapp, 'Boutique en ligne', 'https://streetsapp.be/'],
-  ['OMI Restaurant', logoOmi, 'Site, menu et flyer', 'https://omi-restaurant.com/'],
+  ['OMI Restaurant', logoOmi, 'Logo et menu', ''],
   ["O'Brunch House", logoObrunch, 'Logo et flyer', ''],
   ['Liège Plomberie', logoLiege, 'Site vitrine', 'https://plombier-urgent-liege.be/'],
 ] as const;

@@ -11,8 +11,6 @@ import ClientCards from '../components/ClientCards.astro';
 import { Image } from 'astro:assets';
 import shotStreet from '../assets/projets/streetsapp.jpg';
 import shotStreetMobile from '../assets/projets/streetsapp-mobile.jpg';
-import shotOmi from '../assets/projets/omi-restaurant.jpg';
-import shotOmiMobile from '../assets/projets/omi-restaurant-mobile.jpg';
 import shotOmiMenu from '../assets/projets/omi-menu.jpg';
 import shotObrunch from '../assets/projets/obrunch-house-logo.jpg';
 import shotPlombier from '../assets/projets/plombier-urgent-bruxelles.jpg';
@@ -38,7 +36,6 @@ const SITES = [
   ['Barber Club by Ahmed', 'barberclubbyahmed.com', shotBarber, shotBarberMobile, 'var(--tomato)', 'Site avec réservation en ligne · Schaerbeek'],
   ['Beauty Has No Age', 'bhna.be', shotBhna, shotBhnaMobile, 'var(--yellow)', 'Site vitrine · Institut de beauté · Drogenbos'],
   ['Street Sapp', 'streetsapp.be', shotStreet, shotStreetMobile, 'var(--royal)', 'Boutique en ligne · Sportswear et sneakers · Belgique'],
-  ['OMI Restaurant', 'omi-restaurant.com', shotOmi, shotOmiMobile, 'var(--tomato)', 'Site vitrine, logo, menu et flyer · Saint-Josse'],
   ['Liège Plomberie & Débouchage', 'plombier-urgent-liege.be', shotLiege, shotLiegeMobile, 'var(--sky)', 'Site vitrine · Plombier 24 h/24 · Liège'],
 ] as const;
 
@@ -87,7 +84,7 @@ const FAQ_LD = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
       <div class="fx-hero-visual" aria-hidden="true">
         <span class="glow"></span>
         <div class="browser"><span class="bar"><i></i><i></i><i></i><b>streetsapp.be</b></span><Image src={shotStreet} alt="" widths={[480, 720, 960]} sizes="(max-width: 960px) 90vw, 560px" loading="eager" fetchpriority="high" /></div>
-        <div class="phone"><Image src={shotOmiMobile} alt="" widths={[200, 390]} sizes="190px" loading="eager" /></div>
+        <div class="phone"><Image src={shotBarberMobile} alt="" widths={[200, 390]} sizes="190px" loading="eager" /></div>
         <span class="seal"><small>En ligne en</small><b>{delaiVitrine.split(' ').slice(0, 2).join(NB)}</b><small>ouvrables</small></span>
         <span class="tag-real"><i></i>Vrais sites réalisés par nos soins</span>
       </div>
