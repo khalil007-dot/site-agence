@@ -5,6 +5,8 @@ import Base from '../layouts/Base.astro';
 import Avis from '../components/Avis.astro';
 import Offres from '../components/Offres.astro';
 import { Image } from 'astro:assets';
+import shotFlash from '../assets/projets/flash-pneus.jpg';
+import shotFlashMobile from '../assets/projets/flash-pneus-mobile.jpg';
 import shotStreet from '../assets/projets/streetsapp.jpg';
 import shotStreetMobile from '../assets/projets/streetsapp-mobile.jpg';
 import shotPlombier from '../assets/projets/plombier-urgent-bruxelles.jpg';
@@ -53,8 +55,8 @@ const FAQ: [string, string][] = [
       </div>
       <div class="fx-hero-visual" aria-hidden="true">
         <span class="glow"></span>
-        <div class="browser"><span class="bar"><i></i><i></i><i></i><b>streetsapp.be</b></span><Image src={shotStreet} alt="" widths={[480, 720, 960]} sizes="(max-width: 960px) 90vw, 560px" loading="eager" fetchpriority="high" /></div>
-        <div class="phone"><Image src={shotPlombierMobile} alt="" widths={[200, 390]} sizes="190px" loading="eager" /></div>
+        <div class="browser"><span class="bar"><i></i><i></i><i></i><b>flashpneus.be</b></span><Image src={shotFlash} alt="" widths={[480, 720, 960]} sizes="(max-width: 960px) 90vw, 560px" loading="eager" fetchpriority="high" /></div>
+        <div class="phone"><Image src={shotFlashMobile} alt="" widths={[200, 390]} sizes="190px" loading="eager" /></div>
         <span class="seal"><small>En ligne en</small><b>{jours}</b><small>ouvrables</small></span>
         <span class="tag-real"><i></i>Vrais sites réalisés par nos soins</span>
       </div>
@@ -65,9 +67,16 @@ const FAQ: [string, string][] = [
     <div class="wrap">
       <div class="fx-head rv">
         <h2 class="d-xl" id="work-title">Des sites déjà en ligne, <span class="hl hl-pink">à Bruxelles et en Belgique</span>.</h2>
-        <div class="fx-head-side"><p class="lead">Ouvrez-les : une boutique de sportswear et un plombier dépanneur à Bruxelles.</p></div>
+        <div class="fx-head-side"><p class="lead">Ouvrez-les : un dépanneur de pneus 24 h/24, une boutique de sportswear et un plombier à Bruxelles.</p></div>
       </div>
       <div class="works">
+        <a class="work rv" href="https://flashpneus.be/" target="_blank" rel="noopener">
+          <div class="work-card" style="--bg:var(--yellow)">
+            <div class="browser"><span class="bar"><i></i><i></i><i></i><b>flashpneus.be</b></span><Image src={shotFlash} alt="Page d'accueil du site Flash Pneus" widths={[480, 800]} sizes="(max-width: 760px) 80vw, 520px" /></div>
+            <div class="phone"><Image src={shotFlashMobile} alt="" widths={[200, 390]} sizes="150px" /></div>
+          </div>
+          <h3>Flash Pneus</h3><p>Site vitrine · Pneus et dépannage 24 h/24 · Koekelberg</p>
+        </a>
         <a class="work rv" href="https://streetsapp.be/" target="_blank" rel="noopener">
           <div class="work-card" style="--bg:var(--royal)">
             <div class="browser"><span class="bar"><i></i><i></i><i></i><b>streetsapp.be</b></span><Image src={shotStreet} alt="Page d'accueil de la boutique en ligne Street Sapp" widths={[480, 800]} sizes="(max-width: 760px) 80vw, 520px" /></div>
