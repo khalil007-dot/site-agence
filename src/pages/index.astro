@@ -34,10 +34,10 @@ const DELAI_MAQUETTE = `72${NB}h ouvrées`;
 
 // Sites en ligne montrés dans « De vrais sites » : [nom, adresse, capture ordinateur, capture téléphone, fond, description]
 const SITES = [
-  ['Flash Pneus', 'flashpneus.be', shotFlash, shotFlashMobile, 'var(--yellow)', 'Site vitrine · Pneus 24 h/24 · Koekelberg'],
+  ['Beauty Has No Age', 'bhna.be', shotBhna, shotBhnaMobile, 'var(--yellow)', 'Site vitrine · Institut de beauté · Drogenbos'],
+  ['Flash Pneus', 'flashpneus.be', shotFlash, shotFlashMobile, 'var(--tomato)', 'Site vitrine · Pneus 24 h/24 · Koekelberg'],
   ['Plombier Urgent', 'plombier-urgent-bruxelles.be', shotPlombier, shotPlombierMobile, 'var(--royal)', 'Site et Google Ads · Dépannage 24 h/24 · Bruxelles'],
   ['Barber Club by Ahmed', 'barberclubbyahmed.com', shotBarber, shotBarberMobile, 'var(--tomato)', 'Site avec réservation en ligne · Schaerbeek'],
-  ['Beauty Has No Age', 'bhna.be', shotBhna, shotBhnaMobile, 'var(--yellow)', 'Site vitrine · Institut de beauté · Drogenbos'],
   ['Street Sapp', 'streetsapp.be', shotStreet, shotStreetMobile, 'var(--royal)', 'Boutique en ligne · Sportswear et sneakers · Belgique'],
   ['Liège Plomberie & Débouchage', 'plombier-urgent-liege.be', shotLiege, shotLiegeMobile, 'var(--sky)', 'Site vitrine · Plombier 24 h/24 · Liège'],
 ] as const;
@@ -86,8 +86,8 @@ const FAQ_LD = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
       </div>
       <div class="fx-hero-visual" aria-hidden="true">
         <span class="glow"></span>
-        <div class="browser"><span class="bar"><i></i><i></i><i></i><b>flashpneus.be</b></span><Image src={shotFlash} alt="" widths={[480, 720, 960]} sizes="(max-width: 960px) 90vw, 560px" loading="eager" fetchpriority="high" /></div>
-        <div class="phone"><Image src={shotFlashMobile} alt="" widths={[200, 390]} sizes="190px" loading="eager" /></div>
+        <div class="browser"><span class="bar"><i></i><i></i><i></i><b>bhna.be</b></span><Image src={shotBhna} alt="" widths={[480, 720, 960]} sizes="(max-width: 960px) 90vw, 560px" loading="eager" fetchpriority="high" /></div>
+        <div class="phone"><Image src={shotBhnaMobile} alt="" widths={[200, 390]} sizes="190px" loading="eager" /></div>
         <span class="seal"><small>En ligne en</small><b>{delaiVitrine.split(' ').slice(0, 2).join(NB)}</b><small>ouvrables</small></span>
         <span class="tag-real"><i></i>Vrais sites réalisés par nos soins</span>
       </div>
