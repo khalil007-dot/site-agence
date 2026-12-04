@@ -27,11 +27,11 @@ export async function GET() {
 ${avisTxt}
 ## Tous les services et prix de départ
 ${famTxt}
-## Les 3 offres (prix de départ)
+## Les 2 offres (prix de départ)
 ${forTxt}- Maintenance facultative : à partir de ${SV.find(s => s.id === 'maintenance')!.prix_mensuel} € HTVA par mois, sans engagement (hébergement, nom de domaine, adresse e-mail, 1 h de modifications par mois).
 
 ## Pages
-- [Accueil](${SITE_URL}/) : présentation, diagnostic, comparatif, les 3 offres et leurs prix, méthode, audit gratuit, FAQ
+- [Accueil](${SITE_URL}/) : présentation, diagnostic, comparatif, les 2 offres et leurs prix, méthode, audit gratuit, FAQ
 - [Services](${SITE_URL}/services) : détail des ${SV.length} services, délais et prix
 - [Réalisations](${SITE_URL}/realisations)
 - [À propos](${SITE_URL}/a-propos)

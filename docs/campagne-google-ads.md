@@ -63,7 +63,7 @@ gratuit, gratuitement, free, formation, cours, tuto, tutoriel, apprendre, emploi
 
 Titres (30 caractères max.) :
 
-1. Création site internet 890 €
+1. Création site internet 990 €
 2. Site vitrine à prix fixe
 3. En ligne en 5 jours ouvrables
 4. Agence web à Bruxelles
@@ -75,13 +75,12 @@ Titres (30 caractères max.) :
 10. Pensé pour le téléphone
 11. Fiche Google incluse
 12. Deux fondateurs en direct
-13. Site + logo pour 990 €
-14. Boutique en ligne 1 490 €
-15. Un site qui fait appeler
+13. Boutique en ligne 1 490 €
+14. Un site qui fait appeler
 
 Descriptions (90 caractères max.) :
 
-1. Site vitrine sur mesure à 890 € HTVA, payé une fois. En ligne en 5 jours ouvrables.
+1. Site vitrine sur mesure à 990 € HTVA, payé une fois. En ligne en 5 jours ouvrables.
 2. Textes écrits avec vous, boutons Appeler et WhatsApp, fiche Google réglée. Devis en 48 h.
 3. Vous validez la maquette avant la construction. Elle ne vous plaît pas ? On la refait.
 4. Restaurants, artisans, commerces : des sites rapides qui donnent envie de vous appeler.
@@ -92,8 +91,8 @@ Descriptions (90 caractères max.) :
 
 - **Liens annexes** : Les 3 offres (`/#formules`), Nos réalisations (`/realisations`), Comment ça marche (`/#methode`), Audit gratuit (`/#audit`).
 - **Accroches** : Prix fixe, Paiement en 3 fois, Maquette offerte, Site à votre nom, Réponse sous 48 h.
-- **Extraits de site** (type « Services ») : Site vitrine, Site + logo, Boutique en ligne, Logo, Référencement, Maintenance.
-- **Prix** : Site vitrine 890 €, Site + logo 990 €, Boutique en ligne 1 490 €.
+- **Extraits de site** (type « Services ») : Site vitrine, Boutique en ligne, Logo, Référencement, Maintenance.
+- **Prix** : Site vitrine 990 €, Boutique en ligne 1 490 €.
 - **Appel** : 0467 66 26 29, aux mêmes horaires que la campagne.
 - **Lieu** : via la fiche Google Business reliée.
 

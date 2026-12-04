@@ -1411,7 +1411,7 @@ a.m-proof:hover { border-color: var(--hair); }
 
 /* Tarifs sur fond sombre, offre recommandée en carte blanche */
 .fx-pricing { background: var(--canvas); color: var(--ink); }
-.fx-pricing .tiers { gap: 16px; }
+.fx-pricing .tiers { gap: 16px; grid-template-columns: repeat(2, 1fr); max-width: 860px; margin-inline: auto; }
 .fx-pricing .tier { border-radius: 28px; }
 .fx-pricing .tier:not(.featured) { background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px var(--hair); }
 .fx-pricing .tier.featured { --ink: #17150F; --muted: #5C584E; background: #fff; color: var(--night); box-shadow: 0 0 0 2px transparent, 0 30px 70px rgba(91,63,224,.35); outline: 2px solid transparent; background-image: linear-gradient(#fff, #fff), var(--grad); background-origin: border-box; background-clip: padding-box, border-box; border: 2px solid transparent; }

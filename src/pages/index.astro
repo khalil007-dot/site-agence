@@ -1,5 +1,5 @@
 ---
-// Page d'accueil, courte et tournée vers le contact : titre, réalisations, avis, 3 offres,
+// Page d'accueil, courte et tournée vers le contact : titre, réalisations, avis, 2 offres,
 // garanties et méthode, fondateurs avec les moyens de nous joindre, FAQ (avec l'audit gratuit).
 // Textes écrits pour convertir (skills copywriting, cro, marketing-psychology).
 import Base from '../layouts/Base.astro';
@@ -51,7 +51,7 @@ const ETAPES: [string, string, string][] = [
 
 const FAQ: [string, string][] = [
   ['La maquette gratuite, c’est vraiment gratuit ?', `Oui. Vous nous dites le nom de votre commerce et ce que vous faites, et sous ${DELAI_MAQUETTE} on vous montre la page d’accueil de votre futur site. Si elle vous plaît, on vous envoie le devis. Sinon, vous ne nous devez rien.`],
-  ['Combien coûte un site ?', `Trois offres, hors TVA : ${FORMULES.map(f => `${f.nom.toLowerCase()} à partir de ${e(f.prix)}`).join(', ')}. Le devis donne le prix exact de votre projet, et il ne bouge plus. Vous payez une fois, ou en 3 fois sans frais. Ensuite, la maintenance à partir de ${e(MAINTENANCE)} par mois est facultative.`],
+  ['Combien coûte un site ?', `Deux offres, hors TVA : ${FORMULES.map(f => `${f.nom.toLowerCase()} à partir de ${e(f.prix)}`).join(', ')}. Le devis donne le prix exact de votre projet, et il ne bouge plus. Vous payez une fois, ou en 3 fois sans frais. Ensuite, la maintenance à partir de ${e(MAINTENANCE)} par mois est facultative.`],
   ['Pourquoi êtes-vous moins chers qu’une agence ?', "Vous parlez directement aux deux personnes qui font le travail : personne d'autre à payer entre vous et nous. Nos outils règlent en quelques heures les tâches répétitives qui gonflaient les factures. Le design, les textes et le contrôle restent faits à la main."],
   ['Combien de temps faut-il pour créer un site ?', `${FORMULES.map(f => `${f.delai} pour ${f.id === 'boutique' ? 'une' : 'un'} ${f.nom.toLowerCase()}`).join(', ')}, à compter de votre accord sur le devis. La maquette fait partie de ce délai.`],
   ['Est-ce que je pourrai modifier mon site moi-même ?', 'Oui. Textes, photos, produits et prix se modifient depuis une interface simple. Une heure de formation est incluse à la livraison.'],
@@ -81,7 +81,7 @@ const FAQ_LD = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
           <a class="btn btn-primary btn-lg" href="/devis?maquette=1">Voir ma maquette gratuite <span aria-hidden="true">→</span></a>
           <a class="btn btn-secondary btn-lg" href={`tel:${TEL_INTL}`}>Appeler le {TEL}</a>
         </div>
-        <p class="note">Votre page d'accueil sous {DELAI_MAQUETTE} · Gratuit, sans engagement · Vous signez seulement si elle vous plaît · <a class="link-u" href="#formules">Voir les 3 offres</a></p>
+        <p class="note">Votre page d'accueil sous {DELAI_MAQUETTE} · Gratuit, sans engagement · Vous signez seulement si elle vous plaît · <a class="link-u" href="#formules">Voir les 2 offres</a></p>
         <Preuve />
       </div>
       <div class="fx-hero-visual" aria-hidden="true">
