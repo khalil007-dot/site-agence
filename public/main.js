@@ -207,6 +207,24 @@ if (calc) {
   update();
 }
 
+// Accueil : calculateur de rentabilité (valeur d'un client × nouveaux clients par mois)
+const rent = document.getElementById('rent-calc');
+if (rent) {
+  const PRIX = +rent.dataset.prix;
+  const val = q => +rent.querySelector(`[data-q="${q}"][aria-pressed="true"]`).dataset.v;
+  const upd = () => {
+    const v = val('val'), n = val('nb');
+    document.getElementById('rent-n').textContent = Math.max(1, Math.ceil(PRIX / v));
+    document.getElementById('rent-mois').textContent = eur.format(v * n);
+    document.getElementById('rent-an').textContent = eur.format(v * n * 12);
+  };
+  rent.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => {
+    rent.querySelectorAll(`[data-q="${b.dataset.q}"]`).forEach(x => x.setAttribute('aria-pressed', x === b));
+    upd();
+  }));
+  upd();
+}
+
 // À propos : portrait qui s'incline en suivant la souris
 document.querySelectorAll('.tilt').forEach(el => {
   if (reduceMotion || !matchMedia('(hover: hover)').matches) return;

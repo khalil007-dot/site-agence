@@ -1,14 +1,16 @@
 ---
-// Page d'accueil, courte et tournée vers le contact : titre, réalisations, avis, 2 offres,
-// garanties et méthode, fondateurs avec les moyens de nous joindre, FAQ (avec l'audit gratuit).
+// Page d'accueil, tournée vers le résultat et le contact : titre + les 7 services et ce qu'ils rapportent,
+// « Où ça bloque ? » (situations du client), réalisations, avant / après des clients, calculateur de
+// rentabilité, 2 offres, audit gratuit, garanties et méthode, contact, FAQ.
 // Textes écrits pour convertir (skills copywriting, cro, marketing-psychology).
 import Base from '../layouts/Base.astro';
-import Avis from '../components/Avis.astro';
 import Offres from '../components/Offres.astro';
 import Preuve from '../components/Preuve.astro';
 import Contact from '../components/Contact.astro';
 import ClientCards from '../components/ClientCards.astro';
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { LOGOS } from '../lib/clients';
 import shotFlash from '../assets/projets/flash-pneus.jpg';
 import shotFlashMobile from '../assets/projets/flash-pneus-mobile.jpg';
 import shotStreet from '../assets/projets/streetsapp.jpg';
@@ -31,6 +33,40 @@ const maintenance = MAINTENANCE;
 const delaiVitrine = prix('site-vitrine').infos[0].valeur;
 // Offre d'appel : la page d'accueil du futur site, montrée gratuitement avant toute signature
 const DELAI_MAQUETTE = `72${NB}h ouvrées`;
+
+// Panneau du haut de page : les 7 services, chacun dit ce qu'il rapporte. [id, ce que ça rapporte]
+const GAINS: [string, string][] = [
+  ['site-vitrine', 'Des appels et des demandes, même quand vous êtes occupé'],
+  ['e-commerce', 'Des ventes jour et nuit, même boutique fermée'],
+  ['seo', 'En haut de Google quand on cherche votre métier près de chez vous'],
+  ['google-ads', 'Des demandes dès la première semaine'],
+  ['reseaux-sociaux', 'Des clients qui vous découvrent sur Instagram et TikTok'],
+  ['logo', 'Une image qui inspire confiance au premier regard'],
+  ['maintenance', 'Un site toujours en ligne, modifié sur simple message'],
+];
+const NOMS = Object.fromEntries(SV.map(s => [s.id, s.nom_court]));
+const prixCourt = (id: string) => { const s = prix(id); return s.prix_unique ? e(s.prix_unique) : `${e(s.prix_mensuel)}/mois`; };
+
+// « Où ça bloque ? » : la situation dite avec les mots du client, ce qu'on fait, ce qu'il y gagne, les services
+const SITUATIONS: { dit: string; fait: string; gain: string; ids: string[]; fond: string }[] = [
+  { dit: 'Je n’ai pas de site. Je vis du bouche-à-oreille.', fait: 'Un site clair sur téléphone, avec vos prix, vos photos et un bouton pour appeler. Votre fiche Google est remise en ordre.', gain: 'Des clients qui vous trouvent seuls, même la nuit.', ids: ['site-vitrine'], fond: 'var(--yellow)' },
+  { dit: 'On me cherche sur Google… et on tombe sur mon concurrent.', fait: 'On travaille les mots que tapent vos clients, votre fiche Google et vos avis, commune par commune.', gain: 'Vous passez devant, dans votre quartier.', ids: ['seo'], fond: 'var(--sky)' },
+  { dit: 'J’ai un site, mais il ne m’apporte aucun appel.', fait: 'On regarde ce qui fait fuir vos visiteurs, puis on réécrit ce qui compte : le titre, l’offre, les boutons.', gain: 'Les mêmes visiteurs, plus de demandes.', ids: ['site-vitrine', 'seo'], fond: 'var(--pink)' },
+  { dit: 'J’ai besoin de clients maintenant, pas dans six mois.', fait: 'Des annonces Google sur votre métier et votre zone, une page faite pour appeler, et chaque appel compté.', gain: 'Des demandes dès la première semaine.', ids: ['google-ads'], fond: 'var(--lime)' },
+  { dit: 'Je veux vendre en ligne, pas seulement en boutique.', fait: 'Une boutique pensée pour le téléphone, Bancontact et Apple Pay, livraison et retours configurés.', gain: 'Des ventes même quand le magasin est fermé.', ids: ['e-commerce'], fond: 'var(--sky)' },
+  { dit: 'Mon image fait amateur à côté des autres.', fait: 'Un logo et des couleurs qui vous ressemblent, puis des publications régulières à votre image.', gain: 'On vous choisit parce que vous inspirez confiance.', ids: ['logo', 'reseaux-sociaux'], fond: 'var(--yellow)' },
+];
+
+// « Ce que ça a changé pour eux » : vrais clients, avant / après, et leurs mots (avis publiés avec leur accord)
+const CHANGEMENTS: { client: string; quoi: string; avant: string; apres: string; dit: string; qui: string; lien: string; img: ImageMetadata }[] = [
+  { client: 'Plombier Urgent', quoi: 'Site et Google Ads · Bruxelles', avant: 'Un site presque vide, invisible commune par commune.', apres: 'Une page par commune, des annonces Google, l’appel en un clic.', dit: 'Maintenant chaque commune de Bruxelles a sa page, nos prix sont clairs et on nous appelle en un clic depuis le téléphone.', qui: 'Plombier Urgent', lien: 'https://plombier-urgent-bruxelles.be/', img: shotPlombier },
+  { client: 'Barber Club by Ahmed', quoi: 'Site avec réservation · Schaerbeek', avant: 'Un salon qui ouvre, sans site.', apres: 'Les prix et les places libres en ligne, les clients réservent seuls.', dit: 'Aujourd’hui mes clients voient mes prix et les places libres, et ils réservent en ligne.', qui: 'Ahmed, Barber Club', lien: 'https://barberclubbyahmed.com/', img: shotBarber },
+  { client: 'Street Sapp', quoi: 'Boutique en ligne · Belgique', avant: 'Des vêtements à vendre, sans boutique en ligne.', apres: 'Une boutique rapide sur téléphone, payée par Bancontact.', dit: 'La boutique est rapide sur téléphone, le paiement par Bancontact marche tout de suite, et j’ajoute mes produits moi-même.', qui: 'Mehdi, Street Sapp', lien: 'https://streetsapp.be/', img: shotStreet },
+];
+
+// Calculateur de rentabilité : valeur d'un client et nouveaux clients par mois (choix du visiteur)
+const VALEURS = [50, 150, 400, 1000];
+const NOUVEAUX = [2, 5, 10, 20];
 
 // Sites en ligne montrés dans « De vrais sites » : [nom, adresse, capture ordinateur, capture téléphone, fond, description]
 const SITES = [
@@ -71,25 +107,51 @@ const FAQ_LD = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
     <div class="wrap fx-hero-grid">
       <div class="reveal">
         <p class="kicker">Agence web à Bruxelles, pour indépendants et commerces</p>
-        <h1 class="poster" id="hero-title">Un site qui fait sonner <span class="hl">votre téléphone</span>. <span class="hl hl-tomato">À partir de {e(vitrine)}, payé une fois.</span></h1>
+        <h1 class="poster" id="hero-title">Plus d'appels. Plus de demandes. <span class="hl-tomato">Plus de clients.</span></h1>
         <div class="lead hero-lead">
-          <p><b class="lead-b">Un site qui donne envie de vous appeler.</b></p>
-          <p>Quand un client vous trouve sur Google, il veut comprendre ce que vous proposez et pouvoir vous joindre en un clic. On crée votre site pour ça.</p>
-          <p>On écrit les textes avec vous, on configure votre fiche Google et on met votre site en ligne en <b class="lead-b">{delaiVitrine}</b>. Et le site vous appartient.</p>
+          <p>Votre site, votre place sur Google, vos publicités, vos réseaux et votre image : on s'occupe de tout ce qui amène des clients à votre commerce. <b class="lead-b">Une seule équipe, un seul objectif : que votre téléphone sonne plus souvent.</b></p>
         </div>
         <div class="btn-row fx-cta">
           <a class="btn btn-primary btn-lg" href="/devis?maquette=1">Voir ma maquette gratuite <span aria-hidden="true">→</span></a>
           <a class="btn btn-secondary btn-lg" href={`tel:${TEL_INTL}`}>Appeler le {TEL}</a>
         </div>
-        <p class="note">Votre page d'accueil sous {DELAI_MAQUETTE} · Gratuit, sans engagement · Vous signez seulement si elle vous plaît · <a class="link-u" href="#formules">Voir les 2 offres</a></p>
+        <p class="note">Site vitrine à partir de <b>{e(vitrine)}</b>, payé une fois · En ligne en {delaiVitrine} · Maquette gratuite sous {DELAI_MAQUETTE}, vous signez seulement si elle vous plaît</p>
         <Preuve />
       </div>
-      <div class="fx-hero-visual" aria-hidden="true">
-        <span class="glow"></span>
-        <div class="browser"><span class="bar"><i></i><i></i><i></i><b>bhna.be</b></span><Image src={shotBhna} alt="" widths={[480, 720, 960]} sizes="(max-width: 960px) 90vw, 560px" loading="eager" fetchpriority="high" /></div>
-        <div class="phone"><Image src={shotBhnaMobile} alt="" widths={[200, 390]} sizes="190px" loading="eager" /></div>
-        <span class="seal"><small>En ligne en</small><b>{delaiVitrine.split(' ').slice(0, 2).join(NB)}</b><small>ouvrables</small></span>
-        <span class="tag-real"><i></i>Vrais sites réalisés par nos soins</span>
+      <nav class="hx-svc on-dark reveal" aria-labelledby="hx-svc-t">
+        <div class="hx-svc-head"><p id="hx-svc-t">{SV.length} façons de vous amener des clients</p><a href="/services">Tout voir <span aria-hidden="true">→</span></a></div>
+        <ol>{GAINS.map(([id, gain], i) => <li><a href={`/services#${id}`}><span class="hx-n">0{i + 1}</span><span class="hx-t"><b>{NOMS[id]}</b><small>{gain}</small></span><em><small>dès</small>{prixCourt(id)}</em></a></li>)}</ol>
+        <a class="hx-svc-foot" href="#situations">Vous ne savez pas par où commencer{NB}? <b>Dites-nous où ça bloque ↓</b></a>
+      </nav>
+    </div>
+    <div class="wrap">
+      <ul class="hx-chiffres" aria-label="En bref">
+        <li class="rv"><b>{LOGOS.length}</b><span>commerces belges accompagnés</span></li>
+        <li class="rv" style="--d:1"><b>{delaiVitrine.split(' ')[0]}{NB}jours</b><span>pour mettre votre site en ligne</span></li>
+        <li class="rv" style="--d:2"><b>{e(vitrine)}</b><span>payé une fois, sans abonnement obligatoire</span></li>
+        <li class="rv" style="--d:3"><b>100{NB}%</b><span>à votre nom : site, domaine, logo</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="situations" aria-labelledby="sit-title">
+    <div class="wrap">
+      <div class="fx-head rv">
+        <h2 class="d-xl" id="sit-title">Vous vous reconnaissez{NB}? <span class="hl">On a la solution.</span></h2>
+        <p class="lead">Vous n'avez pas besoin de tout. Dites-nous où ça bloque : on vous propose seulement ce qui vous rapportera des clients, et on vous dit ce que ça va changer.</p>
+      </div>
+      <div class="sits">
+        {SITUATIONS.map((s, i) => (
+          <article class="sit rv" style={`--bg:${s.fond};--d:${i % 3}`}>
+            <p class="sit-dit">« {s.dit} »</p>
+            <p class="sit-fait"><b>Ce qu'on fait</b>{s.fait}</p>
+            <p class="sit-gain"><span aria-hidden="true">↗</span>{s.gain}</p>
+            <div class="sit-foot">
+              <span class="sit-tags">{s.ids.map(id => <a href={`/services#${id}`}>{NOMS[id]} · dès {prixCourt(id)}</a>)}</span>
+              <a class="btn btn-primary" href={`/devis?service=${s.ids.join(',')}`}>C'est mon cas <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   </section>
@@ -125,9 +187,78 @@ const FAQ_LD = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
     </div>
   </section>
 
-  <Avis max={4} />
+  <section class="section" id="resultats" aria-labelledby="res-title">
+    <div class="wrap">
+      <div class="fx-head rv">
+        <h2 class="d-xl" id="res-title">Ce que ça a changé <span class="hl hl-pink">pour eux</span>.</h2>
+        <p class="lead">Des commerces comme le vôtre, avant et après notre passage. Leurs mots, publiés avec leur accord.</p>
+      </div>
+      <div class="chg">
+        {CHANGEMENTS.map((c, i) => (
+          <article class="chg-card rv" style={`--d:${i}`}>
+            <a class="chg-shot" href={c.lien} target="_blank" rel="noopener" aria-label={`Voir le site de ${c.client}`}><Image src={c.img} alt="" widths={[400, 700]} sizes="(max-width: 860px) 90vw, 400px" /></a>
+            <div class="chg-body">
+              <h3>{c.client}<small>{c.quoi}</small></h3>
+              <dl class="chg-ba">
+                <div><dt>Avant</dt><dd>{c.avant}</dd></div>
+                <div class="apres"><dt>Après</dt><dd>{c.apres}</dd></div>
+              </dl>
+              <blockquote><p>« {c.dit} »</p><cite>{c.qui}</cite></blockquote>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="rentable" aria-labelledby="calc2-title">
+    <div class="wrap">
+      <div class="panel rent" id="rent-calc" data-prix={vitrine}>
+        <div class="rent-in">
+          <p class="kicker">Faites le calcul</p>
+          <h2 class="d-lg" id="calc2-title">Votre site n'est pas une dépense. <span class="hl">C'est un vendeur.</span></h2>
+          <p class="lead">Combien vous rapporte un client{NB}? Combien de nouveaux clients par mois{NB}? Deux réponses, et vous voyez en combien de temps votre site est remboursé.</p>
+          <fieldset class="calc-q">
+            <legend>Un client vous rapporte en moyenne</legend>
+            <div class="toggles">{VALEURS.map((v, i) => <button class="toggle" type="button" data-q="val" data-v={v} aria-pressed={i === 1 ? 'true' : 'false'}>{e(v)}</button>)}</div>
+          </fieldset>
+          <fieldset class="calc-q">
+            <legend>Nouveaux clients par mois grâce à votre site</legend>
+            <div class="toggles">{NOUVEAUX.map((v, i) => <button class="toggle" type="button" data-q="nb" data-v={v} aria-pressed={i === 1 ? 'true' : 'false'}>{v}</button>)}</div>
+          </fieldset>
+        </div>
+        <div class="rent-out" aria-live="polite">
+          <p class="rent-big"><small>Votre site vitrine est remboursé dès le</small><b><span id="rent-n">7</span><sup>e</sup>{NB}client</b></p>
+          <ul>
+            <li><span>Rapporté le premier mois</span><b id="rent-mois">750 €</b></li>
+            <li><span>Rapporté en un an</span><b id="rent-an">9 000 €</b></li>
+            <li><span>Prix du site, payé une fois</span><b>{e(vitrine)}</b></li>
+          </ul>
+          <a class="btn btn-accent btn-lg" href="/devis?maquette=1">Voir ma maquette gratuite <span aria-hidden="true">→</span></a>
+          <p class="note">Simulation à partir de vos réponses, pas une promesse de résultat. Elle montre ce que quelques clients en plus chaque mois représentent pour votre commerce.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <Offres />
+
+  <section class="section-tight" aria-labelledby="audit-title">
+    <div class="wrap">
+      <form class="audit-band rv" id="audit" action="/devis" method="get">
+        <input type="hidden" name="service" value="seo">
+        <input type="hidden" name="audit" value="1">
+        <div>
+          <h2 class="d-md" id="audit-title">Vous avez déjà un site{NB}? <span class="hl">Audit gratuit.</span></h2>
+          <label for="audit-url">Sous 72{NB}h, on vous envoie les 3 corrections qui vous rapporteront le plus de demandes. Gratuit, sans engagement.</label>
+        </div>
+        <div class="audit-row">
+          <input id="audit-url" name="site" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="www.votre-site.be…" required>
+          <button class="btn btn-primary" type="submit">Recevoir mon audit</button>
+        </div>
+      </form>
+    </div>
+  </section>
 
   <section class="section" id="garanties" aria-labelledby="garanties-title">
     <div class="wrap">
@@ -159,15 +290,6 @@ const FAQ_LD = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
       <div>
         <h2 class="d-xl" id="faq-title">Les questions qu'on nous pose <span class="hl hl-lime">avant de se lancer</span>.</h2>
         <p class="lead" style="margin-top:18px">Une autre question{NB}? Appelez le <a class="link-u" href={`tel:${TEL_INTL}`}>{TEL}</a>{WHATSAPP && <>, écrivez-nous <a class="link-u" href={WHATSAPP} target="_blank" rel="noopener">sur WhatsApp</a></>} ou à <a class="link-u" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
-        <form class="audit-mini" id="audit" action="/devis" method="get">
-          <input type="hidden" name="service" value="seo">
-          <input type="hidden" name="audit" value="1">
-          <label for="audit-url"><b>Vous avez déjà un site{NB}?</b> On vous envoie gratuitement, sous 72{NB}h, les 3 corrections qui vous rapporteront le plus de clients.</label>
-          <div class="audit-row">
-            <input id="audit-url" name="site" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="www.votre-site.be…" required>
-            <button class="btn btn-primary" type="submit">Audit gratuit</button>
-          </div>
-        </form>
       </div>
       <div class="faq-list">
         {FAQ.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
