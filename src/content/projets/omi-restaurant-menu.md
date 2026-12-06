@@ -8,4 +8,5 @@ accueil: false
 ordre: 7
 couleur: magenta
 maquette: logos
+resultat_texte: "Une carte claire qui donne envie de commander."
 ---

@@ -12,12 +12,13 @@ const BLOG_LD = { '@context': 'https://schema.org', '@type': 'Blog', name: 'Cons
 <Base chemin="conseils" title={`Conseils site internet et SEO pour PME | ${BRAND}`} desc="Prix d'un site, choix de plateforme e-commerce, référencement local, logo et réseaux sociaux : nos conseils pour les indépendants et PME en Belgique." current="conseils" schema={[BLOG_LD]} crumbs={[['Conseils', 'conseils']]}>
   <section class="page-head" aria-labelledby="page-title">
     <div class="wrap reveal">
-      <h1 class="poster" id="page-title">Conseils pour votre site et votre visibilité</h1>
-      <p class="lead">Des réponses concrètes aux questions qu'on nous pose avant de lancer un site, une boutique ou une campagne.</p>
+      <p class="kicker">Conseils gratuits</p>
+      <h1 class="poster" id="page-title">Comment gagner des clients <span class="hl">grâce à internet</span>.</h1>
+      <p class="lead">Combien coûte un site, comment passer devant vos concurrents sur Google, Instagram ou TikTok : les réponses qu'on donne à nos clients, pour que vous puissiez agir dès aujourd'hui, avec ou sans nous.</p>
     </div>
   </section>
   <section aria-labelledby="posts-title">
     <div class="wrap"><h2 class="d-md" id="posts-title" style="margin-bottom:24px">Tous les articles</h2><div class="posts">{posts.map(p => <PostCard post={p} />)}</div></div>
   </section>
-<Final title="Une question précise sur votre projet ?" text="Posez-la dans le formulaire de devis. On vous répond, même si vous n'êtes pas encore prêt à vous lancer." btn="Poser ma question" />
+<Final title="Vous préférez qu’on regarde votre cas ?" text="Envoyez-nous l’adresse de votre site : sous 72 h, on vous dit gratuitement les 3 corrections qui vous rapporteraient le plus de demandes." btn="Recevoir mon audit gratuit" href="/#audit" />
 </Base>

@@ -1,0 +1,32 @@
+---
+// Visuel « ce que votre téléphone reçoit » : une pile de notifications dessinées en HTML et CSS
+// (aucune image externe). C'est une illustration du résultat visé, pas de vraies données : la légende le dit.
+interface Props { legende?: string }
+const { legende = 'Illustration : ce qu’un site bien fait vous apporte' } = Astro.props;
+
+// [icône, titre, détail, quand]
+const NOTIFS: [string, string, string, string][] = [
+  ['tel', 'Appel entrant', 'Depuis votre fiche Google', 'maintenant'],
+  ['mail', 'Nouvelle demande de devis', '« Bonjour, je voudrais un prix pour… »', '2 min'],
+  ['cal', 'Nouvelle réservation', 'Samedi à 14 h, via votre site', '12 min'],
+  ['star', 'Nouvel avis ★★★★★', '« Rapide, clair, je recommande. »', '1 h'],
+];
+const ICONES: Record<string, string> = {
+  tel: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+};
+---
+<figure class="notifs">
+  <div class="notifs-stack" aria-hidden="true">
+    {NOTIFS.map(([ico, t, d, q], i) => (
+      <div class={`notif notif-${ico}`} style={`--i:${i}`}>
+        <span class="notif-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" set:html={ICONES[ico]} /></span>
+        <span class="notif-txt"><b>{t}</b><small>{d}</small></span>
+        <time>{q}</time>
+      </div>
+    ))}
+  </div>
+  <figcaption>{legende}</figcaption>
+</figure>

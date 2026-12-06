@@ -9,4 +9,5 @@ accueil: true
 ordre: 1
 couleur: violet
 maquette: shop
+resultat_texte: "Des ventes en ligne, payées par Bancontact en deux clics."
 ---

@@ -9,4 +9,5 @@ accueil: false
 ordre: 9
 couleur: violet
 maquette: logos
+resultat_texte: "Une image reconnaissable, du logo aux flyers."
 ---

@@ -5,7 +5,8 @@ import Base from '../layouts/Base.astro';
 import Final from '../components/Final.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Avis from '../components/Avis.astro';
-import { BRAND, CATS, NB } from '../lib/site';
+import { BRAND, CATS, NB, TEL, TEL_INTL } from '../lib/site';
+import { LOGOS } from '../lib/clients';
 
 const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
 // Filtres : seulement les catégories qui ont au moins un projet
@@ -14,13 +15,18 @@ const cats = CATS.filter(([c]) => projets.some(p => p.data.categorie === c));
 <Base chemin="realisations" title={`Nos réalisations web en Belgique | ${BRAND}`} desc="Sites vitrine, boutiques en ligne, logos, menus et flyers réalisés pour des indépendants et PME à Bruxelles et en Belgique." current="realisations" crumbs={[['Réalisations', 'realisations']]}>
   <section class="page-head" aria-labelledby="page-title">
     <div class="wrap reveal">
-      <h1 class="poster" id="page-title">Des projets en ligne, pour de vrais clients</h1>
-      <p class="lead">Chaque projet de cette page est en ligne ou imprimé, pour des commerces et des indépendants de Bruxelles et de Belgique. Ouvrez-les, ils fonctionnent.</p>
+      <p class="kicker">Réalisations · {LOGOS.length} commerces belges</p>
+      <h1 class="poster" id="page-title">Des commerces comme le vôtre, <span class="hl">qu'on trouve et qu'on appelle</span>.</h1>
+      <p class="lead">Plombiers, barbier, institut de beauté, restaurant, marque de vêtements : chacun avait besoin de plus de clients. Voici ce qu'on a construit pour eux et ce que ça leur apporte. Tout est en ligne, ouvrez les sites.</p>
+      <div class="btn-row" style="margin-top:26px">
+        <a class="btn btn-primary" href="/devis?maquette=1">Voir ma maquette gratuite <span aria-hidden="true">→</span></a>
+        <a class="btn btn-secondary" href={`tel:${TEL_INTL}`}>Appeler le {TEL}</a>
+      </div>
     </div>
   </section>
   <section aria-labelledby="projets-title">
     <div class="wrap">
-      <h2 class="d-md" id="projets-title" style="margin-bottom:20px">Projets récents</h2>
+      <h2 class="d-md" id="projets-title" style="margin-bottom:20px">Projets et résultats</h2>
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px">
         <div class="chips" role="group" aria-label="Filtrer par type de projet"><button class="chip" type="button" data-filter="tout" aria-pressed="true">Tout</button>{cats.map(([c, l]) => <button class="chip" type="button" data-filter={c} aria-pressed="false">{l}</button>)}</div>
         <span class="muted small" id="filter-count" aria-live="polite"></span>
@@ -29,5 +35,5 @@ const cats = CATS.filter(([c]) => projets.some(p => p.data.categorie === c));
     </div>
   </section>
   <Avis />
-<Final title="Le prochain projet sur cette page pourrait être le vôtre" text={'Décrivez votre activité en deux minutes. Devis gratuit sous 48' + NB + 'h, sans engagement.'} />
+<Final title="Votre commerce, le prochain sur cette page ?" text={'Dites-nous ce que vous faites et où ça bloque. Sous 72' + NB + 'h ouvrées, vous voyez gratuitement la page d’accueil de votre futur site.'} btn="Voir ma maquette gratuite" href="/devis?maquette=1" />
 </Base>

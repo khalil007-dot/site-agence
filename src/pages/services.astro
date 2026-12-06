@@ -1,9 +1,8 @@
 ---
 // Page Services, pensée pour faire contacter : les 7 services et leur prix visibles dès l'arrivée,
-// guide « par où commencer », les 2 offres, une carte par service (résultat, inclus, prix,
+// guide « par où commencer », une carte par service (résultat, inclus, prix,
 // délai, vraie réalisation), garanties, avis, contact, FAQ. Prix et contenus : src/data/services.json
 import Base from '../layouts/Base.astro';
-import Offres from '../components/Offres.astro';
 import Avis from '../components/Avis.astro';
 import Preuve from '../components/Preuve.astro';
 import Contact from '../components/Contact.astro';
@@ -99,7 +98,7 @@ const FAQ_LD = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
       <div class="reveal">
         <p class="kicker">Services et prix · Bruxelles et toute la Belgique</p>
         <h1 class="poster" id="page-title">Tout ce qu'il faut pour que vos clients <span class="hl">vous appellent</span>.</h1>
-        <p class="lead">Un site qui donne envie de vous contacter, une image qui inspire confiance et des visiteurs qui arrivent par Google. Chaque prix de départ est écrit sur cette page, et le devis ne bouge plus.</p>
+        <p class="lead">Être trouvé sur Google, inspirer confiance au premier regard, recevoir des demandes dès cette semaine : prenez seulement ce qui vous manque. Pour chaque service, vous voyez ce qu'il vous rapporte, ce qui est inclus et son prix de départ.</p>
         <div class="btn-row fx-cta">
           <a class="btn btn-primary btn-lg" href="/devis?maquette=1">Voir ma maquette gratuite <span aria-hidden="true">→</span></a>
           <a class="btn btn-secondary btn-lg" href={`tel:${TEL_INTL}`}>Appeler le {TEL}</a>
@@ -120,7 +119,7 @@ const FAQ_LD = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
       <div class="guide">
         <div class="guide-head">
           <h2 class="d-md" id="guide-title">Par où commencer{NB}?</h2>
-          <p class="muted">Choisissez votre situation : on vous dit ce qui vous fera gagner des clients en premier.</p>
+          <p class="muted">Choisissez la phrase qui vous ressemble : on vous dit ce qui vous fera gagner des clients en premier, et ce que ça coûte.</p>
         </div>
         <div class="gtabs" role="tablist" aria-label="Votre situation">{GUIDE.map(([sit], i) => <button class="gtab" type="button" role="tab" id={`gt-${i}`} aria-controls={`gp-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{sit}</button>)}</div>
         {GUIDE.map(([sit, conseil, ids], i) => <div class="gpanel" role="tabpanel" id={`gp-${i}`} aria-labelledby={`gt-${i}`} hidden={i !== 0}>
@@ -135,12 +134,10 @@ const FAQ_LD = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
     </div>
   </section>
 
-  <Offres />
-
   <section class="section" id="detail" aria-labelledby="detail-title">
     <div class="wrap">
       <div class="fx-head rv">
-        <h2 class="d-xl" id="detail-title">Chaque service, <span class="hl">en détail</span>.</h2>
+        <h2 class="d-xl" id="detail-title">Ce que chaque service <span class="hl">vous rapporte</span>.</h2>
         <p class="lead">Ce qu'il vous rapporte, ce qui est inclus, le délai et le prix. Prenez seulement ce qu'il vous faut : tout est fait par la même équipe.</p>
       </div>
       {FAMS.map(f => (

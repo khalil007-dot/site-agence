@@ -9,4 +9,5 @@ accueil: false
 ordre: 3
 couleur: coral
 maquette: site
+resultat_texte: "Trouvé commune par commune, appelé en un clic."
 ---

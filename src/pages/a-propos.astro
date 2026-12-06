@@ -5,12 +5,10 @@ import ClientCards from '../components/ClientCards.astro';
 import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Fondateurs from '../components/Fondateurs.astro';
-import { BRAND, COFONDATEUR, EMAIL, FONDATEUR, FONDATEURS, NB, ORG_ID, SITE_URL, SV, TEL, TEL_INTL, WHATSAPP } from '../lib/site';
+import Notifs from '../components/Notifs.astro';
+import { BRAND, COFONDATEUR, EMAIL, FONDATEUR, FONDATEURS, HORAIRES, NB, ORG_ID, SITE_URL, SV, TEL, TEL_INTL, WHATSAPP } from '../lib/site';
 
 const prenom = FONDATEUR.split(' ')[0];
-// Délai de mise en ligne d'un site vitrine (src/data/services.json)
-const delaiVitrine = (SV.find(s => s.id === 'site-vitrine')?.infos.find(x => x.label === 'Délai moyen')?.valeur ?? '5 jours ouvrables').split(' ').slice(0, 2).join(' ');
-
 const prixMaintenance = SV.find(s => s.id === 'maintenance')?.prix_mensuel ?? 39;
 // [titre, promesse, concrètement (verso de la carte)]
 const METHODE: [string, string, string][] = [
@@ -39,14 +37,18 @@ const PERSONS = await Promise.all(FONDATEURS.map(async f => {
 }));
 ---
 <Base chemin="a-propos" title={`${COFONDATEUR} et ${prenom}, agence web à Bruxelles | ${BRAND}`} desc={`${BRAND}, agence web à Bruxelles fondée par ${COFONDATEUR} et ${prenom} : sites, logos et campagnes qui font venir des clients aux commerçants et indépendants.`} current="a-propos" schema={[{ '@context': 'https://schema.org', '@type': 'AboutPage', url: SITE_URL + '/a-propos', about: { '@id': ORG_ID } }, ...PERSONS]} crumbs={[['À propos', 'a-propos']]}>
-  <section class="page-head" aria-labelledby="page-title">
-    <div class="wrap reveal">
-      <h1 class="poster" id="page-title">Deux fondateurs, zéro intermédiaire.</h1>
-      <p class="lead">Nous sommes {COFONDATEUR} et {prenom}, à Bruxelles. L'un vous accompagne du premier appel au suivi, l'autre construit votre site. Ensemble, on crée des sites qui font venir des clients aux commerçants et aux indépendants.</p>
-      <div class="btn-row" style="margin-top:28px">
-        <a class="btn btn-primary" href="/devis?mode=appel">Réserver un appel avec nous</a>
-        <a class="btn btn-secondary" href="/realisations">Voir nos réalisations</a>
+  <section class="page-head ph-split" aria-labelledby="page-title">
+    <div class="wrap ph-grid">
+      <div class="reveal">
+        <p class="kicker">À propos · deux fondateurs à Bruxelles</p>
+        <h1 class="poster" id="page-title">On juge notre travail au nombre d'appels <span class="hl">que vous recevez</span>.</h1>
+        <p class="lead">Nous sommes {COFONDATEUR} et {prenom}. Vous nous confiez votre site, votre visibilité ou votre image, et on vous parle en demandes reçues, en réservations et en ventes. C'est la seule chose qui compte pour votre commerce.</p>
+        <div class="btn-row" style="margin-top:28px">
+          <a class="btn btn-primary" href="/devis?mode=appel">Parler de mon commerce, 30 min</a>
+          <a class="btn btn-secondary" href="/realisations">Voir ce qu'on a fait</a>
+        </div>
       </div>
+      <Notifs />
     </div>
   </section>
 
@@ -81,7 +83,7 @@ const PERSONS = await Promise.all(FONDATEURS.map(async f => {
   <section class="section" aria-labelledby="methode-title">
     <div class="wrap">
       <div class="section-head split">
-        <h2 class="d-xl" id="methode-title">Comment on travaille</h2>
+        <h2 class="d-xl" id="methode-title">Ce que vous pouvez <span class="hl">attendre de nous</span></h2>
         <p class="subhead">Quatre engagements, valables pour chaque projet. Cliquez sur une carte pour voir ce que ça veut dire concrètement.</p>
       </div>
       <ul class="flips">{METHODE.map(([t, p, c], i) => <li class="rv" style={`--d:${i}`}>
@@ -90,18 +92,6 @@ const PERSONS = await Promise.all(FONDATEURS.map(async f => {
           <span class="flip-back"><small>Concrètement</small><span>{c}</span><em>Retour <span aria-hidden="true">↺</span></em></span>
         </button>
       </li>)}</ul>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="figures-title">
-    <div class="wrap">
-      <div class="section-head"><h2 class="d-xl" id="figures-title">En pratique</h2></div>
-      <div class="figures">
-        <div class="figure rv"><b><em class="cnt" data-count="48">48</em>{NB}h</b><span>pour recevoir un devis détaillé</span></div>
-        <div class="figure rv" style="--d:1"><b>{delaiVitrine}</b><span>ouvrables pour mettre un site vitrine en ligne</span></div>
-        <div class="figure rv" style="--d:2"><b><em class="cnt" data-count="24">24</em>{NB}h</b><span>de délai de réponse, jours ouvrés</span></div>
-        <div class="figure rv" style="--d:3"><b><em class="cnt" data-count="100">100</em>{NB}%</b><span>du site, du domaine et des fichiers à votre nom</span></div>
-      </div>
     </div>
   </section>
 
@@ -133,13 +123,13 @@ const PERSONS = await Promise.all(FONDATEURS.map(async f => {
   <section class="section" aria-labelledby="final-title">
     <div class="wrap">
       <div class="final">
-        <h2 class="d-xl" id="final-title">Parlons de votre projet, 30 minutes{NB}?</h2>
-        <p class="lead" style="color:rgba(255,255,255,.85)">Gratuit et sans engagement. Vous repartez avec un avis clair sur ce qui vous ferait gagner des clients, que vous travailliez avec nous ou non.</p>
+        <h2 class="d-xl" id="final-title">30 minutes pour savoir ce qui vous ramènerait des clients</h2>
+        <p class="lead" style="color:rgba(255,255,255,.85)">Gratuit et sans engagement. On regarde votre présence en ligne avec vous, et vous repartez avec les deux ou trois actions qui vous rapporteraient le plus, que vous travailliez avec nous ou non.</p>
         <div class="btn-row" style="justify-content:center">
           <a class="btn btn-primary" href="/devis?mode=appel">Réserver un appel</a>
           {WHATSAPP && <a class="btn btn-glass" href={WHATSAPP} target="_blank" rel="noopener">Écrire sur WhatsApp</a>}
         </div>
-        <p class="small" style="color:rgba(255,255,255,.8)"><a href={`tel:${TEL_INTL}`} style="color:inherit">{TEL}</a> · <a href={`mailto:${EMAIL}`} style="color:inherit">{EMAIL}</a> · Lundi au vendredi, 9{NB}h à 18{NB}h</p>
+        <p class="small" style="color:rgba(255,255,255,.8)"><a href={`tel:${TEL_INTL}`} style="color:inherit">{TEL}</a> · <a href={`mailto:${EMAIL}`} style="color:inherit">{EMAIL}</a> · {HORAIRES.charAt(0).toUpperCase() + HORAIRES.slice(1)}</p>
       </div>
     </div>
   </section>

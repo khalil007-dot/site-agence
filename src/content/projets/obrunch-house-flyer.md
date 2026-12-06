@@ -8,4 +8,5 @@ accueil: false
 ordre: 10
 couleur: orange
 maquette: logos
+resultat_texte: "Un flyer assorti au logo, prêt à distribuer."
 ---

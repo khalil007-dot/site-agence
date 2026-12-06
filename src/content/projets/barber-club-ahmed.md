@@ -9,4 +9,5 @@ accueil: false
 ordre: 4
 couleur: violet
 maquette: site
+resultat_texte: "Les clients voient les places libres et réservent seuls."
 ---

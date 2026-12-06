@@ -9,4 +9,5 @@ accueil: false
 ordre: 6
 couleur: orange
 maquette: site
+resultat_texte: "Un dépannage 24 h/24 qu'on appelle depuis son téléphone."
 ---

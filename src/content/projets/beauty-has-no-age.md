@@ -9,4 +9,5 @@ accueil: false
 ordre: 5
 couleur: magenta
 maquette: site
+resultat_texte: "Un institut qui inspire confiance avant la première visite."
 ---

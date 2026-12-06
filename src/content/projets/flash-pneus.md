@@ -9,4 +9,5 @@ accueil: true
 ordre: 0
 couleur: orange
 maquette: site
+resultat_texte: "Les clients appellent en un clic, de jour comme de nuit."
 ---
