@@ -59,12 +59,12 @@ const IMPACTS: [string, string, string][] = [
 
 // (02) Par où commencer ? : [situation du client, services conseillés, ce qu'il y gagne]
 const SITUATIONS: [string, string[], string][] = [
-  ['Vous n’avez pas encore de site', ['site-vitrine'], 'Des clients qui vous trouvent seuls, même la nuit.'],
-  ['On vous cherche sur Google… et on trouve votre concurrent', ['seo'], 'Vous passez devant, dans votre quartier.'],
-  ['Votre site ne vous apporte aucun appel', ['site-vitrine', 'seo'], 'Les mêmes visiteurs, plus de demandes.'],
+  ['Vous n’avez pas encore de site', ['site-vitrine'], 'Des clients qui vous trouvent tout seuls, même à 23 h.'],
+  ['On vous cherche sur Google… et on trouve votre concurrent', ['seo'], 'Dans votre quartier, c’est vous qu’on voit en premier.'],
+  ['Votre site ne vous apporte aucun appel', ['site-vitrine', 'seo'], 'Autant de visiteurs, mais enfin des demandes.'],
   ['Vous avez besoin de clients maintenant', ['google-ads'], 'Des demandes dès la première semaine.'],
   ['Vous voulez vendre en ligne', ['e-commerce'], 'Des ventes même quand le magasin est fermé.'],
-  ['Votre image fait amateur à côté des autres', ['logo', 'reseaux-sociaux'], 'On vous choisit parce que vous inspirez confiance.'],
+  ['À côté des concurrents, votre image fait bricolée', ['logo', 'reseaux-sociaux'], 'On vous fait confiance avant même de vous appeler.'],
 ];
 const NOMS = Object.fromEntries(SV.map(s => [s.id, s.nom_court]));
 
@@ -72,15 +72,15 @@ const NOMS = Object.fromEntries(SV.map(s => [s.id, s.nom_court]));
 const site = FORMULES.find(f => f.id === 'site')!;
 const boutique = FORMULES.find(f => f.id === 'boutique')!;
 const OFFRES = [
-  { prix: `Dès ${e(site.prix)}`, delai: site.delai, nom: site.nom, txt: 'Un site sur mesure qui transforme vos visiteurs en appels, et que vous mettez à jour vous-même après la formation.', cta: 'Choisir cette offre', href: '/devis?formule=site' },
-  { prix: `Dès ${e(boutique.prix)}`, delai: boutique.delai, nom: boutique.nom, txt: 'Une boutique pensée pour le téléphone, avec Bancontact, Apple Pay, livraison et retours déjà configurés.', cta: 'Choisir cette offre', href: '/devis?formule=boutique' },
-  { prix: 'Gratuit', delai: `Sous 72${NB}h`, nom: 'Audit de votre site', txt: 'Vous avez déjà un site ? On vous envoie les 3 corrections qui vous rapporteront le plus de demandes.', cta: 'Recevoir mon audit', href: '/devis?service=seo&audit=1' },
+  { prix: `Dès ${e(site.prix)}`, delai: site.delai, nom: site.nom, txt: 'Un site fait pour votre métier, qui pousse le visiteur à décrocher son téléphone. Après une heure de formation, vous changez vous-même textes et photos.', cta: 'Choisir cette offre', href: '/devis?formule=site' },
+  { prix: `Dès ${e(boutique.prix)}`, delai: boutique.delai, nom: boutique.nom, txt: 'Une boutique faite pour le téléphone, avec Bancontact et Apple Pay. La livraison et les retours sont réglés, et on importe vos 50 premiers produits.', cta: 'Choisir cette offre', href: '/devis?formule=boutique' },
+  { prix: 'Gratuit', delai: `Sous 72${NB}h`, nom: 'Audit de votre site', txt: 'Vous avez déjà un site ? On le regarde de près et on vous envoie les 3 corrections qui vous rapporteront le plus de demandes.', cta: 'Recevoir mon audit', href: '/devis?service=seo&audit=1' },
 ];
 
 const ETAPES: [string, string][] = [
-  ['Comprendre', 'Un appel de 30 minutes : vos clients, votre zone, ce qui vous rend différent. Sous 48 h, un devis ferme qui ne bouge plus.'],
-  ['Créer & construire', `Votre maquette d’abord, refaite sans frais si elle ne vous plaît pas. Puis les pages, la version mobile et la fiche Google : en ligne en ${delaiVitrine}.`],
-  ['Lancer & faire grandir', 'Une heure de formation, un mois de corrections offert. Ensuite, Google, la publicité et les réseaux pour que les appels continuent.'],
+  ['On s’appelle', '30 minutes au téléphone pour parler de vos clients, de votre zone et de ce qui vous distingue des autres. Sous 48 h, vous recevez un devis ferme : le prix ne bougera plus.'],
+  ['On construit', `D’abord la maquette. Si elle ne vous plaît pas, on la refait sans frais. Ensuite viennent les pages, la version mobile et votre fiche Google, et le site est en ligne en ${delaiVitrine}.`],
+  ['On lance', 'Une heure pour apprendre à modifier votre site, puis un mois de corrections offert. Quand vous voudrez plus d’appels, on s’occupe de Google, de la publicité ou des réseaux.'],
 ];
 
 const FAQ: [string, string][] = [
@@ -99,7 +99,7 @@ const WEBSITE = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': S
 const FAQ_LD = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 const fleche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
-<Base chemin="" title={`Agence web à Bruxelles : sites, Google et image de marque | ${BRAND}`} desc={`Site vitrine à partir de ${e(vitrine)} HTVA, payé une fois et en ligne en ${delaiVitrine}. Référencement, Google Ads, réseaux sociaux et logo réunis dans une seule équipe.`} current="index" schema={[ORG, WEBSITE, FAQ_LD]} darkTop>
+<Base chemin="" title={`Agence web à Bruxelles : sites, Google et image de marque | ${BRAND}`} desc={`Site vitrine dès ${e(vitrine)} HTVA, payé une fois et en ligne en ${delaiVitrine}. Et pour qu’on vous trouve : référencement, Google Ads, réseaux sociaux et logo.`} current="index" schema={[ORG, WEBSITE, FAQ_LD]} darkTop>
 
   <!-- Haut de page sombre -->
   <section class="st-hero on-dark" aria-labelledby="hero-title">
@@ -107,7 +107,7 @@ const fleche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M
     <div class="wrap st-hero-grid">
       <div class="st-hero-main">
         <h1 class="st-display" id="hero-title"><span>Sites web</span><span><em>&amp;</em>Visibilité</span></h1>
-        <p class="st-hero-lead">On crée votre site et on s’occupe de ce qui fait venir les clients : Google, la publicité, les réseaux et votre logo. <b>Une seule personne à appeler.</b></p>
+        <p class="st-hero-lead">Un site qui donne envie de vous appeler, et tout ce qu’il faut autour pour qu’on vous trouve : Google, publicité, réseaux, logo. <b>Un seul numéro, du premier croquis aux premiers appels.</b></p>
         <div class="st-hero-cta">
           <a class="btn st-btn-cream" href="/devis?maquette=1">Voir ma maquette gratuite <span class="st-ico" set:html={fleche} /></a>
           <a class="btn st-btn-ghost" href="/realisations">Voir nos réalisations</a>
@@ -212,7 +212,7 @@ const fleche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M
       </div>
     </div>
     <div class="wrap">
-      <div class="st-offres-head rv" id="formules"><h3 class="st-h3">Ou démarrez <em>directement</em></h3><p>Deux offres au prix et au périmètre clairs, payées une fois, et un audit gratuit pour ceux qui ont déjà un site.</p></div>
+      <div class="st-offres-head rv" id="formules"><h3 class="st-h3">Ou démarrez <em>directement</em></h3><p>Deux offres à prix fixe, payées une seule fois. Vous avez déjà un site{NB}? Commencez par l’audit, il est gratuit.</p></div>
       <div class="st-offres">
         {OFFRES.map((o, i) => (
           <article class={`st-offre rv${i === 0 ? ' is-main' : ''}`} style={`--d:${i}`}>
@@ -232,7 +232,7 @@ const fleche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M
     <div class="wrap">
       <div class="st-head rv">
         <div><h2 class="st-h2" id="studio-title">Une petite agence <em>à Bruxelles</em></h2></div>
-        <div class="st-head-side"><p><span translate="no">{BRAND}</span> est une agence web basée à Bruxelles. Nous accompagnons les indépendants, commerces et PME de toute la Belgique, : le site, Google, la publicité, les réseaux et le logo, au même endroit.</p></div>
+        <div class="st-head-side"><p><span translate="no">{BRAND}</span> travaille depuis Bruxelles pour des indépendants, des commerces et des PME de toute la Belgique. Le site, Google, la publicité, les réseaux, le logo : vous confiez tout au même endroit, et vous savez toujours qui appeler.</p></div>
       </div>
       <div class="st-pillars">
         <div class="rv"><span class="st-n">01</span><h3>Un seul interlocuteur</h3><p>Pas de standard ni de chef de projet : quand vous appelez, vous tombez sur la personne qui fait le travail.</p></div>
@@ -258,7 +258,7 @@ const fleche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M
       <div class="wrap">
         <div class="st-head rv">
           <div><h2 class="st-h2" id="avis-title">Ce que nos clients <em>en disent</em></h2></div>
-          <div class="st-head-side"><p>Leurs mots, publiés avec leur accord.</p></div>
+          <div class="st-head-side"><p>Ils l’ont écrit eux-mêmes, et ils ont accepté qu’on le publie.</p></div>
         </div>
         <div class="st-avis-grid">
           {avis.map(({ data: a }, i) => (

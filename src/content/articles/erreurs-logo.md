@@ -12,7 +12,7 @@ lecture: 4
 ordre: 4
 ---
 
-Un logo raté ne se voit pas toujours le jour où on le reçoit. Il se voit six mois plus tard, quand l'imprimeur demande un fichier qu'on n'a pas, quand le logo devient illisible sur une carte de visite, ou quand on découvre qu'un concurrent utilise un nom presque identique. Voici les six erreurs qu'on rencontre le plus souvent, et comment les éviter.
+Un logo raté ne se voit pas toujours le jour où on le reçoit. Il se voit six mois plus tard, quand l'imprimeur demande un fichier qu'on n'a pas, quand le logo devient illisible sur une carte de visite, ou quand on découvre qu'un concurrent utilise un nom presque identique. Ces six erreurs-là reviennent sans arrêt, et toutes s'évitent dès la commande du logo.
 
 ## 1. Un logo illisible en petit
 

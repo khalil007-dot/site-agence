@@ -26,7 +26,7 @@
       "couleur": "coral",
       "nom_court": "Entretenir",
       "nom": "Entretenir votre site",
-      "accroche": "Après la mise en ligne, on reste joignable et votre site reste rapide et sécurisé."
+      "accroche": "Après la mise en ligne, on ne disparaît pas : un message suffit pour faire changer quelque chose."
     }
   ],
   "services": [
@@ -168,7 +168,7 @@
       "famille": "image",
       "nom": "Logo et identité visuelle",
       "nom_court": "Logo",
-      "promesse": "Une image professionnelle et reconnaissable, partout où vos clients vous voient.",
+      "promesse": "Un logo qu'on reconnaît, sur votre devanture, vos cartes de visite, votre site et vos réseaux.",
       "prix_unique": 290,
       "prix_mensuel": 0,
       "pour_qui": "Pour les entreprises qui se lancent ou qui veulent moderniser leur image avant de créer leur site.",
@@ -195,7 +195,7 @@
       "famille": "entretenir",
       "nom": "Maintenance et hébergement",
       "nom_court": "Maintenance",
-      "promesse": "Un site toujours rapide, sécurisé et à jour, sans vous en occuper.",
+      "promesse": "Votre site reste rapide et à jour, et vous n'avez plus à y penser.",
       "prix_unique": 0,
       "prix_mensuel": 69,
       "pour_qui": "Pour ceux qui préfèrent envoyer un message plutôt que modifier leur site eux-mêmes.",

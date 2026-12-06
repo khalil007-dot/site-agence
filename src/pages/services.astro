@@ -27,7 +27,7 @@ const RESULTAT: Record<string, string> = {
   seo: 'En haut de Google quand on cherche votre métier près de chez vous.',
   'google-ads': 'Des appels dès la première semaine.',
   'reseaux-sociaux': 'Des publications chaque semaine, sans y passer vos soirées.',
-  logo: 'Une image qu’on reconnaît et qui inspire confiance.',
+  logo: 'Un logo qu’on retient, et qui fait sérieux au premier regard.',
   maintenance: 'Un message, et c’est modifié.',
 };
 
@@ -44,8 +44,8 @@ const PREUVES: Record<string, { img: ImageMetadata; client: string; quoi: string
 const GUIDE: [string, string, string[]][] = [
   ['Je lance mon activité', "Commencez par le logo : les couleurs du site en découlent. Puis un site vitrine pour être trouvé dès l'ouverture.", ['logo', 'site-vitrine']],
   ["J'ai un site, mais peu de demandes", "Il vous manque sans doute des visiteurs. Google Ads en amène dès la première semaine, le référencement en amène durablement.", ['google-ads', 'seo']],
-  ['Je veux vendre en ligne', "Une boutique pensée pour le téléphone, une image soignée, puis du référencement pour attirer les acheteurs.", ['e-commerce', 'logo', 'seo']],
-  ['Je veux être présent sur les réseaux', "Une image soignée d'abord, puis des publications régulières à vos couleurs, sans y passer vos soirées.", ['logo', 'reseaux-sociaux']],
+  ['Je veux vendre en ligne', "D'abord une boutique qui marche bien sur téléphone, avec une image soignée. Ensuite le référencement, pour que les acheteurs la trouvent.", ['e-commerce', 'logo', 'seo']],
+  ['Je veux être présent sur les réseaux', "Une image qui tient la route d'abord, puis des publications chaque semaine à vos couleurs. Vous validez le calendrier une fois par mois, on s'occupe du reste.", ['logo', 'reseaux-sociaux']],
   ["Je veux qu'on s'occupe de mon site", "Hébergement, sauvegardes, mises à jour et petites modifications chaque mois, sans engagement.", ['maintenance']],
 ];
 const budget = (ids: string[]) => {
@@ -96,9 +96,9 @@ const FAQ_LD = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
   <section class="sx-hero" aria-labelledby="page-title">
     <div class="wrap sx-hero-grid">
       <div class="reveal">
-        <p class="kicker">Services et prix · Bruxelles et toute la Belgique</p>
+        <p class="kicker">Services et prix</p>
         <h1 class="poster" id="page-title">Tout ce qu'il faut pour que vos clients <span class="hl">vous appellent</span>.</h1>
-        <p class="lead">Être trouvé sur Google, inspirer confiance au premier regard, recevoir des demandes dès cette semaine : prenez seulement ce qui vous manque. Pour chaque service, vous voyez ce qu'il vous rapporte, ce qui est inclus et son prix de départ.</p>
+        <p class="lead">Vous n’avez pas besoin de tout. Prenez ce qui vous manque : pour chaque service, vous voyez ce qu’il vous rapporte, ce qu’il comprend et son prix de départ, avant même de nous appeler.</p>
         <div class="btn-row fx-cta">
           <a class="btn btn-primary btn-lg" href="/devis?maquette=1">Voir ma maquette gratuite <span aria-hidden="true">→</span></a>
           <a class="btn btn-secondary btn-lg" href={`tel:${TEL_INTL}`}>Appeler le {TEL}</a>
@@ -119,7 +119,7 @@ const FAQ_LD = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
       <div class="guide">
         <div class="guide-head">
           <h2 class="d-md" id="guide-title">Par où commencer{NB}?</h2>
-          <p class="muted">Choisissez la phrase qui vous ressemble : on vous dit ce qui vous fera gagner des clients en premier, et ce que ça coûte.</p>
+          <p class="muted">Choisissez la phrase qui vous ressemble. On vous dit par quoi commencer pour gagner des clients, et combien ça coûte.</p>
         </div>
         <div class="gtabs" role="tablist" aria-label="Votre situation">{GUIDE.map(([sit], i) => <button class="gtab" type="button" role="tab" id={`gt-${i}`} aria-controls={`gp-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{sit}</button>)}</div>
         {GUIDE.map(([sit, conseil, ids], i) => <div class="gpanel" role="tabpanel" id={`gp-${i}`} aria-labelledby={`gt-${i}`} hidden={i !== 0}>
@@ -138,7 +138,7 @@ const FAQ_LD = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
     <div class="wrap">
       <div class="fx-head rv">
         <h2 class="d-xl" id="detail-title">Ce que chaque service <span class="hl">vous rapporte</span>.</h2>
-        <p class="lead">Ce qu'il vous rapporte, ce qui est inclus, le délai et le prix. Prenez seulement ce qu'il vous faut : tout est fait par la même équipe.</p>
+        <p class="lead">Pour chacun : le résultat attendu, le contenu, le délai et le prix. Et du logo à la publicité, c’est la même équipe qui s’en occupe, donc tout va ensemble.</p>
       </div>
       {FAMS.map(f => (
         <div class="sx-fam" id={f.id}>

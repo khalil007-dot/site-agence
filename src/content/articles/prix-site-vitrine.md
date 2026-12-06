@@ -13,7 +13,7 @@ lecture: 3
 ordre: 1
 ---
 
-En Belgique, un site vitrine coûte de 0 € si vous le faites vous-même à 15 000 € avec une agence, plus 100 à 600 € par an pour l'hébergement et la maintenance. L'écart est énorme, et il s'explique. Voici ce qui fait varier le prix, et comment estimer votre budget.
+En Belgique, un site vitrine coûte de 0 € si vous le faites vous-même à 15 000 € avec une agence, plus 100 à 600 € par an pour l'hébergement et la maintenance. L'écart fait peur, mais il s'explique assez simplement : tout dépend de qui fait le site et de ce que vous lui demandez.
 
 ## Les trois façons de faire un site
 

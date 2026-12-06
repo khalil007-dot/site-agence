@@ -12,7 +12,7 @@ lecture: 5
 ordre: 3
 ---
 
-Quand quelqu'un cherche « boulangerie Ixelles » ou « plombier Uccle », Google affiche d'abord une carte avec trois entreprises. Ces trois places viennent des fiches Google Business, pas des sites internet. Selon Google, elles dépendent de trois choses : la **pertinence** de votre fiche, la **distance** avec la personne qui cherche, et votre **notoriété**. Vous ne pouvez pas changer la distance, mais vous pouvez travailler les deux autres. Voici les huit réglages qui comptent le plus.
+Quand quelqu'un cherche « boulangerie Ixelles » ou « plombier Uccle », Google affiche d'abord une carte avec trois entreprises. Ces trois places viennent des fiches Google Business, pas des sites internet. Selon Google, elles dépendent de trois choses : la **pertinence** de votre fiche, la **distance** avec la personne qui cherche, et votre **notoriété**. La distance, vous n'y pouvez rien. Les deux autres se travaillent, et huit réglages font l'essentiel de la différence.
 
 <figure class="fig"><div class="fig-box">
 <span class="fig-tag">Exemple : ce que voit votre client sur Google</span>

@@ -25,8 +25,8 @@ export const COFONDATEUR = reglages.cofondateur;
 // Les deux fondateurs : photo dans src/assets/fondateurs/<id>.jpg
 // pid : identifiant unique de la personne pour Google, le même sur toutes les pages
 export const FONDATEURS = [
-  { id: 'wassim', nom: COFONDATEUR, profil: reglages.profil_cofondateur, role: 'Commercial, marketing et relation client', mission: "Votre contact du premier appel au suivi : il comprend votre activité, construit l'offre avec vous et suit vos résultats." },
-  { id: 'khalil', nom: FONDATEUR, profil: reglages.profil_fondateur, role: 'Stratégie et développement', mission: 'Il conçoit et construit votre site ou votre boutique : rapide, solide et pensé pour faire appeler ou acheter.' },
+  { id: 'wassim', nom: COFONDATEUR, profil: reglages.profil_cofondateur, role: 'Commercial, marketing et relation client', mission: "Votre contact du premier appel au suivi. Il apprend votre métier, vous propose l'offre qui vous va, puis regarde avec vous ce que ça rapporte." },
+  { id: 'khalil', nom: FONDATEUR, profil: reglages.profil_fondateur, role: 'Stratégie et développement', mission: 'Il conçoit et construit votre site ou votre boutique, et le règle pour qu’il charge vite et donne envie d’appeler ou d’acheter.' },
 ].map(f => ({ ...f, pid: reglages.url_site + '/a-propos#' + f.id }));
 // Référence courte à une personne, pour l'auteur d'un article ou les fondateurs de l'agence
 export const personRef = (f: (typeof FONDATEURS)[number]) => ({ '@type': 'Person', '@id': f.pid, name: f.nom, url: reglages.url_site + '/a-propos' });
