@@ -24,9 +24,9 @@
     {
       "id": "entretenir",
       "couleur": "coral",
-      "nom_court": "Accompagner",
-      "nom": "Vous accompagner",
-      "accroche": "Après la mise en ligne, on reste là : on entretient votre site, ou on vous apprend à faire vous-même."
+      "nom_court": "Entretenir",
+      "nom": "Entretenir votre site",
+      "accroche": "Après la mise en ligne, on reste joignable et votre site reste rapide et sécurisé."
     }
   ],
   "services": [
@@ -164,60 +164,6 @@
       ]
     },
     {
-      "id": "contenu",
-      "famille": "visibilite",
-      "nom": "Création de contenu photo et vidéo",
-      "nom_court": "Photo et vidéo",
-      "promesse": "Des photos et des vidéos qui donnent envie de pousser votre porte.",
-      "prix_unique": 0,
-      "prix_mensuel": 0,
-      "pour_qui": "Pour les commerces qui vendent avec l'image : restaurants, coiffeurs, instituts, boutiques, et les artisans qui montrent leurs chantiers.",
-      "infos": [
-        {
-          "label": "Formats",
-          "valeur": "Reels, photos, carrousels"
-        },
-        {
-          "label": "Tournage",
-          "valeur": "Dans votre commerce"
-        }
-      ],
-      "inclus": [
-        "Liste de plans préparée avec vous avant le tournage",
-        "Tournage photo et vidéo dans votre commerce",
-        "Reels et TikTok verticaux, montés et sous-titrés",
-        "Photos retouchées pour le site, Google et les réseaux",
-        "Légendes prêtes à publier"
-      ]
-    },
-    {
-      "id": "strategie-marque",
-      "famille": "image",
-      "nom": "Stratégie de marque",
-      "nom_court": "Stratégie de marque",
-      "promesse": "Savoir quoi dire, à qui, et pourquoi on doit vous choisir plutôt qu'un concurrent.",
-      "prix_unique": 0,
-      "prix_mensuel": 0,
-      "pour_qui": "Pour ceux qui se lancent, qui changent d'activité, ou qui n'arrivent pas à dire en une phrase ce qui les rend différents.",
-      "infos": [
-        {
-          "label": "Démarrage",
-          "valeur": "Atelier avec vous"
-        },
-        {
-          "label": "Livrable",
-          "valeur": "Guide de marque"
-        }
-      ],
-      "inclus": [
-        "Atelier de découverte sur votre activité et vos clients",
-        "Analyse de trois concurrents de votre zone",
-        "Positionnement : ce qui vous rend différent, en une phrase",
-        "Portrait de vos clients idéaux et de ce qu'ils cherchent",
-        "Ton, messages clés et phrase d'accroche pour le site et les réseaux"
-      ]
-    },
-    {
       "id": "logo",
       "famille": "image",
       "nom": "Logo et identité visuelle",
@@ -269,33 +215,6 @@
         "Sauvegarde chaque jour et mises à jour de sécurité",
         "1 h de modifications par mois, traitées sous 2 jours ouvrables",
         "Surveillance : on est prévenu si le site tombe"
-      ]
-    },
-    {
-      "id": "coaching",
-      "famille": "entretenir",
-      "nom": "Coaching digital",
-      "nom_court": "Coaching digital",
-      "promesse": "Apprendre à gérer vous-même vos réseaux et votre fiche Google, avec un plan clair.",
-      "prix_unique": 0,
-      "prix_mensuel": 0,
-      "pour_qui": "Pour les indépendants qui préfèrent garder la main, et veulent la méthode et les outils pour bien faire.",
-      "infos": [
-        {
-          "label": "Format",
-          "valeur": "En visio ou chez vous"
-        },
-        {
-          "label": "Plan",
-          "valeur": "90 jours"
-        }
-      ],
-      "inclus": [
-        "Audit de vos réseaux et de votre fiche Google",
-        "Plan d'action sur 90 jours, adapté à votre temps",
-        "Calendrier de publication et idées de contenus",
-        "Prise en main de Canva et d'un outil de planification",
-        "Suivi par WhatsApp après la séance"
       ]
     }
   ],

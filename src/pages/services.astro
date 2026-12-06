@@ -1,64 +1,62 @@
 ---
-// Page Services : visuels de vrais projets en haut, « Par où commencer ? » (6 situations),
-// la liste illustrée des 10 services (chacun mène à sa page /services/<id>), la méthode, la FAQ prix.
-// Prix et contenus : src/data/services.json · contenu des pages détaillées : src/data/pages-services.ts
+// Page Services, pensée pour faire contacter : les 7 services et leur prix visibles dès l'arrivée,
+// guide « par où commencer », une carte par service (résultat, inclus, prix,
+// délai, vraie réalisation), garanties, avis, contact, FAQ. Prix et contenus : src/data/services.json
 import Base from '../layouts/Base.astro';
+import Avis from '../components/Avis.astro';
 import Preuve from '../components/Preuve.astro';
+import Contact from '../components/Contact.astro';
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import imgBarber from '../assets/projets/barber-club-ahmed.jpg';
-import imgStreet from '../assets/projets/streetsapp.jpg';
-import imgPlombier from '../assets/projets/plombier-urgent-bruxelles.jpg';
-import imgLiege from '../assets/projets/plombier-urgent-liege.jpg';
-import imgFlash from '../assets/projets/flash-pneus.jpg';
-import imgLogo from '../assets/projets/obrunch-house-logo.jpg';
-import { BRAND, EMAIL, FAMS, NB, ORG_ID, SITE_URL, SV, TEL, TEL_INTL, WHATSAPP, e, prixDes, surDevis } from '../lib/site';
+import captureBarber from '../assets/projets/barber-club-ahmed.jpg';
+import capturePlombier from '../assets/projets/plombier-urgent-bruxelles.jpg';
+import captureStreetSapp from '../assets/projets/streetsapp.jpg';
+import logoObrunch from '../assets/projets/obrunch-house-logo.jpg';
+import { BRAND, EMAIL, FAMS, FORMULES, NB, ORG_ID, SITE_URL, SV, TEL, TEL_INTL, WHATSAPP, e, prixDepart } from '../lib/site';
 
 const BYID = Object.fromEntries(SV.map(s => [s.id, s]));
-const FAM = Object.fromEntries(FAMS.map(f => [f.id, f.nom_court]));
+const devisLabel = (court: string) => (['SEO', 'Google Ads'].includes(court) ? court : court.toLowerCase());
+// Paiement en 3 mensualités sans frais pour les services payés en une fois
+const mensualite = (p: number) => e(Math.round(p / 3));
+const prixAffiche = (s: (typeof SV)[number]) => 'à partir de ' + prixDepart(s);
 
-// Une ligne par service : ce qu'il change pour le client
+// Ce que le service change pour le client, en une phrase (titre de sa carte)
 const RESULTAT: Record<string, string> = {
   'site-vitrine': 'Un site qui fait appeler, en ligne en 5 jours.',
   'e-commerce': 'Une boutique qui vend aussi pendant que vous dormez.',
   seo: 'En haut de Google quand on cherche votre métier près de chez vous.',
   'google-ads': 'Des appels dès la première semaine.',
-  'reseaux-sociaux': 'Un compte vivant qui rassure, sans y passer vos soirées.',
-  contenu: 'Des photos et vidéos qui donnent envie de venir.',
-  'strategie-marque': 'Qu’on vous choisisse, vous, et pas un autre.',
+  'reseaux-sociaux': 'Des publications chaque semaine, sans y passer vos soirées.',
   logo: 'Une image qu’on reconnaît et qui inspire confiance.',
   maintenance: 'Un message, et c’est modifié.',
-  coaching: 'Gérer vos réseaux vous-même, avec une méthode.',
 };
 
-// Vignette de chaque service : capture d'un vrai projet, ou pictogramme quand on n'en a pas encore
-const VIGNETTE: Record<string, ImageMetadata> = {
-  'site-vitrine': imgBarber, 'e-commerce': imgStreet, seo: imgPlombier, 'google-ads': imgLiege, logo: imgLogo, maintenance: imgFlash,
-};
-const PICTO: Record<string, string> = {
-  'reseaux-sociaux': '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6" fill="currentColor"/>',
-  contenu: '<path d="M4 8.5A2.5 2.5 0 0 1 6.5 6H8l1.5-2h5L16 6h1.5A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.5"/>',
-  'strategie-marque': '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
-  coaching: '<path d="M3 9.5 12 5l9 4.5-9 4.5z"/><path d="M7 11.5V16c0 1.2 2.2 2.5 5 2.5s5-1.3 5-2.5v-4.5"/>',
+// Vraies réalisations à montrer sur la carte d'un service
+const PREUVES: Record<string, { img: ImageMetadata; client: string; quoi: string; lien?: string }> = {
+  'site-vitrine': { img: captureBarber, client: 'Barber Club by Ahmed', quoi: 'Site avec réservation en ligne, Schaerbeek', lien: 'https://barberclubbyahmed.com/' },
+  'e-commerce': { img: captureStreetSapp, client: 'Street Sapp', quoi: 'Boutique de sportswear et sneakers', lien: 'https://streetsapp.be/' },
+  seo: { img: capturePlombier, client: 'Plombier Urgent', quoi: 'Une page par commune de Bruxelles', lien: 'https://plombier-urgent-bruxelles.be/' },
+  'google-ads': { img: capturePlombier, client: 'Plombier Urgent', quoi: 'Une annonce et une page par commune', lien: 'https://plombier-urgent-bruxelles.be/' },
+  logo: { img: logoObrunch, client: "O'Brunch House", quoi: 'Logo, puis flyer assorti' },
 };
 
-// « Par où commencer ? » : la situation dite avec les mots du client, puis les services qui y répondent
-const SITUATIONS: [string, string[]][] = [
-  ['Je lance mon activité', ['strategie-marque', 'logo', 'site-vitrine']],
-  ['J’ai un site, mais le téléphone ne sonne pas', ['google-ads', 'seo']],
-  ['Je veux vendre en ligne', ['e-commerce']],
-  ['Mon image fait amateur à côté des concurrents', ['logo', 'contenu']],
-  ['Je veux déléguer mes réseaux', ['reseaux-sociaux', 'contenu']],
-  ['Je veux apprendre à le faire moi-même', ['coaching']],
+// Guide « Par où commencer ? » : [situation, conseil, services recommandés]
+const GUIDE: [string, string, string[]][] = [
+  ['Je lance mon activité', "Commencez par le logo : les couleurs du site en découlent. Puis un site vitrine pour être trouvé dès l'ouverture.", ['logo', 'site-vitrine']],
+  ["J'ai un site, mais peu de demandes", "Il vous manque sans doute des visiteurs. Google Ads en amène dès la première semaine, le référencement en amène durablement.", ['google-ads', 'seo']],
+  ['Je veux vendre en ligne', "Une boutique pensée pour le téléphone, une image soignée, puis du référencement pour attirer les acheteurs.", ['e-commerce', 'logo', 'seo']],
+  ['Je veux être présent sur les réseaux', "Une image soignée d'abord, puis des publications régulières à vos couleurs, sans y passer vos soirées.", ['logo', 'reseaux-sociaux']],
+  ["Je veux qu'on s'occupe de mon site", "Hébergement, sauvegardes, mises à jour et petites modifications chaque mois, sans engagement.", ['maintenance']],
 ];
+const budget = (ids: string[]) => {
+  // Si les services choisis forment une des offres, on affiche son prix
+  const offre = FORMULES.find(f => f.services.length === ids.length && f.services.every(id => ids.includes(id)));
+  if (offre) return e(offre.prix);
+  const once = ids.reduce((t, id) => t + BYID[id].prix_unique, 0), mois = ids.reduce((t, id) => t + BYID[id].prix_mensuel, 0);
+  return [once && e(once), mois && e(mois) + '/mois'].filter(Boolean).join(' + ');
+};
 
-// Notre façon de travailler, en trois temps : [titre, ce qui se passe]
-const METHODE: [string, string][] = [
-  ['Comprendre', 'Un appel de 30 minutes : votre activité, vos clients, ce qui bloque. On vous dit honnêtement ce qui vous rapportera le plus.'],
-  ['Créer', 'Vous voyez la maquette avant qu’on construise. Vous validez, ou on ajuste jusqu’à ce que ça vous ressemble.'],
-  ['Faire grandir', 'Mise en ligne, puis suivi : visibilité, modifications, chiffres. On reste vos interlocuteurs.'],
-];
-
+// Ce qu'on garantit sur chaque projet : [titre, détail]
 const GARANTIES: [string, string][] = [
   ['Votre maquette avant de signer', 'Sous 72 h ouvrées, vous voyez la page d’accueil de votre futur site. Gratuit.'],
   ['Un prix ferme', 'Le montant du devis est celui de la facture. Aucun supplément.'],
@@ -72,6 +70,8 @@ const FAQ: [string, string][] = [
   ['Les prix affichés sont-ils les vrais prix ?', "Ce sont des prix de départ, hors TVA, pour un projet courant. Le devis gratuit donne le montant exact selon votre projet (nombre de pages, de produits, de langues…), et il ne bouge plus ensuite."],
   ['Puis-je payer en plusieurs fois ?', "Oui, de deux façons : 40 % à la signature et 60 % à la mise en ligne, ou 3 mensualités sans frais. Cela vaut pour les sites et le logo ; les services mensuels se paient chaque mois."],
   ['Les services mensuels m’engagent-ils longtemps ?', "La maintenance est sans engagement. Le référencement demande 3 mois au départ, le temps que Google prenne en compte le travail. Ensuite, vous arrêtez avec un mois de préavis."],
+  ['Le budget Google Ads est-il compris ?', "Non. Le prix couvre la création et le suivi des campagnes. Le budget versé à Google est payé directement par vous, et vous fixez son plafond."],
+  ['Combien de temps avant d’avoir des résultats ?', "Google Ads : dès la première semaine. Référencement : premiers effets en 2 à 4 mois. Un nouveau site bien construit commence à recevoir des demandes dès sa mise en ligne, si on lui amène des visiteurs."],
   ['À qui appartient le site ?', "À vous : nom de domaine, contenus, fichiers du logo. Si vous partez, vous gardez tout."],
 ];
 
@@ -79,115 +79,118 @@ const SERVICES_LD = {
   '@context': 'https://schema.org', '@type': 'ItemList', name: 'Services de ' + BRAND,
   itemListElement: SV.map((s, i) => {
     const price = String(s.prix_unique || s.prix_mensuel);
-    const offers = { '@type': 'Offer', priceCurrency: 'EUR', price, priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'EUR', unitText: s.prix_mensuel ? 'MONTH' : 'projet', valueAddedTaxIncluded: false } };
     return {
       '@type': 'ListItem', position: i + 1,
       item: {
-        '@type': 'Service', name: s.nom, url: SITE_URL + '/services/' + s.id, description: s.promesse + ' ' + s.pour_qui, provider: { '@id': ORG_ID },
+        '@type': 'Service', name: s.nom, url: SITE_URL + '/services#' + s.id, description: s.promesse + ' ' + s.pour_qui, provider: { '@id': ORG_ID },
         areaServed: [{ '@type': 'City', name: 'Bruxelles' }, { '@type': 'Country', name: 'Belgique' }],
-        ...(!surDevis(s) && { offers }),
+        offers: { '@type': 'Offer', priceCurrency: 'EUR', price, priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'EUR', unitText: s.prix_mensuel ? 'MONTH' : 'projet', valueAddedTaxIncluded: false } },
       },
     };
   }),
 };
 const FAQ_LD = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---
-<Base chemin="services" title={`Nos services : site, SEO, Google Ads, réseaux, logo à Bruxelles | ${BRAND}`} desc={`Site vitrine dès ${e(BYID['site-vitrine'].prix_unique)}, boutique en ligne, SEO, Google Ads, réseaux sociaux, photo et vidéo, stratégie de marque, logo, maintenance et coaching. Une seule équipe à Bruxelles, prix affichés, maquette gratuite.`} current="services" schema={[SERVICES_LD, FAQ_LD]} crumbs={[['Services', 'services']]}>
+<Base chemin="services" title={`Services et prix : site, logo, SEO et Google Ads à Bruxelles | ${BRAND}`} desc={`Site vitrine à partir de ${e(BYID['site-vitrine'].prix_unique)}, boutique en ligne, logo, SEO, Google Ads, réseaux sociaux et maintenance à Bruxelles. Prix affichés, maquette gratuite avant de signer, paiement en 3 fois.`} current="services" schema={[SERVICES_LD, FAQ_LD]} crumbs={[['Services', 'services']]}>
 
-  <section class="sh-hero" aria-labelledby="page-title">
-    <div class="wrap sh-grid">
+  <section class="sx-hero" aria-labelledby="page-title">
+    <div class="wrap sx-hero-grid">
       <div class="reveal">
-        <p class="sh-pill">Nos services · {SV.length} expertises, 1 seule équipe</p>
-        <h1 class="poster" id="page-title">Du premier regard au coup de fil, <span class="hl">on s’occupe de tout</span>.</h1>
-        <p class="lead">Site, Google, publicité, réseaux, image de marque : tout ce qui fait qu’un client vous trouve, vous fait confiance et vous appelle. Prenez un service, ou combinez-les avec un seul interlocuteur.</p>
-        <div class="btn-row">
-          <a class="btn btn-primary btn-lg" href="/devis?mode=appel">Réserver mon appel offert <span aria-hidden="true">→</span></a>
-          <a class="btn btn-secondary btn-lg" href="#expertises">Voir les {SV.length} services</a>
+        <p class="kicker">Services et prix · Bruxelles et toute la Belgique</p>
+        <h1 class="poster" id="page-title">Tout ce qu'il faut pour que vos clients <span class="hl">vous appellent</span>.</h1>
+        <p class="lead">Être trouvé sur Google, inspirer confiance au premier regard, recevoir des demandes dès cette semaine : prenez seulement ce qui vous manque. Pour chaque service, vous voyez ce qu'il vous rapporte, ce qui est inclus et son prix de départ.</p>
+        <div class="btn-row fx-cta">
+          <a class="btn btn-primary btn-lg" href="/devis?maquette=1">Voir ma maquette gratuite <span aria-hidden="true">→</span></a>
+          <a class="btn btn-secondary btn-lg" href={`tel:${TEL_INTL}`}>Appeler le {TEL}</a>
         </div>
+        <p class="note">Votre page d'accueil sous 72{NB}h ouvrées · Gratuit, sans engagement · Paiement en 3 fois sans frais</p>
         <Preuve />
       </div>
-      <div class="sh-collage" aria-hidden="true">
-        <div class="sh-c sh-c1"><Image src={imgBarber} alt="" widths={[420, 640]} sizes="340px" loading="eager" /></div>
-        <div class="sh-c sh-c2"><Image src={imgStreet} alt="" widths={[360, 540]} sizes="280px" loading="eager" /></div>
-        <div class="sh-c sh-c3"><Image src={imgLogo} alt="" widths={[220, 400]} sizes="180px" loading="eager" /></div>
-        <span class="sh-tag sh-t1">Site web</span>
-        <span class="sh-tag sh-t2">Boutique</span>
-        <span class="sh-tag sh-t3">Logo</span>
-        <span class="sh-tag sh-t4">Google</span>
-      </div>
+      <nav class="sx-menu reveal" aria-labelledby="menu-title">
+        <p class="sx-menu-t" id="menu-title">Les {SV.length} services en un coup d'œil</p>
+        <ul>{SV.map(s => <li><a href={`#${s.id}`}><span><b>{s.nom_court}</b><small>{RESULTAT[s.id]}</small></span><em>{prixAffiche(s)}</em></a></li>)}</ul>
+        <a class="sx-menu-guide" href="#guide">Vous hésitez{NB}? Trouvez par où commencer <span aria-hidden="true">↓</span></a>
+      </nav>
     </div>
   </section>
 
-  <div class="svp-band-wrap" aria-hidden="true"><div class="svp-band"><div class="svp-band-track">{[0, 1].map(() => SV.map(s => <span>{s.nom_court}</span>))}</div></div></div>
-
-  <section class="section" id="orientation" aria-labelledby="orient-title">
+  <section class="section-tight" id="guide" aria-labelledby="guide-title">
     <div class="wrap">
-      <div class="sh-orient">
-        <div class="sh-orient-head">
-          <p class="svp-label">(01) Orientation</p>
-          <h2 class="d-xl" id="orient-title">Par où <span class="hl">commencer</span>{NB}?</h2>
-          <p class="muted">Partez de votre situation, on vous oriente vers ce qui vous rapportera des clients en premier.</p>
-          <a class="link-u" href="/devis?mode=appel">Vous hésitez{NB}? Parlons-en 30 min →</a>
+      <div class="guide">
+        <div class="guide-head">
+          <h2 class="d-md" id="guide-title">Par où commencer{NB}?</h2>
+          <p class="muted">Choisissez la phrase qui vous ressemble : on vous dit ce qui vous fera gagner des clients en premier, et ce que ça coûte.</p>
         </div>
-        <ul class="sh-sits">{SITUATIONS.map(([t, ids]) => <li><a href={`/services/${ids[0]}`}>
-          <b>{t}</b>
-          <span class="sh-sit-foot"><small>{ids.map(id => BYID[id].nom_court).join(' + ')}</small><span class="svp-go" aria-hidden="true">→</span></span>
-        </a></li>)}</ul>
+        <div class="gtabs" role="tablist" aria-label="Votre situation">{GUIDE.map(([sit], i) => <button class="gtab" type="button" role="tab" id={`gt-${i}`} aria-controls={`gp-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{sit}</button>)}</div>
+        {GUIDE.map(([sit, conseil, ids], i) => <div class="gpanel" role="tabpanel" id={`gp-${i}`} aria-labelledby={`gt-${i}`} hidden={i !== 0}>
+          <p class="gconseil">{conseil}</p>
+          <div class="grecos">{ids.map(id => <a class="greco" href={`#${id}`}><span>{BYID[id].nom_court}</span><small class="greco-from">à partir de</small><b>{prixDepart(BYID[id])}</b><small>Voir le détail ↓</small></a>)}</div>
+          <div class="gfoot">
+            <span class="m-budget">Budget de départ : <b>{budget(ids)}</b></span>
+            <a class="btn btn-primary" href={`/devis?service=${ids.join(',')}`}>Devis pour ces services</a>
+          </div>
+        </div>)}
       </div>
     </div>
   </section>
 
-  <section class="section on-dark sh-list-sec" id="expertises" aria-labelledby="exp-title">
+  <section class="section" id="detail" aria-labelledby="detail-title">
     <div class="wrap">
-      <div class="svp-head svp-head-split">
-        <div><p class="svp-label">(02) Expertises</p><h2 class="d-xl" id="exp-title">Nos {SV.length} <span class="hl-tomato">expertises</span></h2></div>
-        <p class="subhead">Chaque service a sa page : pour qui, ce qu’il change pour vous, ce que vous recevez et le prix.</p>
+      <div class="fx-head rv">
+        <h2 class="d-xl" id="detail-title">Ce que chaque service <span class="hl">vous rapporte</span>.</h2>
+        <p class="lead">Ce qu'il vous rapporte, ce qui est inclus, le délai et le prix. Prenez seulement ce qu'il vous faut : tout est fait par la même équipe.</p>
       </div>
-      <ul class="sh-list">{SV.map((s, i) => <li><a href={`/services/${s.id}`}>
-        <span class="sh-thumb">{VIGNETTE[s.id]
-          ? <Image src={VIGNETTE[s.id]} alt="" widths={[160, 280]} sizes="120px" />
-          : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={PICTO[s.id]} />}</span>
-        <span class="sh-name"><small>({String(i + 1).padStart(2, '0')}) {FAM[s.famille]}</small><b>{s.nom}</b></span>
-        <span class="sh-desc">{RESULTAT[s.id]}</span>
-        <em>{prixDes(s)}</em>
-        <span class="svp-go" aria-hidden="true">↗</span>
-      </a></li>)}</ul>
-      <p class="sh-note">Prix hors TVA. Sites et logo payables en 3 fois sans frais. Chaque projet reçoit un devis ferme, qui ne bouge plus.</p>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="methode-title">
-    <div class="wrap">
-      <div class="svp-head svp-head-split">
-        <div><p class="svp-label">(03) Méthode</p><h2 class="d-xl" id="methode-title">Notre <span class="hl">méthode</span></h2></div>
-        <p class="subhead">La même pour chaque service. Vous savez toujours où en est votre projet, et à qui parler.</p>
-      </div>
-      <ol class="sh-method">{METHODE.map(([t, d], i) => <li><span>0{i + 1}</span><b>{t}</b><p>{d}</p></li>)}</ol>
-      <ul class="sh-garanties">{GARANTIES.map(([t]) => <li>{t}</li>)}</ul>
-    </div>
-  </section>
-
-  <section class="section-tight" id="faq" aria-labelledby="faq-title">
-    <div class="wrap faq">
-      <div><p class="svp-label">(04) FAQ</p><h2 class="d-xl" id="faq-title">Vos questions</h2><p class="lead" style="margin-top:18px">Une autre question{NB}? Appelez le <a class="link-u" href={`tel:${TEL_INTL}`}>{TEL}</a>{WHATSAPP && <>, écrivez-nous <a class="link-u" href={WHATSAPP} target="_blank" rel="noopener">sur WhatsApp</a></>} ou à <a class="link-u" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p></div>
-      <div class="faq-list">{FAQ.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="final-title">
-    <div class="wrap">
-      <div class="sh-final on-dark">
-        <div>
-          <p class="svp-label">Prochaine étape · appel offert de 30 min</p>
-          <h2 class="d-xl" id="final-title">Un projet en tête{NB}? <span class="hl-tomato">Parlons-en.</span></h2>
-          <p class="lead">30 minutes, gratuites et sans engagement. On regarde votre présence en ligne avec vous, et vous repartez avec les deux ou trois actions qui vous rapporteraient le plus.</p>
-          <div class="btn-row">
-            <a class="btn btn-accent btn-lg" href="/devis?mode=appel">Réserver mon appel <span aria-hidden="true">→</span></a>
-            {WHATSAPP && <a class="btn btn-glass btn-lg" href={WHATSAPP} target="_blank" rel="noopener">Écrire sur WhatsApp</a>}
+      {FAMS.map(f => (
+        <div class="sx-fam" id={f.id}>
+          <p class="sx-fam-t" style={`--c:var(--${f.couleur})`}><b>{f.nom}</b><span>{f.accroche}</span></p>
+          <div class="sx-cards">
+            {SV.filter(s => s.famille === f.id).map(s => {
+              const pr = PREUVES[s.id];
+              return <article class="sx-card rv" id={s.id} aria-labelledby={`${s.id}-t`} style={`--c:var(--${f.couleur})`}>
+                <header class="sx-card-head">
+                  <div>
+                    <h3 id={`${s.id}-t`}>{s.nom}</h3>
+                    <p class="sx-res">{RESULTAT[s.id]}</p>
+                  </div>
+                  <p class="sx-price"><small>À partir de</small><b>{prixDepart(s)}</b>{s.prix_unique > 0 && <span>ou 3{NB}×{NB}{mensualite(s.prix_unique)} sans frais</span>}</p>
+                </header>
+                <p class="sx-for">{s.promesse} {s.pour_qui}</p>
+                <ul class="checks sx-inclus">{s.inclus.map(x => <li>{x}</li>)}</ul>
+                <dl class="sx-facts">{s.infos.map(x => <div><dt>{x.label}</dt><dd>{x.valeur}</dd></div>)}</dl>
+                {pr && <a class="sx-proof" href={pr.lien || '/realisations'} target={pr.lien ? '_blank' : undefined} rel={pr.lien ? 'noopener' : undefined}><Image src={pr.img} alt="" widths={[160, 320]} sizes="96px" /><span><small>Exemple réel</small><b>{pr.client}{pr.lien && <span aria-hidden="true"> ↗</span>}</b>{pr.quoi}</span></a>}
+                <div class="sx-ctas">
+                  <a class="btn btn-primary" href={`/devis?service=${s.id}`}>Devis {devisLabel(s.nom_court)}</a>
+                  {WHATSAPP && <a class="btn btn-secondary" href={WHATSAPP.split('?')[0] + '?text=' + encodeURIComponent(`Bonjour, j'ai une question sur le service ${s.nom_court}.`)} target="_blank" rel="noopener">Une question{NB}?</a>}
+                </div>
+              </article>;
+            })}
           </div>
         </div>
-        <Image class="sh-final-img" src={imgPlombier} alt="" widths={[420, 640]} sizes="(max-width: 900px) 0px, 420px" />
+      ))}
+    </div>
+  </section>
+
+  <section class="section-tight" aria-labelledby="garanties-title">
+    <div class="wrap">
+      <div class="panel panel-lime sx-garanties">
+        <h2 class="d-md" id="garanties-title">Vous ne prenez <span class="hl hl-white">aucun risque</span>.</h2>
+        <ul>{GARANTIES.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}</ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/devis?maquette=1">Voir ma maquette gratuite <span aria-hidden="true">→</span></a>
+          <a class="btn btn-secondary" href={`tel:${TEL_INTL}`}>Appeler le {TEL}</a>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <Avis max={4} />
+
+  <Contact />
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq">
+      <div><h2 class="d-xl" id="faq-title">Prix, paiement, engagement</h2><p class="lead" style="margin-top:18px">Les questions qu'on nous pose avant de signer. Une autre question{NB}? Appelez le <a class="link-u" href={`tel:${TEL_INTL}`}>{TEL}</a>{WHATSAPP && <>, écrivez-nous <a class="link-u" href={WHATSAPP} target="_blank" rel="noopener">sur WhatsApp</a></>} ou à <a class="link-u" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p></div>
+      <div class="faq-list">{FAQ.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
     </div>
   </section>
 </Base>

@@ -3,8 +3,8 @@ import { getCollection } from 'astro:content';
 import { BRAND, EMAIL, FAMS, FONDATEURS, FORMULES, HORAIRES, SITE_URL, SV, TEL } from '../lib/site';
 
 export async function GET() {
-  const price = (s: (typeof SV)[number]) => (s.prix_unique ? `à partir de ${s.prix_unique} € HT` : s.prix_mensuel ? `à partir de ${s.prix_mensuel} € HT par mois` : 'sur devis');
-  const famTxt = FAMS.map(f => `\n### ${f.nom}\n` + SV.filter(s => s.famille === f.id).map(s => `- [${s.nom}](${SITE_URL}/services/${s.id}) : ${price(s)}. ${s.pour_qui}\n`).join('')).join('');
+  const price = (s: (typeof SV)[number]) => (s.prix_unique ? `à partir de ${s.prix_unique} € HT` : `à partir de ${s.prix_mensuel} € HT par mois`);
+  const famTxt = FAMS.map(f => `\n### ${f.nom}\n` + SV.filter(s => s.famille === f.id).map(s => `- [${s.nom}](${SITE_URL}/services#${s.id}) : ${price(s)}. ${s.pour_qui}\n`).join('')).join('');
   const articles = (await getCollection('articles', p => !p.data.a_paraitre)).sort((a, b) => a.data.ordre - b.data.ordre);
   const forTxt = FORMULES.map(f => `- ${f.nom} : à partir de ${f.prix} € HTVA, payé une fois ou en 3 fois sans frais, en ligne en ${f.delai}. ${f.inclus.join(', ')}.
 `).join('');
