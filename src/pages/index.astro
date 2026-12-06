@@ -11,6 +11,9 @@ import { LOGOS } from '../lib/clients';
 import shotFlash from '../assets/projets/flash-pneus.jpg';
 import shotStreet from '../assets/projets/streetsapp.jpg';
 import shotOmiMenu from '../assets/projets/omi-menu.jpg';
+import shotObrunchLogo from '../assets/projets/obrunch-house-logo.jpg';
+import shotObrunchCarte from '../assets/projets/obrunch-house-flyer.jpg';
+import logoOmi from '../assets/clients/omi.png';
 import shotPlombier from '../assets/projets/plombier-urgent-bruxelles.jpg';
 import shotBarber from '../assets/projets/barber-club-ahmed.jpg';
 import shotBhna from '../assets/projets/beauty-has-no-age.jpg';
@@ -34,14 +37,17 @@ const EXPERTISES: [string, string][] = [
 ];
 
 // (01) Réalisations : grandes cartes avec capture et étiquette en verre dépoli
-type Real = { nom: string; quoi: string; lien: string; img: ImageMetadata; fond: string; large?: boolean; flat?: boolean };
+// kind : 'site' (capture du site), 'ads' (aperçu d'annonce Google dessiné en HTML), 'identite' (logos, menu, carte de visite)
+// taille : largeur sur la grille de 12 colonnes (7 + 5 par rangée, 12 = pleine largeur)
+type Real = { nom: string; quoi: string; lien: string; fond: string; taille: 5 | 7 | 12; kind?: 'site' | 'ads' | 'identite'; img?: ImageMetadata };
 const REALS: Real[] = [
-  { nom: 'Plombier Urgent', quoi: 'Site web, une page par commune & Google Ads', lien: 'https://plombier-urgent-bruxelles.be/', img: shotPlombier, fond: '#1C1830', large: true },
-  { nom: 'Street Sapp', quoi: 'Boutique en ligne · paiement Bancontact', lien: 'https://streetsapp.be/', img: shotStreet, fond: '#5B3FE0' },
-  { nom: 'Barber Club by Ahmed', quoi: 'Site web avec réservation en ligne', lien: 'https://barberclubbyahmed.com/', img: shotBarber, fond: '#2A2140' },
-  { nom: 'Beauty Has No Age', quoi: 'Site vitrine · institut de beauté', lien: 'https://bhna.be/', img: shotBhna, fond: '#E3DBFF', large: true },
-  { nom: 'Flash Pneus', quoi: 'Site vitrine · pneus 24 h/24', lien: 'https://flashpneus.be/', img: shotFlash, fond: '#9A3DE8', large: true },
-  { nom: 'OMI Restaurant', quoi: 'Logo & menu', lien: '/realisations?type=logo', img: shotOmiMenu, fond: '#FBE4F3', flat: true },
+  { nom: 'Beauty Has No Age', quoi: 'Site vitrine · institut de beauté', lien: 'https://bhna.be/', img: shotBhna, fond: '#E3DBFF', taille: 7 },
+  { nom: 'Plombier Urgent', quoi: 'Site web, une page par commune', lien: 'https://plombier-urgent-bruxelles.be/', img: shotPlombier, fond: '#1C1830', taille: 5 },
+  { nom: 'Campagne Google Ads', quoi: 'Plombier Urgent · annonces en haut de Google', lien: '/services#google-ads', kind: 'ads', fond: '#ECE6FF', taille: 5 },
+  { nom: 'Logos & identité visuelle', quoi: 'OMI · O’Brunch House : logo, menu, carte de visite', lien: '/realisations?type=logo', kind: 'identite', fond: '#1D3A2C', taille: 7 },
+  { nom: 'Barber Club by Ahmed', quoi: 'Site web avec réservation en ligne', lien: 'https://barberclubbyahmed.com/', img: shotBarber, fond: '#2A2140', taille: 7 },
+  { nom: 'Flash Pneus', quoi: 'Site vitrine · pneus 24 h/24', lien: 'https://flashpneus.be/', img: shotFlash, fond: '#9A3DE8', taille: 5 },
+  { nom: 'Street Sapp', quoi: 'Boutique en ligne · paiement Bancontact', lien: 'https://streetsapp.be/', img: shotStreet, fond: '#5B3FE0', taille: 12 },
 ];
 
 // « Ce que ça a changé pour eux » : vrais clients, leurs mots (avis publiés avec leur accord)
@@ -143,10 +149,36 @@ const fleche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M
       </div>
       <div class="st-reals">
         {REALS.map((r, i) => (
-          <a class={`st-real rv${r.large ? ' is-large' : ''}`} style={`--bg:${r.fond};--d:${i % 2}`} href={r.lien} target={r.lien.startsWith('http') ? '_blank' : undefined} rel={r.lien.startsWith('http') ? 'noopener' : undefined}>
-            <div class={`st-real-vis${r.flat ? ' flat' : ''}`}>
-              <Image class="st-desk" src={r.img} alt={`${r.nom} : ${r.quoi}`} widths={[600, 1000]} sizes="(max-width: 860px) 92vw, 700px" />
-            </div>
+          <a class={`st-real rv t-${r.taille}${r.kind ? ' k-' + r.kind : ''}`} style={`--bg:${r.fond};--d:${i % 2}`} href={r.lien} target={r.lien.startsWith('http') ? '_blank' : undefined} rel={r.lien.startsWith('http') ? 'noopener' : undefined}>
+            {r.kind === 'ads' ? (
+              <div class="st-real-vis">
+                <div class="st-serp" aria-label="Aperçu d'une annonce Google Ads sponsorisée">
+                  <div class="st-serp-bar"><span class="st-g">Google</span><span class="st-q">plombier urgent bruxelles</span></div>
+                  <div class="st-ad">
+                    <p class="st-ad-spons">Sponsorisé</p>
+                    <p class="st-ad-site"><span class="st-fav">P</span><span><b>Plombier Urgent</b><small>plombier-urgent-bruxelles.be</small></span></p>
+                    <p class="st-ad-t">Plombier à Bruxelles en 30 min | Dès 130 €, 24 h/24</p>
+                    <p class="st-ad-d">Dans les 19 communes, de jour comme de nuit. Prix écrit et signé avant toute intervention. Garantie 2 ans.</p>
+                    <p class="st-ad-call">Appeler · 0492 66 69 43</p>
+                  </div>
+                  <div class="st-org" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <div class="st-org" aria-hidden="true"><i></i><i></i><i></i></div>
+                </div>
+              </div>
+            ) : r.kind === 'identite' ? (
+              <div class="st-real-vis st-ident">
+                <Image class="st-id-menu" src={shotOmiMenu} alt="Menu du restaurant OMI avec son logo en forme d'arbre" widths={[500, 800]} sizes="(max-width: 860px) 50vw, 380px" />
+                <div class="st-id-logos">
+                  <span class="st-id-tile st-id-omi"><Image src={logoOmi} alt="Logo d'OMI Restaurant" height={150} /></span>
+                  <span class="st-id-tile"><Image src={shotObrunchLogo} alt="Logo d'O'Brunch House" widths={[300, 500]} sizes="200px" /></span>
+                </div>
+                <span class="st-id-carte"><Image src={shotObrunchCarte} alt="Carte de visite d'O'Brunch House avec QR codes" widths={[700, 1200]} sizes="(max-width: 860px) 90vw, 600px" /></span>
+              </div>
+            ) : (
+              <div class="st-real-vis">
+                <Image class="st-desk" src={r.img!} alt={`${r.nom} : ${r.quoi}`} widths={[600, 1000, 1400]} sizes="(max-width: 860px) 92vw, 760px" />
+              </div>
+            )}
             <div class="st-glass"><div><h3>{r.nom}</h3><p>{r.quoi}</p></div><span class="st-round" set:html={fleche} /></div>
           </a>
         ))}
