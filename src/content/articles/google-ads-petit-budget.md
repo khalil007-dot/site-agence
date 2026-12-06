@@ -68,7 +68,7 @@ Une étude de LocaliQ sur plus de 16 000 campagnes en 2025 donne un coût moyen 
 <div class="callout">
 <h2 style="margin:0;font-size:1.5rem">Faites le calcul pour votre métier</h2>
 <p>Donnez-nous l'adresse de votre site. Sous 72 h, on vous dit si Google Ads peut être rentable pour vous, et ce qu'il faut corriger avant de lancer une campagne.</p>
-<a class="btn btn-primary" href="/#audit">Recevoir mon audit gratuit</a>
+<a class="btn btn-primary" href="/devis?service=seo&audit=1">Recevoir mon audit gratuit</a>
 </div>
 
 <p class="note">Chiffres de référence : <a class="link" href="https://searchengineland.com/google-ads-costs-keep-rising-but-conversion-rates-improved-in-2025-477927">LocaliQ, Search Advertising Benchmarks 2025</a>, rapporté par Search Engine Land. L'exemple chiffré est une illustration, pas une promesse de résultat.</p>

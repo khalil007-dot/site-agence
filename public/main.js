@@ -401,11 +401,14 @@ if (form) {
     form.querySelector('button[type="submit"]').textContent = 'Recevoir ma maquette gratuite';
   }
   // Venu du bloc « Audit gratuit » : seulement le nom et l'e-mail à donner, et on parle d'audit, pas de devis
-  const audit = q.get('audit') && q.get('site');
+  // Avec ?site=… (champ de saisie) l'adresse est reprise ; sans (bouton « Recevoir mon audit »), on la demande
+  const audit = q.get('audit') === '1';
   if (audit) {
-    form.site.value = q.get('site');
+    if (q.get('site')) form.site.value = q.get('site');
     const note = document.getElementById('audit-note');
-    note.textContent = 'Audit gratuit de ' + q.get('site') + ' : il ne manque que votre nom et votre e-mail.';
+    note.textContent = q.get('site')
+      ? 'Audit gratuit de ' + q.get('site') + ' : il ne manque que votre nom et votre e-mail.'
+      : 'Audit gratuit : indiquez l’adresse de votre site, puis votre nom et votre e-mail. Sous 72 h ouvrées, vous recevez les 3 corrections les plus utiles.';
     note.hidden = false;
     document.getElementById('step-3-titre').textContent = 'Où vous envoyer l\u2019audit\u00a0?';
     document.getElementById('step-3-txt').textContent = 'Vous recevez votre audit gratuit par e-mail sous 72\u00a0h ouvrées : les 3 corrections les plus utiles pour votre site.';
@@ -426,7 +429,7 @@ if (form) {
   };
 
   // Audit gratuit : services déjà choisis, on va directement aux coordonnées ; maquette : à la description
-  if (audit) show(2);
+  if (audit) show(q.get('site') ? 2 : 1);
   else if (maquette) show(1);
 
   const setError = (field, text) => {
@@ -487,7 +490,7 @@ if (form) {
     document.getElementById('recap-mail').textContent = form.email.value.trim();
     if (audit) {
       const t = document.getElementById('done-txt');
-      t.textContent = 'Votre audit gratuit de ' + q.get('site') + ' arrive à l\u2019adresse ';
+      t.textContent = 'Votre audit gratuit de ' + (form.site.value.trim() || 'votre site') + ' arrive à l\u2019adresse ';
       const b = document.createElement('strong');
       b.style.color = 'var(--ink)';
       b.textContent = form.email.value.trim();
