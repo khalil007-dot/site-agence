@@ -12,8 +12,9 @@ interface Props {
   schema?: object[];
   crumbs?: [string, string][];
   noindex?: boolean;
+  darkTop?: boolean; // haut de page sombre (accueil) : en-tête clair posé sur le visuel
 }
-const { chemin, title, desc, current = '', sticky = true, schema = [], crumbs, noindex = false } = Astro.props;
+const { chemin, title, desc, current = '', sticky = true, schema = [], crumbs, noindex = false, darkTop = false } = Astro.props;
 
 const url = pageUrl(chemin);
 const blocks = [...schema];
@@ -21,7 +22,7 @@ if (crumbs) blocks.push({
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
   itemListElement: [['Accueil', ''], ...crumbs].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE_URL + '/' + u })),
 });
-const links = [['/services', 'services', 'Services'], ['/realisations', 'realisations', 'Réalisations'], ['/#formules', 'formules', 'Prix'], ['/#methode', 'methode', 'Méthode'], ['/a-propos', 'a-propos', 'À propos']];
+const links = [['/', 'index', 'Accueil'], ['/services', 'services', 'Nos services'], ['/realisations', 'realisations', 'Nos réalisations'], ['/a-propos', 'a-propos', 'Le studio']];
 const active = current === 'article' ? 'conseils' : current;
 const FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='8' fill='%23090909'/%3E%3Cpath d='M19 8.5H9.5v11H19M9.5 14h7' fill='none' stroke='%23fff' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='21.5' cy='5.5' r='3' fill='%23D44DF0'/%3E%3C/svg%3E";
 ---
@@ -34,7 +35,7 @@ const FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBo
 <meta name="description" content={desc}>
 {noindex ? <meta name="robots" content="noindex, follow"> : <meta name="robots" content="index, follow, max-image-preview:large">}
 {!noindex && <link rel="canonical" href={url}>}
-<meta name="theme-color" content="#F8F4EC">
+<meta name="theme-color" content="#F6F5F1">
 <meta name="geo.region" content="BE-BRU">
 <meta name="geo.placename" content="Bruxelles">
 <meta property="og:type" content={current === 'article' ? 'article' : 'website'}>
@@ -52,19 +53,20 @@ const FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBo
 <link rel="apple-touch-icon" href="/logo.png">
 <link rel="preload" href="/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href={`/styles.css?v=${BUILD}`}>
+<link rel="stylesheet" href={`/studio.css?v=${BUILD}`}>
 {GOOGLE_ADS && <script is:inline define:vars={{ id: GOOGLE_ADS, conv: CONVERSIONS }}>window.EPURE_ADS = { id, conv };</script>}
 {CLARITY && <script is:inline define:vars={{ clarity: CLARITY }}>window.EPURE_CLARITY = clarity;</script>}
 <script is:inline src={`/main.js?v=${BUILD}`} defer></script>
 {blocks.map(b => <script is:inline type="application/ld+json" set:html={JSON.stringify(b)} />)}
 {CLE_ANALYTICS && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CLE_ANALYTICS })}></script>}
 </head>
-<body class={sticky ? 'has-sticky' : undefined}>
+<body class={[sticky && 'has-sticky', darkTop ? 'dark-top' : 'light-top'].filter(Boolean).join(' ')}>
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="/" translate="no"><Logo />{BRAND}</a>
-    <nav class="nav-links" id="nav-links" aria-label="Navigation principale">{links.map(([h, k, t]) => <a href={h} aria-current={k === active ? 'page' : undefined}>{t}</a>)}<a class="mobile-cta" href="/devis">Demander un devis gratuit</a></nav>
-    <div class="nav-cta"><a class="nav-tel" href={`tel:${TEL_INTL}`} aria-label={`Nous appeler au ${TEL}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>{TEL}</a><a class="btn btn-primary" href="/devis">Devis gratuit <span aria-hidden="true">→</span></a></div>
+    <a class="brand" href="/" translate="no"><Logo /><span class="brand-t">{BRAND.split(' ')[0]}<small>{BRAND.split(' ').slice(1).join(' ')}</small></span></a>
+    <nav class="nav-links" id="nav-links" aria-label="Navigation principale">{links.map(([h, k, t]) => <a href={h} aria-current={k === active ? 'page' : undefined}>{t}</a>)}<a class="mobile-cta" href="/devis">Contacter le studio</a></nav>
+    <div class="nav-cta"><a class="btn st-btn-wine" href="/devis">Contacter le studio <span aria-hidden="true">↗</span></a></div>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Ouvrir le menu"><span></span></button>
   </div>
 </header>
@@ -73,19 +75,22 @@ const FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBo
 <slot />
 </main>
 
-<footer class="on-dark">
+<footer class="on-dark st-foot">
   <div class="wrap">
+    <div class="st-foot-top">
+      <p class="st-foot-big">Faisons sonner <i>votre téléphone</i>.</p>
+      <a class="btn st-btn-cream" href="/devis?maquette=1">Voir ma maquette gratuite <span class="st-ico" aria-hidden="true">↗</span></a>
+    </div>
     <div class="foot-grid">
       <div>
-        <a class="brand" href="/" translate="no"><Logo />{BRAND}</a>
-        <p class="about">Agence web à Bruxelles. Sites internet, logos et visibilité sur Google pour les indépendants, commerces et PME de toute la Belgique.</p>
-        <a class="btn btn-accent" href="/devis" style="margin-top:22px">Recevoir mon devis gratuit</a>
+        <a class="brand" href="/" translate="no"><Logo /><span class="brand-t">{BRAND.split(' ')[0]}<small>{BRAND.split(' ').slice(1).join(' ')}</small></span></a>
+        <p class="about">Agence web à Bruxelles. Nous aidons les indépendants, commerces et PME de toute la Belgique à être trouvés, choisis et appelés.</p>
       </div>
-      <div><h2>Services</h2><ul>{SV.slice(0, 5).map(s => <li><a href={`/services#${s.id}`}>{s.nom_court}</a></li>)}</ul></div>
-      <div><h2>Et aussi</h2><ul>{SV.slice(5).map(s => <li><a href={`/services#${s.id}`}>{s.nom_court}</a></li>)}</ul></div>
-      <div><h2>Agence</h2><ul><li><a href="/#formules">Offres et prix</a></li><li><a href="/a-propos">À propos</a></li><li><a href="/realisations">Réalisations</a></li><li><a href="/conseils">Conseils</a></li><li><a href="/devis">Demander un devis</a></li><li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li><li><a href={`tel:${TEL_INTL}`}>{TEL}</a></li></ul></div>
+      <div><h2>Menu</h2><ul><li><a href="/">Accueil</a></li><li><a href="/services">Nos services</a></li><li><a href="/realisations">Nos réalisations</a></li><li><a href="/a-propos">Le studio</a></li><li><a href="/conseils">Conseils</a></li><li><a href="/devis">Contact</a></li></ul></div>
+      <div><h2>Services</h2><ul>{SV.map(s => <li><a href={`/services#${s.id}`}>{s.nom_court}</a></li>)}</ul></div>
+      <div><h2>Contact</h2><ul><li><a href={`tel:${TEL_INTL}`}>{TEL}</a></li><li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>{WHATSAPP && <li><a href={WHATSAPP} target="_blank" rel="noopener">WhatsApp</a></li>}<li>Bruxelles · toute la Belgique</li></ul></div>
     </div>
-    <div class="foot-bottom"><span><span translate="no">{BRAND}</span>, Bruxelles, Belgique.</span><span class="foot-legal"><a href="/mentions-legales">Mentions légales et confidentialité</a>{(GOOGLE_ADS || CLARITY) && <button class="foot-cookies" type="button" data-consent-open>Cookies</button>}</span></div>
+    <div class="foot-bottom"><span>© {new Date().getFullYear()} <span translate="no">{BRAND}</span>, Bruxelles, Belgique.</span><span class="foot-legal"><a href="/mentions-legales">Mentions légales et confidentialité</a>{(GOOGLE_ADS || CLARITY) && <button class="foot-cookies" type="button" data-consent-open>Cookies</button>}</span></div>
   </div>
 </footer>
 {sticky && <div class="sticky-cta"><a class="btn btn-secondary" href={`tel:${TEL_INTL}`}>Appeler</a>{WHATSAPP && <a class="btn btn-secondary" href={WHATSAPP} target="_blank" rel="noopener">WhatsApp</a>}<a class="btn btn-primary" href="/devis">Devis</a></div>}

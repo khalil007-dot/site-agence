@@ -1,299 +1,276 @@
 ---
-// Page d'accueil, tournée vers le résultat et le contact : titre + les 7 services et ce qu'ils rapportent,
-// « Où ça bloque ? » (situations du client), réalisations, avant / après des clients, calculateur de
-// rentabilité, 2 offres, audit gratuit, garanties et méthode, contact, FAQ.
-// Textes écrits pour convertir (skills copywriting, cro, marketing-psychology).
+// Accueil : structure et style inspirés d'un studio de design premium
+// (haut de page sombre, grands titres à empattements, sections numérotées (01)…(05), cartes de réalisations
+// avec étiquette en verre dépoli). Contenu, prix, services et clients : ceux d'Épure Studio, sans ajout.
 import Base from '../layouts/Base.astro';
-import Offres from '../components/Offres.astro';
-import Preuve from '../components/Preuve.astro';
 import Contact from '../components/Contact.astro';
-import ClientCards from '../components/ClientCards.astro';
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { getCollection } from 'astro:content';
 import { LOGOS } from '../lib/clients';
 import shotFlash from '../assets/projets/flash-pneus.jpg';
-import shotFlashMobile from '../assets/projets/flash-pneus-mobile.jpg';
 import shotStreet from '../assets/projets/streetsapp.jpg';
-import shotStreetMobile from '../assets/projets/streetsapp-mobile.jpg';
 import shotOmiMenu from '../assets/projets/omi-menu.jpg';
-import shotObrunch from '../assets/projets/obrunch-house-logo.jpg';
 import shotPlombier from '../assets/projets/plombier-urgent-bruxelles.jpg';
-import shotPlombierMobile from '../assets/projets/plombier-urgent-bruxelles-mobile.jpg';
 import shotBarber from '../assets/projets/barber-club-ahmed.jpg';
-import shotBarberMobile from '../assets/projets/barber-club-ahmed-mobile.jpg';
 import shotBhna from '../assets/projets/beauty-has-no-age.jpg';
-import shotBhnaMobile from '../assets/projets/beauty-has-no-age-mobile.jpg';
-import shotLiege from '../assets/projets/plombier-urgent-liege.jpg';
-import shotLiegeMobile from '../assets/projets/plombier-urgent-liege-mobile.jpg';
 import { BRAND, EMAIL, FORMULES, MAINTENANCE, NB, ORG, SITE_URL, SV, TEL, TEL_INTL, WHATSAPP, e } from '../lib/site';
 
-const prix = (id: string) => SV.find(s => s.id === id)!;
-const vitrine = prix('site-vitrine').prix_unique;
-const maintenance = MAINTENANCE;
-const delaiVitrine = prix('site-vitrine').infos[0].valeur;
-// Offre d'appel : la page d'accueil du futur site, montrée gratuitement avant toute signature
+const svc = (id: string) => SV.find(s => s.id === id)!;
+const vitrine = svc('site-vitrine').prix_unique;
+const delaiVitrine = svc('site-vitrine').infos[0].valeur;
 const DELAI_MAQUETTE = `72${NB}h ouvrées`;
+const prixCourt = (id: string) => { const s = svc(id); return s.prix_unique ? e(s.prix_unique) : `${e(s.prix_mensuel)}/mois`; };
 
-// Panneau du haut de page : les 7 services, chacun dit ce qu'il rapporte. [id, ce que ça rapporte]
-const GAINS: [string, string][] = [
-  ['site-vitrine', 'Des appels et des demandes, même quand vous êtes occupé'],
-  ['e-commerce', 'Des ventes jour et nuit, même boutique fermée'],
-  ['seo', 'En haut de Google quand on cherche votre métier près de chez vous'],
-  ['google-ads', 'Des demandes dès la première semaine'],
-  ['reseaux-sociaux', 'Des clients qui vous découvrent sur Instagram et TikTok'],
-  ['logo', 'Une image qui inspire confiance au premier regard'],
-  ['maintenance', 'Un site toujours en ligne, modifié sur simple message'],
+// Les 7 expertises du panneau du haut : [id du service, nom affiché]
+const EXPERTISES: [string, string][] = [
+  ['site-vitrine', 'Site vitrine'],
+  ['e-commerce', 'Boutique en ligne'],
+  ['seo', 'Référencement Google'],
+  ['google-ads', 'Publicité Google Ads'],
+  ['reseaux-sociaux', 'Réseaux sociaux'],
+  ['logo', 'Logo & identité visuelle'],
+  ['maintenance', 'Maintenance & hébergement'],
+];
+
+// (01) Réalisations : grandes cartes avec capture et étiquette en verre dépoli
+type Real = { nom: string; quoi: string; lien: string; img: ImageMetadata; fond: string; large?: boolean; flat?: boolean };
+const REALS: Real[] = [
+  { nom: 'Plombier Urgent', quoi: 'Site web, une page par commune & Google Ads', lien: 'https://plombier-urgent-bruxelles.be/', img: shotPlombier, fond: '#1C1830', large: true },
+  { nom: 'Street Sapp', quoi: 'Boutique en ligne · paiement Bancontact', lien: 'https://streetsapp.be/', img: shotStreet, fond: '#5B3FE0' },
+  { nom: 'Barber Club by Ahmed', quoi: 'Site web avec réservation en ligne', lien: 'https://barberclubbyahmed.com/', img: shotBarber, fond: '#2A2140' },
+  { nom: 'Beauty Has No Age', quoi: 'Site vitrine · institut de beauté', lien: 'https://bhna.be/', img: shotBhna, fond: '#E3DBFF', large: true },
+  { nom: 'Flash Pneus', quoi: 'Site vitrine · pneus 24 h/24', lien: 'https://flashpneus.be/', img: shotFlash, fond: '#9A3DE8', large: true },
+  { nom: 'OMI Restaurant', quoi: 'Logo & menu', lien: '/realisations?type=logo', img: shotOmiMenu, fond: '#FBE4F3', flat: true },
+];
+
+// « Ce que ça a changé pour eux » : vrais clients, leurs mots (avis publiés avec leur accord)
+const IMPACTS: [string, string, string][] = [
+  ['1 page par commune', 'Maintenant chaque commune de Bruxelles a sa page, nos prix sont clairs et on nous appelle en un clic depuis le téléphone.', 'Plombier Urgent · Site web & Google Ads'],
+  ['Réservations en ligne', 'Aujourd’hui mes clients voient mes prix et les places libres, et ils réservent en ligne.', 'Barber Club · Site avec réservation'],
+  ['Ventes par Bancontact', 'La boutique est rapide sur téléphone, le paiement par Bancontact marche tout de suite, et j’ajoute mes produits moi-même.', 'Street Sapp · Boutique en ligne'],
+];
+
+// (02) Par où commencer ? : [situation du client, services conseillés, ce qu'il y gagne]
+const SITUATIONS: [string, string[], string][] = [
+  ['Vous n’avez pas encore de site', ['site-vitrine'], 'Des clients qui vous trouvent seuls, même la nuit.'],
+  ['On vous cherche sur Google… et on trouve votre concurrent', ['seo'], 'Vous passez devant, dans votre quartier.'],
+  ['Votre site ne vous apporte aucun appel', ['site-vitrine', 'seo'], 'Les mêmes visiteurs, plus de demandes.'],
+  ['Vous avez besoin de clients maintenant', ['google-ads'], 'Des demandes dès la première semaine.'],
+  ['Vous voulez vendre en ligne', ['e-commerce'], 'Des ventes même quand le magasin est fermé.'],
+  ['Votre image fait amateur à côté des autres', ['logo', 'reseaux-sociaux'], 'On vous choisit parce que vous inspirez confiance.'],
 ];
 const NOMS = Object.fromEntries(SV.map(s => [s.id, s.nom_court]));
-const prixCourt = (id: string) => { const s = prix(id); return s.prix_unique ? e(s.prix_unique) : `${e(s.prix_mensuel)}/mois`; };
 
-// « Où ça bloque ? » : la situation dite avec les mots du client, ce qu'on fait, ce qu'il y gagne, les services
-const SITUATIONS: { dit: string; fait: string; gain: string; ids: string[]; fond: string }[] = [
-  { dit: 'Je n’ai pas de site. Je vis du bouche-à-oreille.', fait: 'Un site clair sur téléphone, avec vos prix, vos photos et un bouton pour appeler. Votre fiche Google est remise en ordre.', gain: 'Des clients qui vous trouvent seuls, même la nuit.', ids: ['site-vitrine'], fond: 'var(--yellow)' },
-  { dit: 'On me cherche sur Google… et on tombe sur mon concurrent.', fait: 'On travaille les mots que tapent vos clients, votre fiche Google et vos avis, commune par commune.', gain: 'Vous passez devant, dans votre quartier.', ids: ['seo'], fond: 'var(--sky)' },
-  { dit: 'J’ai un site, mais il ne m’apporte aucun appel.', fait: 'On regarde ce qui fait fuir vos visiteurs, puis on réécrit ce qui compte : le titre, l’offre, les boutons.', gain: 'Les mêmes visiteurs, plus de demandes.', ids: ['site-vitrine', 'seo'], fond: 'var(--pink)' },
-  { dit: 'J’ai besoin de clients maintenant, pas dans six mois.', fait: 'Des annonces Google sur votre métier et votre zone, une page faite pour appeler, et chaque appel compté.', gain: 'Des demandes dès la première semaine.', ids: ['google-ads'], fond: 'var(--lime)' },
-  { dit: 'Je veux vendre en ligne, pas seulement en boutique.', fait: 'Une boutique pensée pour le téléphone, Bancontact et Apple Pay, livraison et retours configurés.', gain: 'Des ventes même quand le magasin est fermé.', ids: ['e-commerce'], fond: 'var(--sky)' },
-  { dit: 'Mon image fait amateur à côté des autres.', fait: 'Un logo et des couleurs qui vous ressemblent, puis des publications régulières à votre image.', gain: 'On vous choisit parce que vous inspirez confiance.', ids: ['logo', 'reseaux-sociaux'], fond: 'var(--yellow)' },
+// « Ou démarrez directement » : les 2 offres à prix clair + l'audit gratuit
+const site = FORMULES.find(f => f.id === 'site')!;
+const boutique = FORMULES.find(f => f.id === 'boutique')!;
+const OFFRES = [
+  { prix: `Dès ${e(site.prix)}`, delai: site.delai, nom: site.nom, txt: 'Un site sur mesure qui transforme vos visiteurs en appels, et que vous mettez à jour vous-même après la formation.', cta: 'Choisir cette offre', href: '/devis?formule=site' },
+  { prix: `Dès ${e(boutique.prix)}`, delai: boutique.delai, nom: boutique.nom, txt: 'Une boutique pensée pour le téléphone, avec Bancontact, Apple Pay, livraison et retours déjà configurés.', cta: 'Choisir cette offre', href: '/devis?formule=boutique' },
+  { prix: 'Gratuit', delai: `Sous 72${NB}h`, nom: 'Audit de votre site', txt: 'Vous avez déjà un site ? On vous envoie les 3 corrections qui vous rapporteront le plus de demandes.', cta: 'Recevoir mon audit', href: '/devis?service=seo&audit=1' },
 ];
 
-// « Ce que ça a changé pour eux » : vrais clients, avant / après, et leurs mots (avis publiés avec leur accord)
-const CHANGEMENTS: { client: string; quoi: string; avant: string; apres: string; dit: string; qui: string; lien: string; img: ImageMetadata }[] = [
-  { client: 'Plombier Urgent', quoi: 'Site et Google Ads · Bruxelles', avant: 'Un site presque vide, invisible commune par commune.', apres: 'Une page par commune, des annonces Google, l’appel en un clic.', dit: 'Maintenant chaque commune de Bruxelles a sa page, nos prix sont clairs et on nous appelle en un clic depuis le téléphone.', qui: 'Plombier Urgent', lien: 'https://plombier-urgent-bruxelles.be/', img: shotPlombier },
-  { client: 'Barber Club by Ahmed', quoi: 'Site avec réservation · Schaerbeek', avant: 'Un salon qui ouvre, sans site.', apres: 'Les prix et les places libres en ligne, les clients réservent seuls.', dit: 'Aujourd’hui mes clients voient mes prix et les places libres, et ils réservent en ligne.', qui: 'Ahmed, Barber Club', lien: 'https://barberclubbyahmed.com/', img: shotBarber },
-  { client: 'Street Sapp', quoi: 'Boutique en ligne · Belgique', avant: 'Des vêtements à vendre, sans boutique en ligne.', apres: 'Une boutique rapide sur téléphone, payée par Bancontact.', dit: 'La boutique est rapide sur téléphone, le paiement par Bancontact marche tout de suite, et j’ajoute mes produits moi-même.', qui: 'Mehdi, Street Sapp', lien: 'https://streetsapp.be/', img: shotStreet },
-];
-
-// Calculateur de rentabilité : valeur d'un client et nouveaux clients par mois (choix du visiteur)
-const VALEURS = [50, 150, 400, 1000];
-const NOUVEAUX = [2, 5, 10, 20];
-
-// Sites en ligne montrés dans « De vrais sites » : [nom, adresse, capture ordinateur, capture téléphone, fond, description]
-const SITES = [
-  ['Beauty Has No Age', 'bhna.be', shotBhna, shotBhnaMobile, 'var(--yellow)', 'Site vitrine · Institut de beauté · Drogenbos'],
-  ['Flash Pneus', 'flashpneus.be', shotFlash, shotFlashMobile, 'var(--tomato)', 'Site vitrine · Pneus 24 h/24 · Koekelberg'],
-  ['Plombier Urgent', 'plombier-urgent-bruxelles.be', shotPlombier, shotPlombierMobile, 'var(--royal)', 'Site et Google Ads · Dépannage 24 h/24 · Bruxelles'],
-  ['Barber Club by Ahmed', 'barberclubbyahmed.com', shotBarber, shotBarberMobile, 'var(--tomato)', 'Site avec réservation en ligne · Schaerbeek'],
-  ['Street Sapp', 'streetsapp.be', shotStreet, shotStreetMobile, 'var(--royal)', 'Boutique en ligne · Sportswear et sneakers · Belgique'],
-  ['Liège Plomberie & Débouchage', 'plombier-urgent-liege.be', shotLiege, shotLiegeMobile, 'var(--sky)', 'Site vitrine · Plombier 24 h/24 · Liège'],
-] as const;
-
-const ETAPES: [string, string, string][] = [
-  ['Avant de commencer', 'Un appel de 30 minutes', 'Vous nous parlez de vos clients et de ce qui vous rend différent. Sous 48 h, vous recevez un devis ferme. Les 5 jours démarrent quand vous l’acceptez.'],
-  ['Jours 1 et 2', 'Votre maquette', 'Le design et les textes de votre page d’accueil, sur un lien privé. Si elle ne vous plaît pas, on recommence sans frais.'],
-  ['Jours 3 à 5', 'On construit, vous suivez', 'Les autres pages, les photos, la version mobile, le formulaire et la fiche Google. Vous suivez l’avancement sur le même lien.'],
-  ['Après la mise en ligne', 'On reste joignables', 'Une heure de formation et un mois de corrections offerts. Ensuite, la maintenance si vous la souhaitez.'],
+const ETAPES: [string, string][] = [
+  ['Comprendre', 'Un appel de 30 minutes : vos clients, votre zone, ce qui vous rend différent. Sous 48 h, un devis ferme qui ne bouge plus.'],
+  ['Créer & construire', `Votre maquette d’abord, refaite sans frais si elle ne vous plaît pas. Puis les pages, la version mobile et la fiche Google : en ligne en ${delaiVitrine}.`],
+  ['Lancer & faire grandir', 'Une heure de formation, un mois de corrections offert. Ensuite, Google, la publicité et les réseaux pour que les appels continuent.'],
 ];
 
 const FAQ: [string, string][] = [
   ['La maquette gratuite, c’est vraiment gratuit ?', `Oui. Vous nous dites le nom de votre commerce et ce que vous faites, et sous ${DELAI_MAQUETTE} on vous montre la page d’accueil de votre futur site. Si elle vous plaît, on vous envoie le devis. Sinon, vous ne nous devez rien.`],
-  ['Combien coûte un site ?', `Deux offres, hors TVA : ${FORMULES.map(f => `${f.nom.toLowerCase()} à partir de ${e(f.prix)}`).join(', ')}. Le devis donne le prix exact de votre projet, et il ne bouge plus. Vous payez une fois, ou en 3 fois sans frais. Ensuite, la maintenance à partir de ${e(MAINTENANCE)} par mois est facultative.`],
-  ['Pourquoi êtes-vous moins chers qu’une agence ?', "Vous parlez directement aux deux personnes qui font le travail : personne d'autre à payer entre vous et nous. Nos outils règlent en quelques heures les tâches répétitives qui gonflaient les factures. Le design, les textes et le contrôle restent faits à la main."],
+  ['Combien coûte un site ?', `Deux offres, hors TVA : ${FORMULES.map(f => `${f.nom.toLowerCase()} à partir de ${e(f.prix)}`).join(', ')}. Le devis donne le prix exact, et il ne bouge plus. Vous payez une fois, ou en 3 fois sans frais. La maintenance à partir de ${e(MAINTENANCE)} par mois est facultative.`],
   ['Combien de temps faut-il pour créer un site ?', `${FORMULES.map(f => `${f.delai} pour ${f.id === 'boutique' ? 'une' : 'un'} ${f.nom.toLowerCase()}`).join(', ')}, à compter de votre accord sur le devis. La maquette fait partie de ce délai.`],
   ['Est-ce que je pourrai modifier mon site moi-même ?', 'Oui. Textes, photos, produits et prix se modifient depuis une interface simple. Une heure de formation est incluse à la livraison.'],
-  ['Et si je préfère que vous fassiez les modifications ?', `C'est le rôle de la maintenance, à partir de ${e(maintenance)} par mois sans engagement : hébergement, nom de domaine, adresse e-mail, sauvegardes et 1 h de modifications par mois, traitées sous 2 jours ouvrables.`],
-  ['Et si le résultat ne me plaît pas ?', "Vous validez la maquette avant le moindre développement. Si la première proposition ne vous convient pas, on repart de zéro sans frais. Après la mise en ligne, un mois de corrections est offert."],
-  ['Y a-t-il des frais cachés ?', "Non. Le prix du devis est ferme et détaille tout ce qui est inclus. Le seul coût régulier possible est la maintenance, facultative et sans engagement."],
-  ["Qu'est-ce que la visibilité dans les IA ?", 'De plus en plus de clients posent leurs questions à ChatGPT, Perplexity ou aux réponses IA de Google. On structure votre site et vos informations pour que ces outils vous citent quand on cherche votre métier dans votre ville.'],
-  ['Travaillez-vous en dehors de Bruxelles ?', "Oui, avec des clients de toute la Belgique. Les échanges se font par téléphone, WhatsApp ou visio, et vous suivez l'avancement sur un lien privé."],
+  ['Et si le résultat ne me plaît pas ?', 'Vous validez la maquette avant le moindre développement. Si la première proposition ne vous convient pas, on repart de zéro sans frais. Après la mise en ligne, un mois de corrections est offert.'],
+  ['Y a-t-il des frais cachés ?', 'Non. Le prix du devis est ferme et détaille tout ce qui est inclus. Le seul coût régulier possible est la maintenance, facultative et sans engagement.'],
+  ['Travaillez-vous en dehors de Bruxelles ?', 'Oui, avec des clients de toute la Belgique. Les échanges se font par téléphone, WhatsApp ou visio, et vous suivez l’avancement sur un lien privé.'],
 ];
+
+const avis = (await getCollection('avis')).sort((a, b) => a.data.ordre - b.data.ordre);
 
 const WEBSITE = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE_URL + '/#site', url: SITE_URL + '/', name: BRAND, inLanguage: 'fr-BE', publisher: { '@id': ORG['@id'] } };
 const FAQ_LD = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+const fleche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
-<Base chemin="" title={`Création de site internet à Bruxelles dès ${e(vitrine)} | ${BRAND}`} desc={`Site vitrine à partir de ${e(vitrine)} HTVA, payé une fois et en ligne en ${delaiVitrine}. Textes écrits avec vous, fiche Google incluse, le site est à vous. Devis gratuit en 48 h.`} current="index" schema={[ORG, WEBSITE, FAQ_LD]}>
+<Base chemin="" title={`Agence web à Bruxelles : sites, Google et image de marque | ${BRAND}`} desc={`Site vitrine à partir de ${e(vitrine)} HTVA, payé une fois et en ligne en ${delaiVitrine}. Référencement, Google Ads, réseaux sociaux et logo réunis dans une seule équipe.`} current="index" schema={[ORG, WEBSITE, FAQ_LD]} darkTop>
 
-  <section class="fx-hero" aria-labelledby="hero-title">
-    <div class="wrap fx-hero-grid">
-      <div class="reveal">
-        <p class="kicker">Agence web à Bruxelles, pour indépendants et commerces</p>
-        <h1 class="poster" id="hero-title">Plus d'appels. Plus de demandes. <span class="hl-tomato">Plus de clients.</span></h1>
-        <div class="lead hero-lead">
-          <p>Votre site, votre place sur Google, vos publicités, vos réseaux et votre image : on s'occupe de tout ce qui amène des clients à votre commerce. <b class="lead-b">Une seule équipe, un seul objectif : que votre téléphone sonne plus souvent.</b></p>
+  <!-- Haut de page sombre -->
+  <section class="st-hero on-dark" aria-labelledby="hero-title">
+    <div class="st-hero-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap st-hero-grid">
+      <div class="st-hero-main">
+        <p class="st-badge"><span class="st-dot"></span>Agence web à Bruxelles • Toute la Belgique</p>
+        <h1 class="st-display" id="hero-title"><span>Sites web</span><span><em>&amp;</em>Visibilité</span></h1>
+        <p class="st-hero-lead">Nous faisons de votre site un vendeur qui travaille pour vous. Site, Google, publicité, réseaux et image, <b>réunis dans une seule équipe.</b></p>
+        <div class="st-hero-cta">
+          <a class="btn st-btn-cream" href="/devis?maquette=1">Voir ma maquette gratuite <span class="st-ico" set:html={fleche} /></a>
+          <a class="btn st-btn-ghost" href="/realisations">Voir nos réalisations</a>
+          <a class="st-proof" href="#avis"><b>{LOGOS.length} commerces belges</b><span>accompagnés · lire leurs avis ↗</span></a>
         </div>
-        <div class="btn-row fx-cta">
-          <a class="btn btn-primary btn-lg" href="/devis?maquette=1">Voir ma maquette gratuite <span aria-hidden="true">→</span></a>
-          <a class="btn btn-secondary btn-lg" href={`tel:${TEL_INTL}`}>Appeler le {TEL}</a>
-        </div>
-        <p class="note">Site vitrine à partir de <b>{e(vitrine)}</b>, payé une fois · En ligne en {delaiVitrine} · Maquette gratuite sous {DELAI_MAQUETTE}, vous signez seulement si elle vous plaît</p>
-        <Preuve />
+        <p class="st-hero-meta">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Maquette sous {DELAI_MAQUETTE} · offerte</span>
+          <a href={`tel:${TEL_INTL}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Appeler le {TEL}</a>
+        </p>
       </div>
-      <nav class="hx-svc on-dark reveal" aria-labelledby="hx-svc-t">
-        <div class="hx-svc-head"><p id="hx-svc-t">{SV.length} façons de vous amener des clients</p><a href="/services">Tout voir <span aria-hidden="true">→</span></a></div>
-        <ol>{GAINS.map(([id, gain], i) => <li><a href={`/services#${id}`}><span class="hx-n">0{i + 1}</span><span class="hx-t"><b>{NOMS[id]}</b><small>{gain}</small></span><em><small>dès</small>{prixCourt(id)}</em></a></li>)}</ol>
-        <a class="hx-svc-foot" href="#situations">Vous ne savez pas par où commencer{NB}? <b>Dites-nous où ça bloque ↓</b></a>
+      <nav class="st-xp" aria-labelledby="xp-t">
+        <div class="st-xp-head"><p id="xp-t">Nos {EXPERTISES.length} expertises</p><a href="/services">Tout voir</a></div>
+        <ol>{EXPERTISES.map(([id, nom], i) => <li><a href={`/services#${id}`}><span class="st-n">0{i + 1}</span><span class="st-xp-t">{nom}<small>dès {prixCourt(id)}</small></span><span class="st-arr" set:html={fleche} /></a></li>)}</ol>
       </nav>
     </div>
     <div class="wrap">
-      <ul class="hx-chiffres" aria-label="En bref">
-        <li class="rv"><b>{LOGOS.length}</b><span>commerces belges accompagnés</span></li>
-        <li class="rv" style="--d:1"><b>{delaiVitrine.split(' ')[0]}{NB}jours</b><span>pour mettre votre site en ligne</span></li>
-        <li class="rv" style="--d:2"><b>{e(vitrine)}</b><span>payé une fois, sans abonnement obligatoire</span></li>
-        <li class="rv" style="--d:3"><b>100{NB}%</b><span>à votre nom : site, domaine, logo</span></li>
+      <ul class="st-stats">
+        <li><b>{delaiVitrine.split(' ')[0]}{NB}jours</b><span>pour mettre votre site en ligne</span></li>
+        <li><b>{LOGOS.length}</b><span>commerces belges accompagnés</span></li>
+        <li><b>Bruxelles</b><span>et partout en Belgique</span></li>
+        <li><b>{e(vitrine)}</b><span>payé une fois, sans abonnement</span></li>
       </ul>
     </div>
   </section>
 
-  <section class="section" id="situations" aria-labelledby="sit-title">
-    <div class="wrap">
-      <div class="fx-head rv">
-        <h2 class="d-xl" id="sit-title">Vous vous reconnaissez{NB}? <span class="hl">On a la solution.</span></h2>
-        <p class="lead">Vous n'avez pas besoin de tout. Dites-nous où ça bloque : on vous propose seulement ce qui vous rapportera des clients, et on vous dit ce que ça va changer.</p>
-      </div>
-      <div class="sits">
-        {SITUATIONS.map((s, i) => (
-          <article class="sit rv" style={`--bg:${s.fond};--d:${i % 3}`}>
-            <p class="sit-dit">« {s.dit} »</p>
-            <p class="sit-fait"><b>Ce qu'on fait</b>{s.fait}</p>
-            <p class="sit-gain"><span aria-hidden="true">↗</span>{s.gain}</p>
-            <div class="sit-foot">
-              <span class="sit-tags">{s.ids.map(id => <a href={`/services#${id}`}>{NOMS[id]} · dès {prixCourt(id)}</a>)}</span>
-              <a class="btn btn-primary" href={`/devis?service=${s.ids.join(',')}`}>C'est mon cas <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
+  <!-- Clients -->
+  <section class="st-logos" aria-label="Ils nous font confiance">
+    <p class="st-eyebrow">Ils nous font confiance</p>
+    <div class="st-marquee"><div class="st-track">{[0, 1].map(k => <ul aria-hidden={k === 1 ? 'true' : undefined}>{LOGOS.map(([nom, src]) => <li><Image src={src} alt={k === 0 ? nom : ''} height={64} /></li>)}</ul>)}</div></div>
   </section>
 
-  <section class="section on-dark fx-work works-compact" aria-labelledby="work-title">
+  <!-- (01) Réalisations -->
+  <section class="st-sec" aria-labelledby="real-title">
     <div class="wrap">
-      <div class="fx-head rv">
-        <h2 class="d-xl" id="work-title">De vrais sites, pour de <span class="hl hl-pink">vrais commerces</span>.</h2>
-        <div class="fx-head-side">
-          <a class="btn btn-secondary" href="/realisations">Toutes les réalisations <span aria-hidden="true">→</span></a>
-        </div>
+      <div class="st-head rv">
+        <div><p class="st-num">(01)<span>Réalisations</span></p><h2 class="st-h2" id="real-title">Des commerces qui ont <em>pris de la hauteur</em></h2></div>
+        <div class="st-head-side"><p>Sites, boutiques, logos et visibilité sur Google : quelques projets récents pour des indépendants et commerces belges, en lancement ou en relance.</p><a class="btn st-btn-dark" href="/realisations">Voir toutes nos réalisations <span class="st-ico" set:html={fleche} /></a></div>
       </div>
-      <div class="work-clients"><ClientCards /></div>
-      <div class="works">
-        {SITES.map(([nom, domaine, shot, mobile, fond, quoi]) => (
-          <a class="work rv" href={`https://${domaine}/`} target="_blank" rel="noopener">
-            <div class="work-card" style={`--bg:${fond}`}>
-              <div class="browser"><span class="bar"><i></i><i></i><i></i><b>{domaine}</b></span><Image src={shot} alt={`Page d'accueil du site ${nom}`} widths={[480, 800]} sizes="(max-width: 760px) 80vw, 520px" /></div>
-              <div class="phone"><Image src={mobile} alt="" widths={[200, 390]} sizes="150px" /></div>
+      <div class="st-reals">
+        {REALS.map((r, i) => (
+          <a class={`st-real rv${r.large ? ' is-large' : ''}`} style={`--bg:${r.fond};--d:${i % 2}`} href={r.lien} target={r.lien.startsWith('http') ? '_blank' : undefined} rel={r.lien.startsWith('http') ? 'noopener' : undefined}>
+            <div class={`st-real-vis${r.flat ? ' flat' : ''}`}>
+              <Image class="st-desk" src={r.img} alt={`${r.nom} : ${r.quoi}`} widths={[600, 1000]} sizes="(max-width: 860px) 92vw, 700px" />
             </div>
-            <h3>{nom}</h3><p>{quoi}</p>
+            <div class="st-glass"><div><h3>{r.nom}</h3><p>{r.quoi}</p></div><span class="st-round" set:html={fleche} /></div>
           </a>
         ))}
-        <a class="work rv" href="/realisations?type=logo">
-          <div class="work-card flat" style="--bg:var(--pink)"><Image src={shotOmiMenu} alt="Couverture du menu du restaurant OMI" widths={[480, 800]} sizes="(max-width: 760px) 90vw, 560px" /></div>
-          <h3>OMI Restaurant</h3><p>Logo et menu</p>
-        </a>
-        <a class="work rv" href="/realisations?type=logo">
-          <div class="work-card flat" style="--bg:var(--lime)"><Image src={shotObrunch} alt="Logo d'O'Brunch House" widths={[480, 800]} sizes="(max-width: 760px) 90vw, 560px" /></div>
-          <h3>O'Brunch House</h3><p>Logo et flyer</p>
-        </a>
+      </div>
+
+      <div class="st-impact rv">
+        <h3 class="st-h3">Ce que ça a changé <em>pour eux</em></h3>
+        <div class="st-impact-grid">
+          {IMPACTS.map(([titre, dit, qui]) => <figure><p class="st-impact-t">{titre}</p><blockquote>« {dit} »</blockquote><figcaption>{qui}</figcaption></figure>)}
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="resultats" aria-labelledby="res-title">
-    <div class="wrap">
-      <div class="fx-head rv">
-        <h2 class="d-xl" id="res-title">Ce que ça a changé <span class="hl hl-pink">pour eux</span>.</h2>
-        <p class="lead">Des commerces comme le vôtre, avant et après notre passage. Leurs mots, publiés avec leur accord.</p>
+  <!-- (02) Orientation -->
+  <section class="st-sec st-sec-alt" aria-labelledby="ori-title">
+    <div class="wrap st-ori">
+      <div class="st-ori-side rv">
+        <p class="st-num">(02)<span>Orientation</span></p>
+        <h2 class="st-h2" id="ori-title">Par où <em>commencer</em>{NB}?</h2>
+        <p class="st-p">Site, Google, publicité ou image : partez de votre situation, nous vous orientons vers ce qui vous rapportera des clients. Rien de plus.</p>
+        <p class="st-p st-p-sm">Vous hésitez{NB}? C’est le rôle du premier appel : 30 minutes, gratuites, pour savoir par où commencer.</p>
+        <a class="btn st-btn-dark" href={`tel:${TEL_INTL}`}>Appeler le {TEL} <span class="st-ico" set:html={fleche} /></a>
       </div>
-      <div class="chg">
-        {CHANGEMENTS.map((c, i) => (
-          <article class="chg-card rv" style={`--d:${i}`}>
-            <a class="chg-shot" href={c.lien} target="_blank" rel="noopener" aria-label={`Voir le site de ${c.client}`}><Image src={c.img} alt="" widths={[400, 700]} sizes="(max-width: 860px) 90vw, 400px" /></a>
-            <div class="chg-body">
-              <h3>{c.client}<small>{c.quoi}</small></h3>
-              <dl class="chg-ba">
-                <div><dt>Avant</dt><dd>{c.avant}</dd></div>
-                <div class="apres"><dt>Après</dt><dd>{c.apres}</dd></div>
-              </dl>
-              <blockquote><p>« {c.dit} »</p><cite>{c.qui}</cite></blockquote>
-            </div>
-          </article>
+      <div class="st-sits">
+        {SITUATIONS.map(([titre, ids, gain], i) => (
+          <a class="st-sit rv" style={`--d:${i % 2}`} href={`/devis?service=${ids.join(',')}`}>
+            <h3>{titre}</h3>
+            <p class="st-sit-svc">{ids.map(id => NOMS[id]).join(' + ')}</p>
+            <p class="st-sit-gain">{gain}</p>
+            <span class="st-arr" set:html={fleche} />
+          </a>
         ))}
       </div>
     </div>
+    <div class="wrap">
+      <div class="st-offres-head rv"><h3 class="st-h3">Ou démarrez <em>directement</em></h3><p>Deux offres au prix et au périmètre clairs, payées une fois, et un audit gratuit pour ceux qui ont déjà un site.</p></div>
+      <div class="st-offres">
+        {OFFRES.map((o, i) => (
+          <article class={`st-offre rv${i === 0 ? ' is-main' : ''}`} style={`--d:${i}`}>
+            <p class="st-offre-top"><b>{o.prix}</b><span>{o.delai}</span></p>
+            <h4>{o.nom}</h4>
+            <p>{o.txt}</p>
+            <a class="st-link" href={o.href}>{o.cta} <span set:html={fleche} /></a>
+          </article>
+        ))}
+      </div>
+      <p class="st-note">Prix hors TVA, devis ferme · Ou en 3 fois sans frais · Maintenance facultative dès {e(MAINTENANCE)}/mois, sans engagement</p>
+    </div>
   </section>
 
-  <section class="section" id="rentable" aria-labelledby="calc2-title">
+  <!-- (03) Le studio -->
+  <section class="st-sec" aria-labelledby="studio-title">
     <div class="wrap">
-      <div class="panel rent" id="rent-calc" data-prix={vitrine}>
-        <div class="rent-in">
-          <p class="kicker">Faites le calcul</p>
-          <h2 class="d-lg" id="calc2-title">Votre site n'est pas une dépense. <span class="hl">C'est un vendeur.</span></h2>
-          <p class="lead">Combien vous rapporte un client{NB}? Combien de nouveaux clients par mois{NB}? Deux réponses, et vous voyez en combien de temps votre site est remboursé.</p>
-          <fieldset class="calc-q">
-            <legend>Un client vous rapporte en moyenne</legend>
-            <div class="toggles">{VALEURS.map((v, i) => <button class="toggle" type="button" data-q="val" data-v={v} aria-pressed={i === 1 ? 'true' : 'false'}>{e(v)}</button>)}</div>
-          </fieldset>
-          <fieldset class="calc-q">
-            <legend>Nouveaux clients par mois grâce à votre site</legend>
-            <div class="toggles">{NOUVEAUX.map((v, i) => <button class="toggle" type="button" data-q="nb" data-v={v} aria-pressed={i === 1 ? 'true' : 'false'}>{v}</button>)}</div>
-          </fieldset>
-        </div>
-        <div class="rent-out" aria-live="polite">
-          <p class="rent-big"><small>Votre site vitrine est remboursé dès le</small><b><span id="rent-n">7</span><sup>e</sup>{NB}client</b></p>
-          <ul>
-            <li><span>Rapporté le premier mois</span><b id="rent-mois">750 €</b></li>
-            <li><span>Rapporté en un an</span><b id="rent-an">9 000 €</b></li>
-            <li><span>Prix du site, payé une fois</span><b>{e(vitrine)}</b></li>
-          </ul>
-          <a class="btn btn-accent btn-lg" href="/devis?maquette=1">Voir ma maquette gratuite <span aria-hidden="true">→</span></a>
-          <p class="note">Simulation à partir de vos réponses, pas une promesse de résultat. Elle montre ce que quelques clients en plus chaque mois représentent pour votre commerce.</p>
-        </div>
+      <div class="st-head rv">
+        <div><p class="st-num">(03)<span>Le studio</span></p><h2 class="st-h2" id="studio-title">Une seule équipe, <em>tout ce qui vous amène des clients</em></h2></div>
+        <div class="st-head-side"><p><span translate="no">{BRAND}</span> est une agence web basée à Bruxelles. Nous accompagnons les indépendants, commerces et PME de toute la Belgique, avec le site, Google, la publicité, les réseaux et l’image réunis au même endroit.</p></div>
+      </div>
+      <div class="st-pillars">
+        <div class="rv"><span class="st-n">01</span><h3>Un seul interlocuteur</h3><p>Pas de standard ni de chef de projet : quand vous appelez, vous tombez sur la personne qui fait le travail.</p></div>
+        <div class="rv" style="--d:1"><span class="st-n">02</span><h3>Une image cohérente partout</h3><p>Votre logo, votre site, votre fiche Google et vos publications racontent la même histoire.</p></div>
+        <div class="rv" style="--d:2"><span class="st-n">03</span><h3>Le résultat avant tout</h3><p>Un beau site ne suffit pas : il doit faire sonner votre téléphone. C’est là-dessus qu’on nous juge.</p></div>
+      </div>
+      <ul class="st-chips rv">
+        <li>Prix ferme</li><li>Maquette refaite sans frais</li><li>Un mois de corrections offert</li><li>Tout est à votre nom</li><li>Paiement en 3 fois sans frais</li><li>Toute la Belgique</li>
+      </ul>
+      <div class="st-studio-foot rv">
+        <ul class="st-mini">
+          <li><b>{delaiVitrine.split(' ')[0]}{NB}j</b><span>pour un site en ligne</span></li>
+          <li><b>{LOGOS.length}</b><span>commerces accompagnés</span></li>
+          <li><b>100{NB}%</b><span>à votre nom</span></li>
+        </ul>
+        <a class="btn st-btn-dark" href="/a-propos">Découvrir le studio <span class="st-ico" set:html={fleche} /></a>
       </div>
     </div>
   </section>
 
-  <Offres />
-
-  <section class="section-tight" aria-labelledby="audit-title">
-    <div class="wrap">
-      <form class="audit-band rv" id="audit" action="/devis" method="get">
-        <input type="hidden" name="service" value="seo">
-        <input type="hidden" name="audit" value="1">
-        <div>
-          <h2 class="d-md" id="audit-title">Vous avez déjà un site{NB}? <span class="hl">Audit gratuit.</span></h2>
-          <label for="audit-url">Sous 72{NB}h, on vous envoie les 3 corrections qui vous rapporteront le plus de demandes. Gratuit, sans engagement.</label>
+  <!-- Témoignages -->
+  {avis.length > 0 && (
+    <section class="st-sec st-avis on-dark" id="avis" aria-labelledby="avis-title">
+      <div class="wrap">
+        <div class="st-head rv">
+          <div><p class="st-num">Témoignages</p><h2 class="st-h2" id="avis-title">Ce que nos clients <em>en disent</em></h2></div>
+          <div class="st-head-side"><p>Leurs mots, publiés avec leur accord.</p></div>
         </div>
-        <div class="audit-row">
-          <input id="audit-url" name="site" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="www.votre-site.be…" required>
-          <button class="btn btn-primary" type="submit">Recevoir mon audit</button>
+        <div class="st-avis-grid">
+          {avis.map(({ data: a }, i) => (
+            <figure class="rv" style={`--d:${i}`}>
+              <span class="st-quote" aria-hidden="true">“</span>
+              <blockquote>{a.texte}</blockquote>
+              <figcaption><b>{a.nom}</b>{a.entreprise && <span>{a.entreprise}</span>}</figcaption>
+            </figure>
+          ))}
         </div>
-      </form>
-    </div>
-  </section>
-
-  <section class="section" id="garanties" aria-labelledby="garanties-title">
-    <div class="wrap">
-      <div class="fx-head rv">
-        <h2 class="d-xl" id="garanties-title">Le travail d'une agence. <span class="hl">Le prix d'un freelance.</span></h2>
-        <p class="lead">En Belgique, un site vitrine coûte entre {e(5000)} et {e(15000)} en agence, entre {e(800)} et {e(5000)} chez un freelance. Chez nous, c'est à partir de {e(vitrine)}, avec quatre engagements écrits.</p>
       </div>
-      <div class="guarantees">
-        <div class="g rv"><span class="g-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></span><h3>Un prix ferme</h3><p>Le devis détaille tout ce qui est inclus. Le montant ne change plus après votre accord.</p><span class="g-tag">0{NB}€ de supplément</span></div>
-        <div class="g rv"><span class="g-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.9-3.5M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3.5M20 20v-4h-4"/></svg></span><h3>Maquette refaite si elle ne vous plaît pas</h3><p>Vous voyez le design avant qu'on construise le site. S'il ne vous convient pas, on repart de zéro, sans frais.</p><span class="g-tag">Nouvelle maquette offerte</span></div>
-        <div class="g rv"><span class="g-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15.5 2 2 4-4"/></svg></span><h3>Un mois de corrections offert</h3><p>Une faute, une photo à changer après la mise en ligne{NB}? On corrige, sans facture.</p><span class="g-tag">30 jours inclus</span></div>
-        <div class="g rv"><span class="g-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14.5 8.5l2 2"/></svg></span><h3>Tout vous appartient</h3><p>Nom de domaine, contenus et fichiers du logo sont à votre nom. Vous partez quand vous voulez.</p><span class="g-tag">100{NB}% à votre nom</span></div>
+    </section>
+  )}
+
+  <!-- (04) Méthode -->
+  <section class="st-sec" id="methode" aria-labelledby="meth-title">
+    <div class="wrap">
+      <div class="st-head rv">
+        <div><p class="st-num">(04)<span>Méthode</span></p><h2 class="st-h2" id="meth-title">De l’idée <em>à la mise en ligne</em></h2></div>
+        <div class="st-head-side"><p>Une méthode en trois temps, la même rigueur sur chaque projet.</p></div>
       </div>
-      <div class="panel panel-lime methode" id="methode">
-        <h3 class="d-md">Une heure de votre temps. <span class="hl hl-white">{delaiVitrine}</span> pour être en ligne.</h3>
-        <ol class="timeline">{ETAPES.map(([quand, t, txt]) => <li class="rv"><span class="when">{quand}</span><h3>{t}</h3><p>{txt}</p></li>)}</ol>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="/devis?formule=site">Recevoir mon devis en 48{NB}h <span aria-hidden="true">→</span></a>
-          <a class="btn btn-secondary" href={`tel:${TEL_INTL}`}>Appeler le {TEL}</a>
-        </div>
+      <ol class="st-steps">{ETAPES.map(([t, txt], i) => <li class="rv" style={`--d:${i}`}><span class="st-big-n">0{i + 1}</span><h3>{t}</h3><p>{txt}</p></li>)}</ol>
+      <div class="st-steps-cta rv">
+        <a class="btn st-btn-wine" href="/devis?maquette=1">Commencer par l’étape 01 <span aria-hidden="true">↗</span></a>
+        <span>Appel · 30 min · gratuit et sans engagement</span>
       </div>
     </div>
   </section>
 
   <Contact />
 
-  <section class="section" id="faq" aria-labelledby="faq-title">
-    <div class="wrap faq">
-      <div>
-        <h2 class="d-xl" id="faq-title">Les questions qu'on nous pose <span class="hl hl-lime">avant de se lancer</span>.</h2>
-        <p class="lead" style="margin-top:18px">Une autre question{NB}? Appelez le <a class="link-u" href={`tel:${TEL_INTL}`}>{TEL}</a>{WHATSAPP && <>, écrivez-nous <a class="link-u" href={WHATSAPP} target="_blank" rel="noopener">sur WhatsApp</a></>} ou à <a class="link-u" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+  <!-- (05) FAQ -->
+  <section class="st-sec" id="faq" aria-labelledby="faq-title">
+    <div class="wrap st-faq">
+      <div class="rv">
+        <p class="st-num">(05)<span>FAQ</span></p>
+        <h2 class="st-h2" id="faq-title">Questions <em>fréquentes</em></h2>
+        <p class="st-p">Une autre question{NB}? Appelez le <a href={`tel:${TEL_INTL}`}>{TEL}</a>{WHATSAPP && <>, écrivez-nous <a href={WHATSAPP} target="_blank" rel="noopener">sur WhatsApp</a></>} ou à <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
       </div>
-      <div class="faq-list">
-        {FAQ.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
-      </div>
+      <div class="st-faq-list">{FAQ.map(([q, a]) => <details><summary>{q}<span aria-hidden="true"></span></summary><p>{a}</p></details>)}</div>
     </div>
   </section>
 
