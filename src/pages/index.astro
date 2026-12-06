@@ -106,13 +106,12 @@ const fleche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M
     <div class="st-hero-bg" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="wrap st-hero-grid">
       <div class="st-hero-main">
-        <p class="st-badge"><span class="st-dot"></span>Agence web à Bruxelles • Toute la Belgique</p>
         <h1 class="st-display" id="hero-title"><span>Sites web</span><span><em>&amp;</em>Visibilité</span></h1>
-        <p class="st-hero-lead">Nous faisons de votre site un vendeur qui travaille pour vous. Site, Google, publicité, réseaux et image, <b>réunis dans une seule équipe.</b></p>
+        <p class="st-hero-lead">On crée votre site et on s’occupe de ce qui fait venir les clients : Google, la publicité, les réseaux et votre logo. <b>Une seule personne à appeler.</b></p>
         <div class="st-hero-cta">
           <a class="btn st-btn-cream" href="/devis?maquette=1">Voir ma maquette gratuite <span class="st-ico" set:html={fleche} /></a>
           <a class="btn st-btn-ghost" href="/realisations">Voir nos réalisations</a>
-          <a class="st-proof" href="#avis"><b>{LOGOS.length} commerces belges</b><span>accompagnés · lire leurs avis ↗</span></a>
+          <a class="st-proof" href="#avis"><b>Ils nous ont fait confiance</b><span>lire leurs avis ↗</span></a>
         </div>
         <p class="st-hero-meta">
           <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Maquette sous {DELAI_MAQUETTE} · offerte</span>
@@ -120,15 +119,14 @@ const fleche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M
         </p>
       </div>
       <nav class="st-xp" aria-labelledby="xp-t">
-        <div class="st-xp-head"><p id="xp-t">Nos {EXPERTISES.length} expertises</p><a href="/services">Tout voir</a></div>
+        <div class="st-xp-head"><p id="xp-t">Nos expertises</p><a href="/services">Tout voir</a></div>
         <ol>{EXPERTISES.map(([id, nom], i) => <li><a href={`/services#${id}`}><span class="st-n">0{i + 1}</span><span class="st-xp-t">{nom}<small>dès {prixCourt(id)}</small></span><span class="st-arr" set:html={fleche} /></a></li>)}</ol>
       </nav>
     </div>
     <div class="wrap">
       <ul class="st-stats">
         <li><b>{delaiVitrine.split(' ')[0]}{NB}jours</b><span>pour mettre votre site en ligne</span></li>
-        <li><b>{LOGOS.length}</b><span>commerces belges accompagnés</span></li>
-        <li><b>Bruxelles</b><span>et partout en Belgique</span></li>
+        <li><b>30{NB}min</b><span>de premier appel, gratuit</span></li>
         <li><b>{e(vitrine)}</b><span>payé une fois, sans abonnement</span></li>
       </ul>
     </div>
@@ -144,8 +142,8 @@ const fleche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M
   <section class="st-sec" aria-labelledby="real-title">
     <div class="wrap">
       <div class="st-head rv">
-        <div><p class="st-num">(01)<span>Réalisations</span></p><h2 class="st-h2" id="real-title">Des commerces qui ont <em>pris de la hauteur</em></h2></div>
-        <div class="st-head-side"><p>Sites, boutiques, logos et visibilité sur Google : quelques projets récents pour des indépendants et commerces belges, en lancement ou en relance.</p><a class="btn st-btn-dark" href="/realisations">Voir toutes nos réalisations <span class="st-ico" set:html={fleche} /></a></div>
+        <div><h2 class="st-h2" id="real-title">Quelques <em>projets récents</em></h2></div>
+        <div class="st-head-side"><p>Des sites, une boutique, des logos et des campagnes Google, faits pour des indépendants et des commerces de Bruxelles et d’ailleurs en Belgique.</p><a class="btn st-btn-dark" href="/realisations">Voir toutes nos réalisations <span class="st-ico" set:html={fleche} /></a></div>
       </div>
       <div class="st-reals">
         {REALS.map((r, i) => (
@@ -197,9 +195,8 @@ const fleche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M
   <section class="st-sec st-sec-alt" aria-labelledby="ori-title">
     <div class="wrap st-ori">
       <div class="st-ori-side rv">
-        <p class="st-num">(02)<span>Orientation</span></p>
         <h2 class="st-h2" id="ori-title">Par où <em>commencer</em>{NB}?</h2>
-        <p class="st-p">Site, Google, publicité ou image : partez de votre situation, nous vous orientons vers ce qui vous rapportera des clients. Rien de plus.</p>
+        <p class="st-p">Site, Google, publicité ou image : partez de votre situation, on vous dit ce qui vous amènera des clients.</p>
         <p class="st-p st-p-sm">Vous hésitez{NB}? C’est le rôle du premier appel : 30 minutes, gratuites, pour savoir par où commencer.</p>
         <a class="btn st-btn-dark" href={`tel:${TEL_INTL}`}>Appeler le {TEL} <span class="st-ico" set:html={fleche} /></a>
       </div>
@@ -234,13 +231,13 @@ const fleche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M
   <section class="st-sec" aria-labelledby="studio-title">
     <div class="wrap">
       <div class="st-head rv">
-        <div><p class="st-num">(03)<span>Le studio</span></p><h2 class="st-h2" id="studio-title">Une seule équipe, <em>tout ce qui vous amène des clients</em></h2></div>
-        <div class="st-head-side"><p><span translate="no">{BRAND}</span> est une agence web basée à Bruxelles. Nous accompagnons les indépendants, commerces et PME de toute la Belgique, avec le site, Google, la publicité, les réseaux et l’image réunis au même endroit.</p></div>
+        <div><h2 class="st-h2" id="studio-title">Une petite agence <em>à Bruxelles</em></h2></div>
+        <div class="st-head-side"><p><span translate="no">{BRAND}</span> est une agence web basée à Bruxelles. Nous accompagnons les indépendants, commerces et PME de toute la Belgique, : le site, Google, la publicité, les réseaux et le logo, au même endroit.</p></div>
       </div>
       <div class="st-pillars">
         <div class="rv"><span class="st-n">01</span><h3>Un seul interlocuteur</h3><p>Pas de standard ni de chef de projet : quand vous appelez, vous tombez sur la personne qui fait le travail.</p></div>
-        <div class="rv" style="--d:1"><span class="st-n">02</span><h3>Une image cohérente partout</h3><p>Votre logo, votre site, votre fiche Google et vos publications racontent la même histoire.</p></div>
-        <div class="rv" style="--d:2"><span class="st-n">03</span><h3>Le résultat avant tout</h3><p>Un beau site ne suffit pas : il doit faire sonner votre téléphone. C’est là-dessus qu’on nous juge.</p></div>
+        <div class="rv" style="--d:1"><span class="st-n">02</span><h3>La même image partout</h3><p>Votre logo, votre site, votre fiche Google et vos publications se ressemblent : on vous reconnaît.</p></div>
+        <div class="rv" style="--d:2"><span class="st-n">03</span><h3>On regarde les appels</h3><p>Ce qui compte pour vous, c’est le nombre de personnes qui vous appellent ou vous écrivent après avoir vu le site.</p></div>
       </div>
       <ul class="st-chips rv">
         <li>Prix ferme</li><li>Maquette refaite sans frais</li><li>Un mois de corrections offert</li><li>Tout est à votre nom</li><li>Paiement en 3 fois sans frais</li><li>Toute la Belgique</li>
@@ -248,7 +245,6 @@ const fleche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M
       <div class="st-studio-foot rv">
         <ul class="st-mini">
           <li><b>{delaiVitrine.split(' ')[0]}{NB}j</b><span>pour un site en ligne</span></li>
-          <li><b>{LOGOS.length}</b><span>commerces accompagnés</span></li>
           <li><b>100{NB}%</b><span>à votre nom</span></li>
         </ul>
         <a class="btn st-btn-dark" href="/a-propos">Découvrir le studio <span class="st-ico" set:html={fleche} /></a>
@@ -261,7 +257,7 @@ const fleche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M
     <section class="st-sec st-avis on-dark" id="avis" aria-labelledby="avis-title">
       <div class="wrap">
         <div class="st-head rv">
-          <div><p class="st-num">Témoignages</p><h2 class="st-h2" id="avis-title">Ce que nos clients <em>en disent</em></h2></div>
+          <div><h2 class="st-h2" id="avis-title">Ce que nos clients <em>en disent</em></h2></div>
           <div class="st-head-side"><p>Leurs mots, publiés avec leur accord.</p></div>
         </div>
         <div class="st-avis-grid">
@@ -281,12 +277,12 @@ const fleche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M
   <section class="st-sec" id="methode" aria-labelledby="meth-title">
     <div class="wrap">
       <div class="st-head rv">
-        <div><p class="st-num">(04)<span>Méthode</span></p><h2 class="st-h2" id="meth-title">De l’idée <em>à la mise en ligne</em></h2></div>
-        <div class="st-head-side"><p>Une méthode en trois temps, la même rigueur sur chaque projet.</p></div>
+        <div><h2 class="st-h2" id="meth-title">Comment ça <em>se passe</em></h2></div>
+        <div class="st-head-side"><p>Trois étapes, du premier appel à la mise en ligne.</p></div>
       </div>
       <ol class="st-steps">{ETAPES.map(([t, txt], i) => <li class="rv" style={`--d:${i}`}><span class="st-big-n">0{i + 1}</span><h3>{t}</h3><p>{txt}</p></li>)}</ol>
       <div class="st-steps-cta rv">
-        <a class="btn st-btn-wine" href="/devis?maquette=1">Commencer par l’étape 01 <span aria-hidden="true">↗</span></a>
+        <a class="btn st-btn-wine" href="/devis?maquette=1">Demander ma maquette gratuite <span aria-hidden="true">↗</span></a>
         <span>Appel · 30 min · gratuit et sans engagement</span>
       </div>
     </div>
@@ -298,7 +294,6 @@ const fleche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M
   <section class="st-sec" id="faq" aria-labelledby="faq-title">
     <div class="wrap st-faq">
       <div class="rv">
-        <p class="st-num">(05)<span>FAQ</span></p>
         <h2 class="st-h2" id="faq-title">Questions <em>fréquentes</em></h2>
         <p class="st-p">Une autre question{NB}? Appelez le <a href={`tel:${TEL_INTL}`}>{TEL}</a>{WHATSAPP && <>, écrivez-nous <a href={WHATSAPP} target="_blank" rel="noopener">sur WhatsApp</a></>} ou à <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
       </div>
