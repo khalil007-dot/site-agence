@@ -55,7 +55,11 @@ export type Service = (typeof SV)[number];
 
 // 2400 → « 2 400 € » avec espaces insécables
 export const e = (n: number) => n.toLocaleString('en-US').replaceAll(',', NB) + NB + '€';
-export const prixDepart = (s: Service) => (s.prix_unique ? e(s.prix_unique) : e(s.prix_mensuel) + '/mois');
+// Un service sans prix affiché (ni unique ni mensuel) est « sur devis »
+export const surDevis = (s: Service) => !s.prix_unique && !s.prix_mensuel;
+export const prixDepart = (s: Service) => (s.prix_unique ? e(s.prix_unique) : s.prix_mensuel ? e(s.prix_mensuel) + '/mois' : 'Sur devis');
+// « dès 990 € », « dès 190 €/mois » ou « Sur devis »
+export const prixDes = (s: Service) => (surDevis(s) ? 'Sur devis' : 'dès ' + prixDepart(s));
 
 export const ORG_ID = SITE_URL + '/#agence';
 export const ORG = {

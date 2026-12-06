@@ -55,7 +55,7 @@ Commencez par un seul réseau, tenu sérieusement pendant trois mois. Pour un co
 <div class="callout">
 <h2 style="margin:0;font-size:1.5rem">Pas le temps de publier ?</h2>
 <p>On prépare un calendrier chaque mois, on crée les visuels à vos couleurs et on publie pour vous sur deux réseaux.</p>
-<a class="btn btn-primary" href="/services#reseaux-sociaux">Voir le service réseaux sociaux</a>
+<a class="btn btn-primary" href="/services/reseaux-sociaux">Voir le service réseaux sociaux</a>
 </div>
 
 <p class="note">Chiffres : <a class="link" href="https://datareportal.com/reports/digital-2025-belgium">DataReportal, Digital 2025 Belgium</a> (audiences publicitaires début 2025).</p>

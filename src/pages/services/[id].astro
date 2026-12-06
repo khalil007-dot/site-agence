@@ -1,0 +1,162 @@
+---
+// Page détaillée d'un service (/services/<id>) : pour qui, ce que ça change pour un commerce,
+// ce qu'on livre, comment ça se passe, les erreurs à éviter, de vraies réalisations, FAQ, et la suite.
+// Données : src/data/services.json (prix, inclus) et src/data/pages-services.ts (contenu de la page).
+import Base from '../../layouts/Base.astro';
+import Mock from '../../components/Mock.astro';
+import { Image } from 'astro:assets';
+import { PAGES } from '../../data/pages-services';
+import { BRAND, FAMS, NB, ORG_ID, SITE_URL, SV, TEL, TEL_INTL, WHATSAPP, e, prixDepart, prixDes, surDevis, type Service } from '../../lib/site';
+
+export function getStaticPaths() {
+  return SV.filter(s => PAGES[s.id]).map(s => ({ params: { id: s.id } }));
+}
+const { id } = Astro.params as { id: string };
+const s = SV.find(x => x.id === id) as Service;
+const p = PAGES[id];
+const fam = FAMS.find(f => f.id === s.famille)!;
+const num = String(SV.indexOf(s) + 1).padStart(2, '0');
+const BYID = Object.fromEntries(SV.map(x => [x.id, x]));
+const hero = p.preuves[0];
+const prixLong = surDevis(s) ? 'Sur devis' : `À partir de ${prixDepart(s)} HTVA`;
+const question = WHATSAPP && WHATSAPP.split('?')[0] + '?text=' + encodeURIComponent(`Bonjour, j'ai une question sur le service ${s.nom_court}.`);
+
+const SERVICE_LD = {
+  '@context': 'https://schema.org', '@type': 'Service', name: s.nom, url: SITE_URL + '/services/' + id,
+  description: s.promesse + ' ' + s.pour_qui, provider: { '@id': ORG_ID },
+  areaServed: [{ '@type': 'City', name: 'Bruxelles' }, { '@type': 'Country', name: 'Belgique' }],
+  ...(!surDevis(s) && { offers: { '@type': 'Offer', priceCurrency: 'EUR', price: String(s.prix_unique || s.prix_mensuel), priceSpecification: { '@type': 'UnitPriceSpecification', price: String(s.prix_unique || s.prix_mensuel), priceCurrency: 'EUR', unitText: s.prix_mensuel ? 'MONTH' : 'projet', valueAddedTaxIncluded: false } } }),
+};
+const FAQ_LD = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+---
+<Base chemin={`services/${id}`} title={`${p.seo} | ${BRAND}`} desc={`${s.promesse} ${s.pour_qui} ${surDevis(s) ? 'Devis gratuit.' : prixLong + '.'}`} current="services" schema={[SERVICE_LD, FAQ_LD]} crumbs={[['Services', 'services'], [s.nom_court, `services/${id}`]]}>
+
+  <section class="svp-hero" aria-labelledby="page-title">
+    <div class="wrap svp-hero-grid">
+      <div class="reveal">
+        <p class="svp-crumb"><a href="/services">Services</a> <span aria-hidden="true">/</span> {fam.nom_court}</p>
+        <p class="svp-num">({num}) {s.nom}</p>
+        <h1 class="poster" id="page-title">{p.titre[0]}<span class="hl">{p.titre[1]}</span>{p.titre[2]}</h1>
+        <p class="lead">{p.lead}</p>
+        <ul class="svp-chips">
+          <li><b>{prixLong}</b></li>
+          {s.infos.map(x => <li>{x.label} : {x.valeur}</li>)}
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary btn-lg" href={`/devis?service=${id}`}>{surDevis(s) ? 'Recevoir mon devis' : 'Demander mon devis'} <span aria-hidden="true">→</span></a>
+          <a class="btn btn-secondary btn-lg" href="#livrables">Ce que vous recevez <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="note">Gratuit et sans engagement · Réponse sous 24{NB}h ouvrées · <a href={`tel:${TEL_INTL}`}>{TEL}</a></p>
+      </div>
+      <figure class="svp-visual reveal">
+        {hero
+          ? <div class="svp-shot"><Image src={hero.img} alt={`${hero.client} : ${hero.quoi}`} widths={[480, 720, 960]} sizes="(max-width: 960px) 92vw, 560px" loading="eager" /></div>
+          : p.mock ? <Mock kind={p.mock} /> : <div class="svp-quote" aria-hidden="true"><span>« {s.promesse} »</span><small>{s.nom} · {BRAND}</small></div>}
+        {hero && <figcaption class="svp-float"><small>Réalisation</small><b>{hero.client}</b><span>{hero.quoi}</span></figcaption>}
+      </figure>
+    </div>
+  </section>
+
+  <div class="svp-band-wrap" aria-hidden="true"><div class="svp-band"><div class="svp-band-track">{[0, 1].map(() => p.outils.map(o => <span>{o}</span>))}</div></div></div>
+
+  <section class="section" aria-labelledby="besoin-title">
+    <div class="wrap">
+      <div class="svp-head rv"><p class="svp-label">(01) Pour qui</p><h2 class="d-xl" id="besoin-title">Vous en avez besoin <span class="hl">si…</span></h2></div>
+      <ul class="svp-needs">{p.besoin.map(([t, d], i) => <li class="rv" style={`--d:${i}`}><b>{t}</b><span>{d}</span></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section-tight" aria-labelledby="gains-title">
+    <div class="wrap">
+      <div class="svp-gains on-dark rv">
+        <div class="svp-head"><p class="svp-label">(02) Pour votre commerce</p><h2 class="d-lg" id="gains-title">Ce que ça <span class="hl-tomato">change pour vous</span></h2></div>
+        <ol>{p.gains.map(([avant, apres]) => <li><span class="svp-avant"><small>Avant</small>{avant}</span><span class="svp-arrow" aria-hidden="true">→</span><span class="svp-apres"><small>Après</small>{apres}</span></li>)}</ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="livrables" aria-labelledby="livrables-title">
+    <div class="wrap">
+      <div class="svp-head svp-head-split rv">
+        <div><p class="svp-label">(03) Livrables</p><h2 class="d-xl" id="livrables-title">Ce que vous <span class="hl">recevez</span></h2></div>
+        <p class="svp-price"><small>{surDevis(s) ? 'Prix' : 'À partir de'}</small><b>{surDevis(s) ? 'Sur devis' : prixDepart(s)}</b><span>{surDevis(s) ? 'Devis ferme après un premier appel' : s.prix_unique ? `HTVA · ou 3${NB}×${NB}${e(Math.round(s.prix_unique / 3))} sans frais` : 'HTVA par mois'}</span></p>
+      </div>
+      <ol class="svp-deliv">{p.livrables.map(([t, d], i) => <li class="rv" style={`--d:${i % 3}`}><span class="svp-n">0{i + 1}</span><b>{t}</b><span>{d}</span></li>)}</ol>
+      <div class="svp-incl rv">
+        <p><b>Inclus dans le prix</b> {s.pour_qui}</p>
+        <ul class="checks">{s.inclus.map(x => <li>{x}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="svp-process rv">
+        <div>
+          <p class="svp-label">(04) Process</p>
+          <h2 class="d-lg" id="process-title">Comment ça <span class="hl">se passe</span></h2>
+          <ol>{p.etapes.map(([t, d, q], i) => <li><span class="svp-step">0{i + 1}</span><span><b>{t}</b>{d}</span><em>{q}</em></li>)}</ol>
+          <a class="btn btn-primary" href={`/devis?service=${id}`}>Commencer par l’étape 01 <span aria-hidden="true">→</span></a>
+        </div>
+        {p.preuves[1] || hero
+          ? <Image class="svp-process-img" src={(p.preuves[1] || hero).img} alt="" widths={[420, 640]} sizes="(max-width: 900px) 92vw, 440px" />
+          : <div class="svp-process-card" aria-hidden="true"><small>Votre contact</small><b>Un seul interlocuteur</b><span>Du premier appel au suivi, vous parlez à ceux qui font le travail.</span></div>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="erreurs-title">
+    <div class="wrap">
+      <div class="svp-head svp-head-split rv">
+        <div><p class="svp-label">(05) Conseils gratuits</p><h2 class="d-xl" id="erreurs-title">Les erreurs qu’on voit <span class="hl-pink hl">le plus souvent</span></h2></div>
+        <p class="subhead">Ce qu’on corrige chez la plupart des commerces qui nous contactent. Vérifiez chez vous : ça ne coûte rien.</p>
+      </div>
+      <ol class="svp-tips">{p.erreurs.map(([t, d], i) => <li class="rv" style={`--d:${i}`}><span class="svp-n">Erreur {i + 1}</span><b>{t}</b><span>{d}</span></li>)}</ol>
+    </div>
+  </section>
+
+  {p.preuves.length > 0 && <section class="section-tight" aria-labelledby="real-title">
+    <div class="wrap">
+      <div class="svp-head svp-head-split rv">
+        <div><p class="svp-label">(06) Réalisations</p><h2 class="d-lg" id="real-title">Déjà fait pour des commerces <span class="hl">comme le vôtre</span></h2></div>
+        <a class="link-u" href="/realisations">Toutes les réalisations →</a>
+      </div>
+      <div class="svp-works">{p.preuves.map(pr => {
+        const Tag = pr.lien ? 'a' : 'div';
+        return <Tag class="svp-work rv" href={pr.lien} target={pr.lien ? '_blank' : undefined} rel={pr.lien ? 'noopener' : undefined}>
+          <Image src={pr.img} alt={`${pr.client} : ${pr.quoi}`} widths={[400, 640]} sizes="(max-width: 760px) 92vw, 33vw" />
+          <span><b>{pr.client}{pr.lien && <span aria-hidden="true"> ↗</span>}</b>{pr.quoi}</span>
+        </Tag>;
+      })}</div>
+    </div>
+  </section>}
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq">
+      <div><p class="svp-label">(0{p.preuves.length ? 7 : 6}) FAQ</p><h2 class="d-xl" id="faq-title">Vos questions</h2><p class="lead" style="margin-top:18px">Une autre question{NB}? Appelez le <a class="link-u" href={`tel:${TEL_INTL}`}>{TEL}</a>{question && <>, ou <a class="link-u" href={question} target="_blank" rel="noopener">écrivez-nous sur WhatsApp</a></>}.</p></div>
+      <div class="faq-list">{p.faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    </div>
+  </section>
+
+  <section class="section-tight" aria-labelledby="suite-title">
+    <div class="wrap">
+      <h2 class="svp-label" id="suite-title">Et ensuite</h2>
+      <div class="svp-next">{p.suite.map(sid => <a href={`/services/${sid}`}><span><b>{BYID[sid].nom}</b><small>{BYID[sid].promesse}</small></span><em>{prixDes(BYID[sid])}</em><span class="svp-go" aria-hidden="true">→</span></a>)}</div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="final-title">
+    <div class="wrap">
+      <div class="final">
+        <p class="svp-label" style="color:rgba(255,255,255,.75)">Prochaine étape · appel offert de 30 min</p>
+        <h2 class="d-xl" id="final-title">Parlons de votre commerce.</h2>
+        <p class="lead" style="color:rgba(255,255,255,.85)">30 minutes, gratuites et sans engagement. On regarde où vous en êtes et on vous dit honnêtement si ce service vous rapportera des clients, ou ce qui passerait avant.</p>
+        <div class="btn-row" style="justify-content:center">
+          <a class="btn btn-primary" href={`/devis?service=${id}`}>Demander mon devis</a>
+          <a class="btn btn-glass" href="/devis?mode=appel">Réserver un appel</a>
+          {WHATSAPP && <a class="btn btn-glass" href={question} target="_blank" rel="noopener">WhatsApp</a>}
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

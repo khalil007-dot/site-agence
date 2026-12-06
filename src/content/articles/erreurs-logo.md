@@ -59,7 +59,7 @@ C'est une erreur de calendrier fréquente : on fait le site, puis le logo, et le
 <div class="callout">
 <h2 style="margin:0;font-size:1.5rem">Un logo livré avec tout ce qu'il faut</h2>
 <p>Trois pistes créatives, toutes les versions, les fichiers sources, une mini charte et vos cartes de visite prêtes à imprimer.</p>
-<a class="btn btn-primary" href="/services#logo">Voir le service logo</a>
+<a class="btn btn-primary" href="/services/logo">Voir le service logo</a>
 </div>
 
 <p class="note">Sources : Code de droit économique, article XI.167 (cession des droits d'auteur) et <a class="link" href="https://www.boip.int/fr">Office Benelux de la Propriété intellectuelle</a> pour le tarif de dépôt. Cet article ne remplace pas un conseil juridique.</p>

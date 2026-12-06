@@ -25,7 +25,7 @@ import shotBhna from '../assets/projets/beauty-has-no-age.jpg';
 import shotBhnaMobile from '../assets/projets/beauty-has-no-age-mobile.jpg';
 import shotLiege from '../assets/projets/plombier-urgent-liege.jpg';
 import shotLiegeMobile from '../assets/projets/plombier-urgent-liege-mobile.jpg';
-import { BRAND, EMAIL, FORMULES, MAINTENANCE, NB, ORG, SITE_URL, SV, TEL, TEL_INTL, WHATSAPP, e } from '../lib/site';
+import { BRAND, EMAIL, FORMULES, MAINTENANCE, NB, ORG, SITE_URL, SV, TEL, TEL_INTL, WHATSAPP, e, prixDepart, surDevis } from '../lib/site';
 
 const prix = (id: string) => SV.find(s => s.id === id)!;
 const vitrine = prix('site-vitrine').prix_unique;
@@ -34,18 +34,21 @@ const delaiVitrine = prix('site-vitrine').infos[0].valeur;
 // Offre d'appel : la page d'accueil du futur site, montrée gratuitement avant toute signature
 const DELAI_MAQUETTE = `72${NB}h ouvrées`;
 
-// Panneau du haut de page : les 7 services, chacun dit ce qu'il rapporte. [id, ce que ça rapporte]
+// Panneau du haut de page : tous les services, chacun dit ce qu'il rapporte. [id, ce que ça rapporte]
 const GAINS: [string, string][] = [
   ['site-vitrine', 'Des appels et des demandes, même quand vous êtes occupé'],
   ['e-commerce', 'Des ventes jour et nuit, même boutique fermée'],
   ['seo', 'En haut de Google quand on cherche votre métier près de chez vous'],
   ['google-ads', 'Des demandes dès la première semaine'],
   ['reseaux-sociaux', 'Des clients qui vous découvrent sur Instagram et TikTok'],
+  ['contenu', 'Des photos et vidéos qui donnent envie de venir'],
+  ['strategie-marque', 'Qu’on vous choisisse pour ce qui vous rend différent'],
   ['logo', 'Une image qui inspire confiance au premier regard'],
   ['maintenance', 'Un site toujours en ligne, modifié sur simple message'],
+  ['coaching', 'Gérer vos réseaux vous-même, avec une méthode'],
 ];
 const NOMS = Object.fromEntries(SV.map(s => [s.id, s.nom_court]));
-const prixCourt = (id: string) => { const s = prix(id); return s.prix_unique ? e(s.prix_unique) : `${e(s.prix_mensuel)}/mois`; };
+const prixCourt = (id: string) => prixDepart(prix(id));
 
 // « Où ça bloque ? » : la situation dite avec les mots du client, ce qu'on fait, ce qu'il y gagne, les services
 const SITUATIONS: { dit: string; fait: string; gain: string; ids: string[]; fond: string }[] = [
@@ -120,7 +123,7 @@ const FAQ_LD = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
       </div>
       <nav class="hx-svc on-dark reveal" aria-labelledby="hx-svc-t">
         <div class="hx-svc-head"><p id="hx-svc-t">{SV.length} façons de vous amener des clients</p><a href="/services">Tout voir <span aria-hidden="true">→</span></a></div>
-        <ol>{GAINS.map(([id, gain], i) => <li><a href={`/services#${id}`}><span class="hx-n">0{i + 1}</span><span class="hx-t"><b>{NOMS[id]}</b><small>{gain}</small></span><em><small>dès</small>{prixCourt(id)}</em></a></li>)}</ol>
+        <ol>{GAINS.map(([id, gain], i) => <li><a href={`/services/${id}`}><span class="hx-n">{String(i + 1).padStart(2, '0')}</span><span class="hx-t"><b>{NOMS[id]}</b><small>{gain}</small></span><em>{!surDevis(prix(id)) && <small>dès</small>}{prixCourt(id)}</em></a></li>)}</ol>
         <a class="hx-svc-foot" href="#situations">Vous ne savez pas par où commencer{NB}? <b>Dites-nous où ça bloque ↓</b></a>
       </nav>
     </div>
@@ -147,7 +150,7 @@ const FAQ_LD = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
             <p class="sit-fait"><b>Ce qu'on fait</b>{s.fait}</p>
             <p class="sit-gain"><span aria-hidden="true">↗</span>{s.gain}</p>
             <div class="sit-foot">
-              <span class="sit-tags">{s.ids.map(id => <a href={`/services#${id}`}>{NOMS[id]} · dès {prixCourt(id)}</a>)}</span>
+              <span class="sit-tags">{s.ids.map(id => <a href={`/services/${id}`}>{NOMS[id]} · {surDevis(prix(id)) ? 'sur devis' : 'dès ' + prixCourt(id)}</a>)}</span>
               <a class="btn btn-primary" href={`/devis?service=${s.ids.join(',')}`}>C'est mon cas <span aria-hidden="true">→</span></a>
             </div>
           </article>

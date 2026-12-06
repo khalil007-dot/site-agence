@@ -5,7 +5,7 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import captureStreetSapp from '../assets/projets/streetsapp.jpg';
-import { SV, e } from '../lib/site';
+import { SV, e, prixDepart } from '../lib/site';
 
 type Preuve = { img: ImageMetadata; client: string; quoi: string; lien: string };
 const STREET: Preuve = { img: captureStreetSapp, client: 'Street Sapp', quoi: 'Boutique en ligne', lien: 'https://streetsapp.be/' };
@@ -61,7 +61,7 @@ const budget = (ids: string[]) => {
   const once = svs.reduce((t, s) => t + s.prix_unique, 0), mois = svs.reduce((t, s) => t + s.prix_mensuel, 0);
   return [once && e(once), mois && e(mois) + '/mois'].filter(Boolean).join(' + ');
 };
-const prix = (id: string) => (BYID[id].prix_unique ? e(BYID[id].prix_unique) : e(BYID[id].prix_mensuel) + '/mois');
+const prix = (id: string) => prixDepart(BYID[id]);
 ---
 <section class="section" id="metiers" aria-labelledby="metiers-title">
   <div class="wrap">
