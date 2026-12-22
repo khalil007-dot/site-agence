@@ -18,6 +18,7 @@ const projets = defineCollection({
     // Sans image, la carte affiche une maquette dessinée de ce type
     maquette: z.preprocess(vide, z.enum(['site', 'shop', 'logos', 'serp']).default('site')),
     image: texte(),
+    image_mobile: texte(), // capture téléphone, posée dans le coin de la grande capture
     image_alt: texte(),
     resultat_chiffre: texte(),
     resultat_texte: texte(),

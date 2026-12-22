@@ -421,32 +421,73 @@ body.dark-top .nav:not(.scrolled) .brand { color: #fff; }
   .st-id-carte { grid-row: 2; grid-column: 1 / 3; }
 }
 
-/* Campagne locale (Leonidas) : photo du commerce en fond, annonce Google Maps dessinée par-dessus */
-.st-local { padding: 0; align-items: stretch; justify-content: flex-end; }
-.st-local::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,18,40,0) 30%, rgba(14,18,40,.55) 75%), linear-gradient(0deg, rgba(14,18,40,.55) 0, rgba(14,18,40,0) 35%); pointer-events: none; }
-.st-local-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
-.st-real:hover .st-local-photo { transform: scale(1.03); }
-.st-maps { position: relative; z-index: 1; align-self: flex-start; width: min(420px, 42%); margin: 5% 5% 0 0; background: #fff; border-radius: 16px; padding: 14px 16px 16px; box-shadow: 0 30px 60px rgba(0,0,0,.35); color: #202124; font-family: Arial, Helvetica, sans-serif; letter-spacing: 0; text-align: left; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-.st-real:hover .st-maps { transform: translateY(-6px); }
-.st-maps-res { padding: 12px 0 6px; }
-.st-maps-nom { margin-top: 6px; font-size: 1.15rem; color: #1a0dab; }
-.st-maps-note { margin-top: 4px; font-size: .8125rem; color: #4d5156; }
+/* Réalisations de l'accueil : capture du site en grand, version téléphone posée dans le coin, nom dessous.
+   Pas de fond de couleur : la carte est sur le fond de la page. */
+.rc-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 40px 22px; }
+.rc { grid-column: span 5; display: block; text-decoration: none; color: var(--ink); }
+.rc.t-7 { grid-column: span 7; } .rc.t-12 { grid-column: span 12; }
+.rc-stage { position: relative; padding-bottom: 34px; }
+.rc-desk { position: relative; height: clamp(280px, 30vw, 430px); border-radius: 18px; overflow: hidden; background: #fff; }
+.rc.t-12 .rc-desk { height: clamp(300px, 38vw, 540px); }
+.rc-desk::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(23,21,15,.09); pointer-events: none; }
+.rc-desk > img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.rc.t-5 .rc-desk > img { object-position: left top; }
+.rc.k-local .rc-desk > img { object-position: left 20%; }
+.rc:hover .rc-desk > img { transform: scale(1.02); }
+.rc-phone { position: absolute; right: 22px; bottom: 0; width: clamp(104px, 12vw, 150px); aspect-ratio: 390 / 800; padding: 6px; border-radius: 26px; background: #17150F; box-shadow: 0 24px 40px -12px rgba(23,21,15,.45); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.rc.t-12 .rc-phone { width: clamp(150px, 17vw, 215px); right: 48px; }
+.rc-phone > img, .rc-phone > div { width: 100%; height: 100%; border-radius: 20px; overflow: hidden; display: block; object-fit: cover; object-position: top; }
+.rc:hover .rc-phone { transform: translateY(-8px); }
+.rc-cap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 4px 0; }
+.rc-cap h3 { font-size: 1.25rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; }
+.rc-cap p { margin-top: 3px; color: var(--muted); font-size: .9375rem; line-height: 1.4; }
+.rc-round { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--hair); background: #fff; color: var(--ink); transition: background .2s, color .2s, border-color .2s; }
+.rc-round svg { width: 16px; height: 16px; }
+.rc:hover .rc-round { background: var(--ink); color: #fff; border-color: var(--ink); }
+.rc:focus-visible { outline: none; } .rc:focus-visible .rc-desk { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+/* Page de résultats Google dessinée (Plombier Urgent) */
+.rc-serp { padding: 22px 24px; color: #202124; font-family: Arial, Helvetica, sans-serif; letter-spacing: 0; }
+.rc-serp .st-ad-t { font-size: 1.2rem; max-width: 30ch; }
+.rc-serp .st-ad-d { max-width: 52ch; }
+.rc-serp .st-org { opacity: .5; }
+.rc.k-ads .rc-serp { padding-right: calc(clamp(104px, 12vw, 150px) + 44px); }
+
+/* Annonce Google Maps dans le téléphone (Leonidas) */
+.st-maps-nom { color: #1a0dab; }
+.st-maps-note, .st-maps-info { color: #4d5156; }
 .st-maps-note span:first-child { color: #202124; }
 .st-maps-stars { color: #FBBC04; letter-spacing: 1px; }
-.st-maps-info { margin-top: 3px; font-size: .8125rem; color: #4d5156; }
 .st-maps-info b { font-weight: 400; color: #188038; }
-.st-maps-t { margin-top: 8px; font-size: .8125rem; line-height: 1.45; color: #202124; }
-.st-maps-btns { display: flex; gap: 8px; margin-top: 12px; }
-.st-maps-btns span { font-size: .78rem; padding: 7px 14px; border-radius: 100px; border: 1px solid #dadce0; color: #0b57d0; }
+.st-maps-btns { display: flex; }
+.st-maps-btns span { border-radius: 100px; border: 1px solid #dadce0; color: #0b57d0; }
 .st-maps-btns span:first-child { background: #0b57d0; border-color: #0b57d0; color: #fff; }
-.st-local-zone { position: absolute; z-index: 1; left: 28px; top: 26px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 100px; background: rgba(255,255,255,.92); color: #202124; font-size: .78rem; font-weight: 600; box-shadow: 0 10px 24px rgba(0,0,0,.25); }
-.st-local-zone span { width: 9px; height: 9px; border-radius: 50%; background: #4285F4; box-shadow: 0 0 0 4px rgba(66,133,244,.25); }
-.k-local .st-glass { background: rgba(27,37,80,.6); }
+.rc-maps { background: #fff; padding: 0 10px 12px; color: #202124; font-family: Arial, Helvetica, sans-serif; letter-spacing: 0; text-align: left; }
+.rc-map { height: 48%; margin: 0 -10px 10px; position: relative; background: #E6ECF1 linear-gradient(90deg, transparent 47%, #fff 47% 53%, transparent 53%), linear-gradient(0deg, transparent 56%, #fff 56% 62%, transparent 62%); }
+.rc-map::before { content: ""; position: absolute; inset: 0; background: linear-gradient(35deg, transparent 30%, #fff 30% 33%, transparent 33%); }
+.rc-map::after { content: ""; position: absolute; left: 50%; top: 60%; width: 20px; height: 20px; border-radius: 50% 50% 50% 0; background: #EA4335; box-shadow: inset 0 0 0 6px #EA4335, inset 0 0 0 10px #fff; transform: translate(-50%, -100%) rotate(-45deg); }
+.rc-maps .st-serp-bar { gap: 6px; padding-bottom: 8px; }
+.rc-maps .st-g { font-size: .8rem; } .rc-maps .st-q { font-size: .6rem; padding: 5px 8px; }
+.rc-maps .st-ad-spons { margin-top: 8px; font-size: .6rem; }
+.rc-maps .st-maps-nom { margin-top: 3px; font-size: .95rem; }
+.rc-maps .st-maps-note, .rc-maps .st-maps-info { font-size: .64rem; margin-top: 2px; }
+.rc-maps .st-maps-btns { margin-top: 8px; gap: 5px; } .rc-maps .st-maps-btns span { font-size: .6rem; padding: 5px 9px; }
+
+/* Identité visuelle : menu, logos et flyer posés sur une planche blanche */
+.rc-ident { display: grid; grid-template-columns: .8fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; padding: 18px; background: #fff; }
+.rc-id-menu { grid-row: 1 / 3; width: 100%; height: 100%; object-fit: cover; border-radius: 10px; box-shadow: 0 10px 24px rgba(23,21,15,.14); }
+.rc-id-tile { border-radius: 10px; overflow: hidden; display: grid; place-items: center; background: #fff; box-shadow: inset 0 0 0 1px rgba(23,21,15,.08); }
+.rc-id-tile img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.3); }
+.rc-id-omi { background: #0F2A1E; } .rc-id-omi img { width: 64%; height: 64%; object-fit: contain; transform: none; }
+.rc-id-flyer { grid-column: 2 / 4; position: relative; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 24px rgba(23,21,15,.14); }
+.rc-id-flyer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+
 @media (max-width: 860px) {
-  .st-real.k-local { height: auto; }
-  .k-local .st-real-vis { position: relative; inset: auto; padding: 200px 16px 150px; justify-content: center; }
-  .st-local::after { background: linear-gradient(0deg, rgba(14,18,40,.85) 0, rgba(14,18,40,.2) 70%); }
-  .st-maps { width: 100%; margin: 0; }
-  .st-local-photo { object-position: 42% 0; }
-  .st-local-zone { left: 16px; right: 16px; top: 16px; font-size: .7rem; }
+  .rc, .rc.t-7, .rc.t-12 { grid-column: span 12; }
+  .rc-desk, .rc.t-12 .rc-desk { height: clamp(240px, 62vw, 380px); }
+  .rc-phone, .rc.t-12 .rc-phone { width: clamp(96px, 26vw, 130px); right: 14px; }
+  .rc-serp, .rc.k-ads .rc-serp { padding: 16px calc(clamp(96px, 26vw, 130px) + 28px) 16px 16px; }
+  .rc-serp .st-org, .rc-serp .st-ad-d, .rc-serp .st-ad-call { display: none; }
+  .rc-ident { padding: 12px; gap: 10px; }
 }
+@media (prefers-reduced-motion: reduce) { .rc-desk > img, .rc-phone { transition: none; } .rc:hover .rc-desk > img, .rc:hover .rc-phone { transform: none; } }

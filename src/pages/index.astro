@@ -18,6 +18,11 @@ import logoOmi from '../assets/clients/omi.png';
 import shotPlombier from '../assets/projets/plombier-urgent-bruxelles.jpg';
 import shotBarber from '../assets/projets/barber-club-ahmed.jpg';
 import shotBhna from '../assets/projets/beauty-has-no-age.jpg';
+import mobBhna from '../assets/projets/beauty-has-no-age-mobile.jpg';
+import mobPlombier from '../assets/projets/plombier-urgent-bruxelles-mobile.jpg';
+import mobBarber from '../assets/projets/barber-club-ahmed-mobile.jpg';
+import mobCit from '../assets/projets/cit-compta-mobile.jpg';
+import mobLife from '../assets/projets/life-studio-mobile.jpg';
 import { BRAND, EMAIL, FORMULES, MAINTENANCE, NB, ORG, SITE_URL, SV, TEL, TEL_INTL, WHATSAPP, e } from '../lib/site';
 
 const svc = (id: string) => SV.find(s => s.id === id)!;
@@ -37,20 +42,20 @@ const EXPERTISES: [string, string][] = [
   ['maintenance', 'Maintenance & hébergement'],
 ];
 
-// (01) Réalisations : grandes cartes avec capture et étiquette en verre dépoli
-// kind : 'site' (capture du site), 'ads' (aperçu d'annonce Google dessiné en HTML), 'identite' (logos, menu, carte de visite),
-// 'local' (photo du commerce et annonce Google Maps dessinée en HTML)
+// (01) Réalisations : la capture du site en grand, la version téléphone posée dans le coin, le nom dessous
+// kind : 'site' (capture du site), 'ads' (page de résultats Google dessinée en HTML, le téléphone montre le site),
+// 'identite' (logos, menu, carte de visite), 'local' (photo du commerce, le téléphone montre l'annonce Google Maps)
 // taille : largeur sur la grille de 12 colonnes (7 + 5 par rangée, 12 = pleine largeur)
-type Real = { nom: string; quoi: string; lien: string; fond: string; taille: 5 | 7 | 12; kind?: 'site' | 'ads' | 'identite' | 'local'; img?: ImageMetadata };
+type Real = { nom: string; quoi: string; lien: string; taille: 5 | 7 | 12; kind?: 'site' | 'ads' | 'identite' | 'local'; img?: ImageMetadata; mob?: ImageMetadata };
 const REALS: Real[] = [
-  { nom: 'Beauty Has No Age', quoi: 'Site vitrine · institut de beauté', lien: 'https://bhna.be/', img: shotBhna, fond: '#E3DBFF', taille: 7 },
-  { nom: 'Plombier Urgent', quoi: 'Site web, une page par commune', lien: 'https://plombier-urgent-bruxelles.be/', img: shotPlombier, fond: '#1C1830', taille: 5 },
-  { nom: 'Campagne Google Ads', quoi: 'Plombier Urgent · annonces en haut de Google', lien: '/services#google-ads', kind: 'ads', fond: '#ECE6FF', taille: 5 },
-  { nom: 'Logos & identité visuelle', quoi: 'OMI · O’Brunch House : logo, menu, carte de visite', lien: '/realisations?type=logo', kind: 'identite', fond: '#1D3A2C', taille: 7 },
-  { nom: 'Leonidas Meiser', quoi: 'Campagne Google Ads pour les fêtes · boutique de Schaerbeek', lien: '/realisations?type=visibilite', kind: 'local', img: shotLeonidas, fond: '#1B2550', taille: 12 },
-  { nom: 'Barber Club by Ahmed', quoi: 'Site web avec réservation en ligne', lien: 'https://barberclubbyahmed.com/', img: shotBarber, fond: '#2A2140', taille: 7 },
-  { nom: 'C.I.T. Compta', quoi: 'Site vitrine · fiduciaire à Bruxelles', lien: 'https://cit-compta.be/', img: shotCit, fond: '#1E3A5F', taille: 5 },
-  { nom: 'Life Studio', quoi: 'Site avec réservation en ligne · FR, NL, EN', lien: 'https://lifestudio.be/', img: shotLife, fond: '#5B3FE0', taille: 12 },
+  { nom: 'Beauty Has No Age', quoi: 'Site vitrine, institut de beauté', lien: 'https://bhna.be/', img: shotBhna, mob: mobBhna, taille: 7 },
+  { nom: 'Plombier Urgent', quoi: 'Site web, une page par commune', lien: 'https://plombier-urgent-bruxelles.be/', img: shotPlombier, mob: mobPlombier, taille: 5 },
+  { nom: 'Campagne Google Ads', quoi: 'Plombier Urgent, annonces en haut de Google', lien: '/services#google-ads', kind: 'ads', mob: mobPlombier, taille: 5 },
+  { nom: 'Logos & identité visuelle', quoi: 'OMI et O’Brunch House : logo, menu, carte de visite', lien: '/realisations?type=logo', kind: 'identite', taille: 7 },
+  { nom: 'Leonidas Meiser', quoi: 'Campagne Google Ads pour les fêtes, boutique de Schaerbeek', lien: '/realisations?type=visibilite', kind: 'local', img: shotLeonidas, taille: 12 },
+  { nom: 'Barber Club by Ahmed', quoi: 'Site web avec réservation en ligne', lien: 'https://barberclubbyahmed.com/', img: shotBarber, mob: mobBarber, taille: 7 },
+  { nom: 'C.I.T. Compta', quoi: 'Site vitrine, fiduciaire à Bruxelles', lien: 'https://cit-compta.be/', img: shotCit, mob: mobCit, taille: 5 },
+  { nom: 'Life Studio', quoi: 'Site avec réservation en ligne, en français, néerlandais et anglais', lien: 'https://lifestudio.be/', img: shotLife, mob: mobLife, taille: 12 },
 ];
 
 // « Ce que ça a changé pour eux » : vrais clients, leurs mots (avis publiés avec leur accord)
@@ -148,12 +153,12 @@ const fleche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M
         <div><h2 class="st-h2" id="real-title">Quelques <em>projets récents</em></h2></div>
         <div class="st-head-side"><p>Des sites, une boutique, des logos et des campagnes Google, faits pour des indépendants et des commerces de Bruxelles et d’ailleurs en Belgique.</p><a class="btn st-btn-dark" href="/realisations">Voir toutes nos réalisations <span class="st-ico" set:html={fleche} /></a></div>
       </div>
-      <div class="st-reals">
+      <div class="rc-grid">
         {REALS.map((r, i) => (
-          <a class={`st-real rv t-${r.taille}${r.kind ? ' k-' + r.kind : ''}`} style={`--bg:${r.fond};--d:${i % 2}`} href={r.lien} target={r.lien.startsWith('http') ? '_blank' : undefined} rel={r.lien.startsWith('http') ? 'noopener' : undefined}>
-            {r.kind === 'ads' ? (
-              <div class="st-real-vis">
-                <div class="st-serp" aria-label="Aperçu d'une annonce Google Ads sponsorisée">
+          <a class={`rc rv t-${r.taille} k-${r.kind || 'site'}`} style={`--d:${i % 2}`} href={r.lien} target={r.lien.startsWith('http') ? '_blank' : undefined} rel={r.lien.startsWith('http') ? 'noopener' : undefined}>
+            <div class="rc-stage">
+              {r.kind === 'ads' ? (
+                <div class="rc-desk rc-serp" aria-label="Aperçu d'une annonce Google Ads sponsorisée">
                   <div class="st-serp-bar"><span class="st-g">Google</span><span class="st-q">plombier urgent bruxelles</span></div>
                   <div class="st-ad">
                     <p class="st-ad-spons">Sponsorisé</p>
@@ -163,41 +168,32 @@ const fleche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M
                     <p class="st-ad-call">Appeler · 0492 66 69 43</p>
                   </div>
                   <div class="st-org" aria-hidden="true"><i></i><i></i><i></i></div>
-                  <div class="st-org" aria-hidden="true"><i></i><i></i><i></i></div>
                 </div>
-              </div>
-            ) : r.kind === 'local' ? (
-              <div class="st-real-vis st-local">
-                <Image class="st-local-photo" src={r.img!} alt="Vitrine de Noël de la boutique Leonidas de l'avenue Rogier, à Schaerbeek" widths={[800, 1200, 1600]} sizes="(max-width: 860px) 100vw, 1300px" />
-                <div class="st-maps" aria-label="Aperçu de l'annonce Google Maps sponsorisée de Leonidas Meiser">
+              ) : r.kind === 'identite' ? (
+                <div class="rc-desk rc-ident">
+                  <Image class="rc-id-menu" src={shotOmiMenu} alt="Menu du restaurant OMI avec son logo en forme d'arbre" widths={[500, 800]} sizes="(max-width: 860px) 45vw, 300px" />
+                  <span class="rc-id-tile rc-id-omi"><Image src={logoOmi} alt="Logo d'OMI Restaurant" height={150} /></span>
+                  <span class="rc-id-tile"><Image src={shotObrunchLogo} alt="Logo d'O'Brunch House" widths={[300, 500]} sizes="200px" /></span>
+                  <span class="rc-id-flyer"><Image src={shotObrunchCarte} alt="Flyer d'O'Brunch House avec QR codes" widths={[700, 1200]} sizes="(max-width: 860px) 90vw, 500px" /></span>
+                </div>
+              ) : (
+                <div class="rc-desk"><Image src={r.img!} alt={r.kind === 'local' ? "Vitrine de Noël de la boutique Leonidas de l'avenue Rogier, à Schaerbeek" : `${r.nom} : ${r.quoi}`} widths={[600, 1000, 1400]} sizes={r.taille === 12 ? '(max-width: 860px) 92vw, 1260px' : '(max-width: 860px) 92vw, 740px'} /></div>
+              )}
+              {r.kind === 'local' ? (
+                <div class="rc-phone"><div class="rc-maps" aria-label="Aperçu de l'annonce Google Maps sponsorisée de Leonidas Meiser">
+                  <div class="rc-map" aria-hidden="true"></div>
                   <div class="st-serp-bar"><span class="st-g">Google</span><span class="st-q">chocolatier schaerbeek</span></div>
-                  <div class="st-maps-res">
-                    <p class="st-ad-spons">Sponsorisé</p>
-                    <p class="st-maps-nom">Leonidas Meiser</p>
-                    <p class="st-maps-note"><span>4,8</span> <span class="st-maps-stars" aria-hidden="true">★★★★★</span> · Chocolatier</p>
-                    <p class="st-maps-info">Av. Rogier 413, Schaerbeek · <b>Ouvert 7 jours sur 7</b></p>
-                    <p class="st-maps-t">Pralines et ballotins de Noël, à deux pas de la place Meiser.</p>
-                    <p class="st-maps-btns"><span>Itinéraire</span><span>Appeler</span></p>
-                  </div>
-                  <div class="st-org" aria-hidden="true"><i></i><i></i><i></i></div>
-                </div>
-                <p class="st-local-zone" aria-hidden="true"><span></span>Schaerbeek, Evere, Saint-Josse, Etterbeek, Woluwe-Saint-Lambert</p>
-              </div>
-            ) : r.kind === 'identite' ? (
-              <div class="st-real-vis st-ident">
-                <Image class="st-id-menu" src={shotOmiMenu} alt="Menu du restaurant OMI avec son logo en forme d'arbre" widths={[500, 800]} sizes="(max-width: 860px) 50vw, 380px" />
-                <div class="st-id-logos">
-                  <span class="st-id-tile st-id-omi"><Image src={logoOmi} alt="Logo d'OMI Restaurant" height={150} /></span>
-                  <span class="st-id-tile"><Image src={shotObrunchLogo} alt="Logo d'O'Brunch House" widths={[300, 500]} sizes="200px" /></span>
-                </div>
-                <span class="st-id-carte"><Image src={shotObrunchCarte} alt="Carte de visite d'O'Brunch House avec QR codes" widths={[700, 1200]} sizes="(max-width: 860px) 90vw, 600px" /></span>
-              </div>
-            ) : (
-              <div class="st-real-vis">
-                <Image class="st-desk" src={r.img!} alt={`${r.nom} : ${r.quoi}`} widths={[600, 1000, 1400]} sizes="(max-width: 860px) 92vw, 760px" />
-              </div>
-            )}
-            <div class="st-glass"><div><h3>{r.nom}</h3><p>{r.quoi}</p></div><span class="st-round" set:html={fleche} /></div>
+                  <p class="st-ad-spons">Sponsorisé</p>
+                  <p class="st-maps-nom">Leonidas Meiser</p>
+                  <p class="st-maps-note"><span>4,8</span> <span class="st-maps-stars" aria-hidden="true">★★★★★</span> · Chocolatier</p>
+                  <p class="st-maps-info"><b>Ouvert 7 jours sur 7</b></p>
+                  <p class="st-maps-btns"><span>Itinéraire</span><span>Appeler</span></p>
+                </div></div>
+              ) : r.mob && (
+                <div class="rc-phone"><Image src={r.mob} alt="" widths={[200, 400]} sizes="200px" /></div>
+              )}
+            </div>
+            <div class="rc-cap"><div><h3>{r.nom}</h3><p>{r.quoi}</p></div><span class="rc-round" set:html={fleche} /></div>
           </a>
         ))}
       </div>

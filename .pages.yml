@@ -43,6 +43,12 @@ content:
         type: image
         options:
           extensions: [jpg, jpeg, png, webp, avif]
+      - name: image_mobile
+        label: Capture du site sur téléphone (facultatif)
+        description: Capture de l'écran d'un téléphone (390 × 844). Elle est posée dans le coin de la grande capture.
+        type: image
+        options:
+          extensions: [jpg, jpeg, png, webp, avif]
       - name: image_alt
         label: Description de l'image
         description: Ce que montre l'image, en une phrase. Lu par Google et par les personnes malvoyantes.
