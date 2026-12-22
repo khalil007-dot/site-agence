@@ -17,7 +17,7 @@ const cats = CATS.filter(([c]) => projets.some(p => p.data.categorie === c));
     <div class="wrap reveal">
       <p class="kicker">Nos réalisations</p>
       <h1 class="poster" id="page-title">Des commerces comme le vôtre, <span class="hl">qu'on trouve et qu'on appelle</span>.</h1>
-      <p class="lead">Des plombiers, un barbier, des instituts de beauté, un comptable, un studio photo, un chocolatier, un restaurant, une marque de vêtements. Tous voulaient plus de clients. Ce qu'on a fait pour eux, et ce que ça a changé, est juste en dessous. Les sites sont en ligne, allez voir par vous-même.</p>
+      <p class="lead">Des plombiers, un barbier, des instituts de beauté, un comptable, un marbrier, un studio photo, un chocolatier, un restaurant, une marque de vêtements. Tous voulaient plus de clients. Ce qu'on a fait pour eux, et ce que ça a changé, est juste en dessous. Les sites sont en ligne, allez voir par vous-même.</p>
       <div class="btn-row" style="margin-top:26px">
         <a class="btn btn-primary" href="/devis?maquette=1">Voir ma maquette gratuite <span aria-hidden="true">→</span></a>
         <a class="btn btn-secondary" href={`tel:${TEL_INTL}`}>Appeler le {TEL}</a>
@@ -34,6 +34,24 @@ const cats = CATS.filter(([c]) => projets.some(p => p.data.categorie === c));
       <div class="projects">{projets.map(p => <ProjectCard projet={p} filtre />)}</div>
     </div>
   </section>
+  <dialog class="lb" id="lb" aria-label="Image agrandie">
+    <button class="lb-x" type="button" aria-label="Fermer">×</button>
+    <img alt="" />
+    <p class="lb-cap"></p>
+  </dialog>
+  <script>
+    // Galerie : ouvre l'image en grand, ferme au clic à côté, sur × ou Échap
+    const lb = document.getElementById('lb') as HTMLDialogElement;
+    const img = lb.querySelector('img')!;
+    const cap = lb.querySelector('.lb-cap')!;
+    document.querySelectorAll<HTMLButtonElement>('.pc-gal-btn').forEach(b => b.addEventListener('click', () => {
+      img.src = b.dataset.grand!;
+      img.alt = b.dataset.legende || '';
+      cap.textContent = b.dataset.legende || '';
+      lb.showModal();
+    }));
+    lb.addEventListener('click', e => { if (e.target === lb || (e.target as Element).closest('.lb-x')) lb.close(); });
+  </script>
   <Avis />
 <Final title="Votre commerce, le prochain sur cette page ?" text={'Dites-nous ce que vous faites et où ça bloque. Sous 72' + NB + 'h ouvrées, vous voyez gratuitement la page d’accueil de votre futur site.'} btn="Voir ma maquette gratuite" href="/devis?maquette=1" />
 </Base>

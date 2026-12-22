@@ -22,6 +22,12 @@ const projets = defineCollection({
     image_alt: texte(),
     resultat_chiffre: texte(),
     resultat_texte: texte(),
+    description: texte(), // une ou deux phrases sous la carte : ce qu'on a fait et pourquoi
+    // Images en plus (plan d'action d'une campagne, étapes d'un logo), ouvertes en grand au clic
+    galerie: z.preprocess(v => (v === '' || v === null ? undefined : v), z.array(z.object({
+      image: z.string(),
+      legende: texte(),
+    })).optional()),
     etiquette: texte(),
     lien: texte(), // adresse du site ou de la page du client
     accueil: z.preprocess(vide, z.boolean().default(false)),

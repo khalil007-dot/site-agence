@@ -11,13 +11,15 @@ import logoCit from '../assets/clients/cit-compta.png';
 import logoLife from '../assets/clients/life-studio.png';
 import logoGlam from '../assets/clients/glam-by-sanjida.png';
 import logoLeonidas from '../assets/clients/leonidas-meiser.png';
+import logoMarbrerie from '../assets/clients/marbrerie-bruxelles.png';
 
 export const LOGOS = [
   ['C.I.T. Compta', logoCit, 'Site vitrine', 'https://cit-compta.be/'],
-  ['Life Studio', logoLife, 'Site avec réservation', 'https://lifestudio.be/'],
+  ['Life Studio', logoLife, 'Logo et site avec réservation', 'https://lifestudio.be/'],
   ['Leonidas Meiser', logoLeonidas, 'Campagne Google Ads', ''],
   ['Glam by Sanjida', logoGlam, 'Site et Google Ads', 'https://www.glambysanjida.com/'],
-  ['Flash Pneus', logoFlash, 'Site vitrine', 'https://flashpneus.be/'],
+  ['Marbrerie Bruxelles', logoMarbrerie, 'Logo et site vitrine', 'https://marbreriebruxelles.com/'],
+  ['Flash Pneus', logoFlash, 'Site et Google Ads', 'https://flashpneus.be/'],
   ['Plombier Urgent', logoPlombier, 'Site et Google Ads', 'https://plombier-urgent-bruxelles.be/'],
   ['Barber Club by Ahmed', logoBarber, 'Site avec réservation', 'https://barberclubbyahmed.com/'],
   ['Beauty Has No Age', logoBhna, 'Site vitrine', 'https://bhna.be/'],

@@ -61,6 +61,25 @@ content:
         label: Résultat (texte)
         description: "Ex. : de ventes en ligne en 6 mois"
         type: string
+      - name: description
+        label: Description (facultatif)
+        description: Une ou deux phrases sous la carte, sur la page Réalisations. Ce qu'on a fait et pourquoi.
+        type: text
+      - name: galerie
+        label: Images en plus (facultatif)
+        description: Plan d'action d'une campagne, étapes d'un logo… Affichées en petit sous la carte, en grand au clic.
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Image
+            type: image
+            options:
+              extensions: [jpg, jpeg, png, webp, avif]
+          - name: legende
+            label: Légende
+            description: Quelques mots sur ce que montre l'image.
+            type: string
       - name: etiquette
         label: Étiquette
         description: Laisser vide pour afficher le type de projet.
