@@ -7,7 +7,7 @@ image_alt: "Page d'accueil du site du Barber Club à Schaerbeek, avec les places
 etiquette: Site avec réservation
 lien: https://barberclubbyahmed.com/
 accueil: false
-ordre: 4
+ordre: 5
 couleur: violet
 maquette: site
 resultat_texte: "Les clients voient les places libres et réservent seuls."

@@ -7,7 +7,7 @@ image_alt: "Page d'accueil du site de Flash Pneus, réparation de pneus sur plac
 etiquette: Site vitrine
 lien: https://flashpneus.be/
 accueil: true
-ordre: 5
+ordre: 6
 couleur: orange
 maquette: site
 resultat_texte: "Les clients appellent en un clic, de jour comme de nuit."
