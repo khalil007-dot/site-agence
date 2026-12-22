@@ -8,8 +8,9 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { getCollection } from 'astro:content';
 import { LOGOS } from '../lib/clients';
-import shotFlash from '../assets/projets/flash-pneus.jpg';
-import shotStreet from '../assets/projets/streetsapp.jpg';
+import shotCit from '../assets/projets/cit-compta.jpg';
+import shotLife from '../assets/projets/life-studio.jpg';
+import shotLeonidas from '../assets/projets/leonidas-meiser-large.jpg';
 import shotOmiMenu from '../assets/projets/omi-menu.jpg';
 import shotObrunchLogo from '../assets/projets/obrunch-house-logo.jpg';
 import shotObrunchCarte from '../assets/projets/obrunch-house-flyer.jpg';
@@ -37,17 +38,19 @@ const EXPERTISES: [string, string][] = [
 ];
 
 // (01) Réalisations : grandes cartes avec capture et étiquette en verre dépoli
-// kind : 'site' (capture du site), 'ads' (aperçu d'annonce Google dessiné en HTML), 'identite' (logos, menu, carte de visite)
+// kind : 'site' (capture du site), 'ads' (aperçu d'annonce Google dessiné en HTML), 'identite' (logos, menu, carte de visite),
+// 'local' (photo du commerce et annonce Google Maps dessinée en HTML)
 // taille : largeur sur la grille de 12 colonnes (7 + 5 par rangée, 12 = pleine largeur)
-type Real = { nom: string; quoi: string; lien: string; fond: string; taille: 5 | 7 | 12; kind?: 'site' | 'ads' | 'identite'; img?: ImageMetadata };
+type Real = { nom: string; quoi: string; lien: string; fond: string; taille: 5 | 7 | 12; kind?: 'site' | 'ads' | 'identite' | 'local'; img?: ImageMetadata };
 const REALS: Real[] = [
   { nom: 'Beauty Has No Age', quoi: 'Site vitrine · institut de beauté', lien: 'https://bhna.be/', img: shotBhna, fond: '#E3DBFF', taille: 7 },
   { nom: 'Plombier Urgent', quoi: 'Site web, une page par commune', lien: 'https://plombier-urgent-bruxelles.be/', img: shotPlombier, fond: '#1C1830', taille: 5 },
   { nom: 'Campagne Google Ads', quoi: 'Plombier Urgent · annonces en haut de Google', lien: '/services#google-ads', kind: 'ads', fond: '#ECE6FF', taille: 5 },
   { nom: 'Logos & identité visuelle', quoi: 'OMI · O’Brunch House : logo, menu, carte de visite', lien: '/realisations?type=logo', kind: 'identite', fond: '#1D3A2C', taille: 7 },
+  { nom: 'Leonidas Meiser', quoi: 'Campagne Google Ads pour les fêtes · boutique de Schaerbeek', lien: '/realisations?type=visibilite', kind: 'local', img: shotLeonidas, fond: '#1B2550', taille: 12 },
   { nom: 'Barber Club by Ahmed', quoi: 'Site web avec réservation en ligne', lien: 'https://barberclubbyahmed.com/', img: shotBarber, fond: '#2A2140', taille: 7 },
-  { nom: 'Flash Pneus', quoi: 'Site vitrine · pneus 24 h/24', lien: 'https://flashpneus.be/', img: shotFlash, fond: '#9A3DE8', taille: 5 },
-  { nom: 'Street Sapp', quoi: 'Boutique en ligne · paiement Bancontact', lien: 'https://streetsapp.be/', img: shotStreet, fond: '#5B3FE0', taille: 12 },
+  { nom: 'C.I.T. Compta', quoi: 'Site vitrine · fiduciaire à Bruxelles', lien: 'https://cit-compta.be/', img: shotCit, fond: '#1E3A5F', taille: 5 },
+  { nom: 'Life Studio', quoi: 'Site avec réservation en ligne · FR, NL, EN', lien: 'https://lifestudio.be/', img: shotLife, fond: '#5B3FE0', taille: 12 },
 ];
 
 // « Ce que ça a changé pour eux » : vrais clients, leurs mots (avis publiés avec leur accord)
@@ -162,6 +165,23 @@ const fleche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M
                   <div class="st-org" aria-hidden="true"><i></i><i></i><i></i></div>
                   <div class="st-org" aria-hidden="true"><i></i><i></i><i></i></div>
                 </div>
+              </div>
+            ) : r.kind === 'local' ? (
+              <div class="st-real-vis st-local">
+                <Image class="st-local-photo" src={r.img!} alt="Vitrine de Noël de la boutique Leonidas de l'avenue Rogier, à Schaerbeek" widths={[800, 1200, 1600]} sizes="(max-width: 860px) 100vw, 1300px" />
+                <div class="st-maps" aria-label="Aperçu de l'annonce Google Maps sponsorisée de Leonidas Meiser">
+                  <div class="st-serp-bar"><span class="st-g">Google</span><span class="st-q">chocolatier schaerbeek</span></div>
+                  <div class="st-maps-res">
+                    <p class="st-ad-spons">Sponsorisé</p>
+                    <p class="st-maps-nom">Leonidas Meiser</p>
+                    <p class="st-maps-note"><span>4,8</span> <span class="st-maps-stars" aria-hidden="true">★★★★★</span> · Chocolatier</p>
+                    <p class="st-maps-info">Av. Rogier 413, Schaerbeek · <b>Ouvert 7 jours sur 7</b></p>
+                    <p class="st-maps-t">Pralines et ballotins de Noël, à deux pas de la place Meiser.</p>
+                    <p class="st-maps-btns"><span>Itinéraire</span><span>Appeler</span></p>
+                  </div>
+                  <div class="st-org" aria-hidden="true"><i></i><i></i><i></i></div>
+                </div>
+                <p class="st-local-zone" aria-hidden="true"><span></span>Schaerbeek, Evere, Saint-Josse, Etterbeek, Woluwe-Saint-Lambert</p>
               </div>
             ) : r.kind === 'identite' ? (
               <div class="st-real-vis st-ident">
