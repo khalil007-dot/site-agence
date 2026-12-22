@@ -281,12 +281,9 @@ document.querySelectorAll('.vitrine-pause').forEach(b => b.addEventListener('cli
 const filters = document.querySelectorAll('[data-filter]');
 if (filters.length) {
   const projects = document.querySelectorAll('.project[data-type]');
-  const count = document.getElementById('filter-count');
   const apply = type => {
     filters.forEach(f => f.setAttribute('aria-pressed', f.dataset.filter === type));
-    let shown = 0;
-    projects.forEach(p => { const on = type === 'tout' || p.dataset.type.split(' ').includes(type); p.hidden = !on; shown += on; });
-    count.textContent = shown + (shown > 1 ? ' projets' : ' projet');
+    projects.forEach(p => { p.hidden = !(type === 'tout' || p.dataset.type.split(' ').includes(type)); });
     const url = new URL(location);
     type === 'tout' ? url.searchParams.delete('type') : url.searchParams.set('type', type);
     history.replaceState(null, '', url);
