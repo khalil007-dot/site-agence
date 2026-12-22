@@ -10,7 +10,7 @@ import { LOGOS } from '../lib/clients';
 
 const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
 // Filtres : seulement les catégories qui ont au moins un projet
-const cats = CATS.filter(([c]) => projets.some(p => p.data.categorie === c));
+const cats = CATS.filter(([c]) => projets.some(p => p.data.categorie === c || p.data.autres_categories.includes(c as any)));
 ---
 <Base chemin="realisations" title={`Nos réalisations web en Belgique | ${BRAND}`} desc="Sites vitrine, boutiques en ligne, logos, menus et flyers réalisés pour des indépendants et PME à Bruxelles et en Belgique." current="realisations" crumbs={[['Réalisations', 'realisations']]}>
   <section class="page-head" aria-labelledby="page-title">

@@ -1,6 +1,7 @@
 ---
 client: "Marbrerie Bruxelles"
 categorie: site
+autres_categories: [logo]
 image: /src/assets/projets/marbrerie-bruxelles.jpg
 image_mobile: /src/assets/projets/marbrerie-bruxelles-mobile.jpg
 image_alt: "Page d'accueil du site de Marbrerie Bruxelles, marbrier et tailleur de pierre, avec un escalier en marbre"

@@ -37,6 +37,17 @@ content:
             - { name: ecom, label: E-commerce }
             - { name: logo, label: Identité visuelle }
             - { name: visibilite, label: SEO et publicité }
+      - name: autres_categories
+        label: Aussi dans ces filtres (facultatif)
+        description: "Ex. : un site dont on a aussi fait le logo apparaît aussi dans Identité visuelle."
+        type: select
+        options:
+          multiple: true
+          values:
+            - { name: site, label: Site vitrine }
+            - { name: ecom, label: E-commerce }
+            - { name: logo, label: Identité visuelle }
+            - { name: visibilite, label: SEO et publicité }
       - name: image
         label: Capture ou photo du projet
         description: Format paysage conseillé (16/10). Elle est réduite et compressée automatiquement.

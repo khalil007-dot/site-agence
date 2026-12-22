@@ -28,7 +28,7 @@ const galerie = await Promise.all((p.galerie || []).map(async g => {
   return { src, grand: grand.src, legende: g.legende || '' };
 }));
 ---
-<article class="project" data-type={filtre ? p.categorie : undefined}>
+<article class="project" data-type={filtre ? [p.categorie, ...p.autres_categories].join(' ') : undefined}>
   <div class={mob ? 'pc-stage has-phone' : 'pc-stage'}>
     <div class={img ? 'pc-desk' : 'pc-desk pc-mock'}>{img
       ? <Image src={img} alt={p.image_alt || p.client} widths={[400, 800, 1200]} sizes="(max-width: 760px) 100vw, 50vw" />

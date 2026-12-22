@@ -14,6 +14,8 @@ const projets = defineCollection({
   schema: z.object({
     client: z.string(),
     categorie: z.enum(['site', 'ecom', 'logo', 'visibilite']),
+    // Le projet apparaît aussi dans ces filtres (ex. un site dont on a fait le logo : logo)
+    autres_categories: z.preprocess(v => (v === '' || v === null ? undefined : v), z.array(z.enum(['site', 'ecom', 'logo', 'visibilite'])).default([])),
     couleur: z.preprocess(vide, couleur.default('violet')),
     // Sans image, la carte affiche une maquette dessinée de ce type
     maquette: z.preprocess(vide, z.enum(['site', 'shop', 'logos', 'serp']).default('site')),

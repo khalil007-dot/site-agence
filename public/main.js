@@ -285,7 +285,7 @@ if (filters.length) {
   const apply = type => {
     filters.forEach(f => f.setAttribute('aria-pressed', f.dataset.filter === type));
     let shown = 0;
-    projects.forEach(p => { const on = type === 'tout' || p.dataset.type === type; p.hidden = !on; shown += on; });
+    projects.forEach(p => { const on = type === 'tout' || p.dataset.type.split(' ').includes(type); p.hidden = !on; shown += on; });
     count.textContent = shown + (shown > 1 ? ' projets' : ' projet');
     const url = new URL(location);
     type === 'tout' ? url.searchParams.delete('type') : url.searchParams.set('type', type);
