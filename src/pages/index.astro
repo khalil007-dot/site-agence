@@ -13,7 +13,7 @@ import shotLife from '../assets/projets/life-studio.jpg';
 import shotLeonidas from '../assets/projets/leonidas-meiser-large.jpg';
 import shotOmiMenu from '../assets/projets/omi-menu.jpg';
 import shotObrunchLogo from '../assets/projets/obrunch-house-logo.jpg';
-import shotObrunchCarte from '../assets/projets/obrunch-house-flyer.jpg';
+import shotObrunchCarte from '../assets/projets/obrunch-house-flyer-seul.jpg';
 import logoOmi from '../assets/clients/omi.png';
 import shotPlombier from '../assets/projets/plombier-urgent-bruxelles.jpg';
 import shotBarber from '../assets/projets/barber-club-ahmed.jpg';
@@ -23,6 +23,8 @@ import mobPlombier from '../assets/projets/plombier-urgent-bruxelles-mobile.jpg'
 import mobBarber from '../assets/projets/barber-club-ahmed-mobile.jpg';
 import mobCit from '../assets/projets/cit-compta-mobile.jpg';
 import mobLife from '../assets/projets/life-studio-mobile.jpg';
+import shotGlam from '../assets/projets/glam-by-sanjida.jpg';
+import mobGlam from '../assets/projets/glam-by-sanjida-mobile.jpg';
 import { BRAND, EMAIL, FORMULES, MAINTENANCE, NB, ORG, SITE_URL, SV, TEL, TEL_INTL, WHATSAPP, e } from '../lib/site';
 
 const svc = (id: string) => SV.find(s => s.id === id)!;
@@ -43,19 +45,20 @@ const EXPERTISES: [string, string][] = [
 ];
 
 // (01) Réalisations : la capture du site en grand, la version téléphone posée dans le coin, le nom dessous
-// kind : 'site' (capture du site), 'ads' (page de résultats Google dessinée en HTML, le téléphone montre le site),
+// kind : 'site' (capture du site), 'ads' (page de résultats Google dessinée en HTML),
 // 'identite' (logos, menu, carte de visite), 'local' (photo du commerce, le téléphone montre l'annonce Google Maps)
 // taille : largeur sur la grille de 12 colonnes (7 + 5 par rangée, 12 = pleine largeur)
 type Real = { nom: string; quoi: string; lien: string; taille: 5 | 7 | 12; kind?: 'site' | 'ads' | 'identite' | 'local'; img?: ImageMetadata; mob?: ImageMetadata };
 const REALS: Real[] = [
   { nom: 'Beauty Has No Age', quoi: 'Site vitrine, institut de beauté', lien: 'https://bhna.be/', img: shotBhna, mob: mobBhna, taille: 7 },
-  { nom: 'Plombier Urgent', quoi: 'Site web, une page par commune', lien: 'https://plombier-urgent-bruxelles.be/', img: shotPlombier, mob: mobPlombier, taille: 5 },
-  { nom: 'Campagne Google Ads', quoi: 'Plombier Urgent, annonces en haut de Google', lien: '/services#google-ads', kind: 'ads', mob: mobPlombier, taille: 5 },
-  { nom: 'Logos & identité visuelle', quoi: 'OMI et O’Brunch House : logo, menu, carte de visite', lien: '/realisations?type=logo', kind: 'identite', taille: 7 },
-  { nom: 'Leonidas Meiser', quoi: 'Campagne Google Ads pour les fêtes, boutique de Schaerbeek', lien: '/realisations?type=visibilite', kind: 'local', img: shotLeonidas, taille: 12 },
-  { nom: 'Barber Club by Ahmed', quoi: 'Site web avec réservation en ligne', lien: 'https://barberclubbyahmed.com/', img: shotBarber, mob: mobBarber, taille: 7 },
   { nom: 'C.I.T. Compta', quoi: 'Site vitrine, fiduciaire à Bruxelles', lien: 'https://cit-compta.be/', img: shotCit, mob: mobCit, taille: 5 },
-  { nom: 'Life Studio', quoi: 'Site avec réservation en ligne, en français, néerlandais et anglais', lien: 'https://lifestudio.be/', img: shotLife, mob: mobLife, taille: 12 },
+  { nom: 'Leonidas Meiser', quoi: 'Campagne Google Ads pour les fêtes, boutique de Schaerbeek', lien: '/realisations?type=visibilite', kind: 'local', img: shotLeonidas, taille: 12 },
+  { nom: 'Glam by Sanjida', quoi: 'Site et Google Ads, institut de beauté à Koekelberg', lien: 'https://www.glambysanjida.com/', img: shotGlam, mob: mobGlam, taille: 7 },
+  { nom: 'Barber Club by Ahmed', quoi: 'Site web avec réservation en ligne', lien: 'https://barberclubbyahmed.com/', img: shotBarber, mob: mobBarber, taille: 5 },
+  { nom: 'Plombier Urgent', quoi: 'Site web, une page par commune', lien: 'https://plombier-urgent-bruxelles.be/', img: shotPlombier, mob: mobPlombier, taille: 7 },
+  { nom: 'Campagne Google Ads', quoi: 'Plombier Urgent, annonces en haut de Google', lien: '/services#google-ads', kind: 'ads', taille: 5 },
+  { nom: 'Logos & identité visuelle', quoi: 'OMI et O’Brunch House : logo, menu, carte de visite', lien: '/realisations?type=logo', kind: 'identite', taille: 7 },
+  { nom: 'Life Studio', quoi: 'Site avec réservation en ligne, en 3 langues', lien: 'https://lifestudio.be/', img: shotLife, mob: mobLife, taille: 5 },
 ];
 
 // « Ce que ça a changé pour eux » : vrais clients, leurs mots (avis publiés avec leur accord)
@@ -187,7 +190,9 @@ const fleche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M
                   <p class="st-maps-nom">Leonidas Meiser</p>
                   <p class="st-maps-note"><span>4,8</span> <span class="st-maps-stars" aria-hidden="true">★★★★★</span> · Chocolatier</p>
                   <p class="st-maps-info"><b>Ouvert 7 jours sur 7</b></p>
+                  <p class="st-maps-t">Pralines et ballotins de Noël, à deux pas de la place Meiser.</p>
                   <p class="st-maps-btns"><span>Itinéraire</span><span>Appeler</span></p>
+                  <div class="st-org" aria-hidden="true"><i></i><i></i><i></i></div>
                 </div></div>
               ) : r.mob && (
                 <div class="rc-phone"><Image src={r.mob} alt="" widths={[200, 400]} sizes="200px" /></div>

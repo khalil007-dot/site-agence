@@ -7,7 +7,7 @@ image_alt: "Page d'accueil du site de Liège Plomberie & Débouchage, plombier �
 etiquette: Site vitrine
 lien: https://plombier-urgent-liege.be/
 accueil: false
-ordre: 6
+ordre: 9
 couleur: orange
 maquette: site
 resultat_texte: "Un dépannage 24 h/24 qu'on appelle depuis son téléphone."

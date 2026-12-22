@@ -7,7 +7,7 @@ image_alt: "Page d'accueil du site de Life Studio, studio photo et salle à loue
 etiquette: Site avec réservation
 lien: https://lifestudio.be/
 accueil: false
-ordre: 1.2
+ordre: 8
 couleur: coral
 maquette: site
 resultat_texte: "Les disponibilités en direct, la réservation en ligne en français, néerlandais et anglais."

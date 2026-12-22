@@ -7,7 +7,7 @@ image_alt: "Page d'accueil du site de l'institut Beauty Has No Age à Drogenbos"
 etiquette: Site vitrine
 lien: https://bhna.be/
 accueil: false
-ordre: 5
+ordre: 0
 couleur: magenta
 maquette: site
 resultat_texte: "Un institut qui inspire confiance avant la première visite."

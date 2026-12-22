@@ -7,7 +7,7 @@ image_alt: "Page d'accueil du site de Plombier Urgent, dépannage à Bruxelles 2
 etiquette: Site et Google Ads
 lien: https://plombier-urgent-bruxelles.be/
 accueil: false
-ordre: 3
+ordre: 7
 couleur: coral
 maquette: site
 resultat_texte: "Trouvé commune par commune, appelé en un clic."

@@ -7,7 +7,7 @@ image_alt: "Page d'accueil du site de C.I.T. Compta, fiduciaire pour indépendan
 etiquette: Site vitrine
 lien: https://cit-compta.be/
 accueil: false
-ordre: 1.1
+ordre: 1
 couleur: violet
 maquette: site
 resultat_texte: "Les questions des indépendants, avec les réponses, dès l'accueil."

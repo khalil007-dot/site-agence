@@ -371,7 +371,7 @@ body.dark-top .nav:not(.scrolled) .brand { color: #fff; }
 .rc-desk::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(23,21,15,.09); pointer-events: none; }
 .rc-desk > img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
 .rc.t-5 .rc-desk > img { object-position: left top; }
-.rc.k-local .rc-desk > img { object-position: left 20%; }
+.rc.k-local .rc-desk > img { object-position: left top; }
 .rc:hover .rc-desk > img { transform: scale(1.02); }
 .rc-phone { position: absolute; right: 22px; bottom: 0; width: clamp(104px, 12vw, 150px); aspect-ratio: 390 / 800; padding: 6px; border-radius: 26px; background: #17150F; box-shadow: 0 24px 40px -12px rgba(23,21,15,.45); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
 .rc.t-12 .rc-phone { width: clamp(150px, 17vw, 215px); right: 48px; }
@@ -390,7 +390,6 @@ body.dark-top .nav:not(.scrolled) .brand { color: #fff; }
 .rc-serp .st-ad-t { font-size: 1.2rem; max-width: 30ch; }
 .rc-serp .st-ad-d { max-width: 52ch; }
 .rc-serp .st-org { opacity: .5; }
-.rc.k-ads .rc-serp { padding-right: calc(clamp(104px, 12vw, 150px) + 44px); }
 
 /* Annonce Google Maps dans le téléphone (Leonidas) */
 .st-maps-nom { color: #1a0dab; }
@@ -402,14 +401,24 @@ body.dark-top .nav:not(.scrolled) .brand { color: #fff; }
 .st-maps-btns span { border-radius: 100px; border: 1px solid #dadce0; color: #0b57d0; }
 .st-maps-btns span:first-child { background: #0b57d0; border-color: #0b57d0; color: #fff; }
 .rc-maps { background: #fff; padding: 0 10px 12px; color: #202124; font-family: Arial, Helvetica, sans-serif; letter-spacing: 0; text-align: left; }
-.rc-map { height: 48%; margin: 0 -10px 10px; position: relative; background: #E6ECF1 linear-gradient(90deg, transparent 47%, #fff 47% 53%, transparent 53%), linear-gradient(0deg, transparent 56%, #fff 56% 62%, transparent 62%); }
-.rc-map::before { content: ""; position: absolute; inset: 0; background: linear-gradient(35deg, transparent 30%, #fff 30% 33%, transparent 33%); }
-.rc-map::after { content: ""; position: absolute; left: 50%; top: 60%; width: 20px; height: 20px; border-radius: 50% 50% 50% 0; background: #EA4335; box-shadow: inset 0 0 0 6px #EA4335, inset 0 0 0 10px #fff; transform: translate(-50%, -100%) rotate(-45deg); }
+.rc-map { height: 48%; margin: 0 -10px 10px; position: relative; overflow: hidden; background-color: #EEF0EC;
+  background-image:
+    radial-gradient(ellipse 34% 22% at 18% 22%, #CDE8C4 98%, transparent 100%),
+    radial-gradient(ellipse 30% 26% at 88% 86%, #AAD3F2 98%, transparent 100%),
+    linear-gradient(90deg, transparent 54%, #FFE7A6 54% 60%, transparent 60%),
+    linear-gradient(0deg, transparent 38%, #fff 38% 42%, transparent 42%),
+    linear-gradient(0deg, transparent 70%, #fff 70% 73%, transparent 73%),
+    linear-gradient(90deg, transparent 22%, #fff 22% 25%, transparent 25%),
+    linear-gradient(90deg, transparent 80%, #fff 80% 83%, transparent 83%); }
+.rc-map::before { content: ""; position: absolute; inset: 0; background: linear-gradient(32deg, transparent 47%, #fff 47% 51%, transparent 51%); }
+.rc-map::after { content: ""; position: absolute; left: 57%; top: 54%; width: 22px; height: 22px; border-radius: 50% 50% 50% 0; background: radial-gradient(circle at 50% 50%, #fff 0 4px, #EA4335 5px); transform: translate(-50%, -100%) rotate(-45deg); box-shadow: -2px 2px 6px rgba(0,0,0,.25); }
 .rc-maps .st-serp-bar { gap: 6px; padding-bottom: 8px; }
 .rc-maps .st-g { font-size: .8rem; } .rc-maps .st-q { font-size: .6rem; padding: 5px 8px; }
 .rc-maps .st-ad-spons { margin-top: 8px; font-size: .6rem; }
 .rc-maps .st-maps-nom { margin-top: 3px; font-size: .95rem; }
 .rc-maps .st-maps-note, .rc-maps .st-maps-info { font-size: .64rem; margin-top: 2px; }
+.rc-maps .st-maps-t { margin-top: 6px; font-size: .64rem; line-height: 1.4; color: #202124; }
+.rc-maps .st-org { margin-top: 10px; padding-top: 10px; gap: 5px; }
 .rc-maps .st-maps-btns { margin-top: 8px; gap: 5px; } .rc-maps .st-maps-btns span { font-size: .6rem; padding: 5px 9px; }
 
 /* Identité visuelle : menu, logos et flyer posés sur une planche blanche */
@@ -419,14 +428,19 @@ body.dark-top .nav:not(.scrolled) .brand { color: #fff; }
 .rc-id-tile img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.3); }
 .rc-id-omi { background: #0F2A1E; } .rc-id-omi img { width: 64%; height: 64%; object-fit: contain; transform: none; }
 .rc-id-flyer { grid-column: 2 / 4; position: relative; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 24px rgba(23,21,15,.14); }
-.rc-id-flyer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.rc-id-flyer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 
 @media (max-width: 860px) {
   .rc, .rc.t-7, .rc.t-12 { grid-column: span 12; }
   .rc-desk, .rc.t-12 .rc-desk { height: clamp(240px, 62vw, 380px); }
   .rc-phone, .rc.t-12 .rc-phone { width: clamp(96px, 26vw, 130px); right: 14px; }
-  .rc-serp, .rc.k-ads .rc-serp { padding: 16px calc(clamp(96px, 26vw, 130px) + 28px) 16px 16px; }
-  .rc-serp .st-org, .rc-serp .st-ad-d, .rc-serp .st-ad-call { display: none; }
+  .rc-serp { padding: 16px; }
+  .rc-serp .st-org { display: none; }
+  .rc.k-local .rc-desk { height: clamp(300px, 84vw, 420px); }
+  .rc.k-local .rc-phone { width: clamp(140px, 42vw, 180px); }
+  .rc.k-local .rc-desk > img { object-position: 30% top; }
+  .rc-map { height: 34%; }
+  .rc-maps .st-maps-t { display: none; }
   .rc-ident { padding: 12px; gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .rc-desk > img, .rc-phone { transition: none; } .rc:hover .rc-desk > img, .rc:hover .rc-phone { transform: none; } }
